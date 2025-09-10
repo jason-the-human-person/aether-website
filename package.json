@@ -1,0 +1,48 @@
+{
+  "name": "aethernest-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aether Nest Estates - Property Management Website",
+  "workspaces": [
+    "packages/ui",
+    "packages/config",
+    "packages/auth"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "start": "next start",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean",
+    "type-check": "turbo run type-check"
+  },
+  "dependencies": {
+    "@aethernest/ui": "workspace:*",
+    "@aethernest/config": "workspace:*",
+    "@aethernest/auth": "workspace:*",
+    "next": "15.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "lucide-react": "^0.263.1",
+    "framer-motion": "^10.16.4",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "autoprefixer": "^10.0.1",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "15.5.2",
+    "postcss": "^8.0.0",
+    "tailwindcss": "^3.3.0",
+    "typescript": "^5.0.0",
+    "turbo": "^2.5.6"
+  },
+  "packageManager": "npm@10.0.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

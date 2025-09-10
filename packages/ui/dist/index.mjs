@@ -1,0 +1,7153 @@
+// src/lib/utils.ts
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+function cn(...inputs) {
+  return twMerge(clsx(inputs));
+}
+
+// src/lib/accessibility.tsx
+import { useEffect, useState } from "react";
+function useAccessibility() {
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
+  const [isHighContrast, setIsHighContrast] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setIsReducedMotion(mediaQuery.matches);
+    const handleReducedMotionChange = (e) => {
+      setIsReducedMotion(e.matches);
+    };
+    mediaQuery.addEventListener("change", handleReducedMotionChange);
+    const highContrastQuery = window.matchMedia("(prefers-contrast: high)");
+    setIsHighContrast(highContrastQuery.matches);
+    const handleHighContrastChange = (e) => {
+      setIsHighContrast(e.matches);
+    };
+    highContrastQuery.addEventListener("change", handleHighContrastChange);
+    return () => {
+      mediaQuery.removeEventListener("change", handleReducedMotionChange);
+      highContrastQuery.removeEventListener("change", handleHighContrastChange);
+    };
+  }, []);
+  return {
+    isReducedMotion,
+    isHighContrast
+  };
+}
+
+// src/components/ui/button.tsx
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva } from "class-variance-authority";
+var buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.98]",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-md",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm hover:shadow-md",
+        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground shadow-sm hover:shadow-md",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm hover:shadow-md",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+        success: "bg-green-600 text-white hover:bg-green-700 shadow-sm hover:shadow-md",
+        warning: "bg-yellow-600 text-white hover:bg-yellow-700 shadow-sm hover:shadow-md",
+        info: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm hover:shadow-md"
+      },
+      size: {
+        default: "h-10 px-4 py-2",
+        sm: "h-9 rounded-md px-3 text-xs",
+        lg: "h-11 rounded-md px-8 text-base",
+        icon: "h-10 w-10",
+        xs: "h-8 rounded px-2 text-xs",
+        xl: "h-12 rounded-lg px-10 text-lg"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var Button = React.forwardRef(
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "button";
+    return /* @__PURE__ */ React.createElement(
+      Comp,
+      {
+        className: cn(buttonVariants({ variant, size, className })),
+        ref,
+        ...props
+      }
+    );
+  }
+);
+Button.displayName = "Button";
+
+// src/components/ui/card.tsx
+import * as React2 from "react";
+var Card = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
+  "div",
+  {
+    ref,
+    className: cn(
+      "rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow duration-200",
+      className
+    ),
+    ...props
+  }
+));
+Card.displayName = "Card";
+var CardHeader = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
+  "div",
+  {
+    ref,
+    className: cn("flex flex-col space-y-1.5 p-6", className),
+    ...props
+  }
+));
+CardHeader.displayName = "CardHeader";
+var CardTitle = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
+  "h3",
+  {
+    ref,
+    className: cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    ),
+    ...props
+  }
+));
+CardTitle.displayName = "CardTitle";
+var CardDescription = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
+  "p",
+  {
+    ref,
+    className: cn("text-sm text-muted-foreground", className),
+    ...props
+  }
+));
+CardDescription.displayName = "CardDescription";
+var CardContent = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement("div", { ref, className: cn("p-6 pt-0", className), ...props }));
+CardContent.displayName = "CardContent";
+var CardFooter = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
+  "div",
+  {
+    ref,
+    className: cn("flex items-center p-6 pt-0", className),
+    ...props
+  }
+));
+CardFooter.displayName = "CardFooter";
+
+// src/components/ui/input.tsx
+import * as React3 from "react";
+import { cva as cva2 } from "class-variance-authority";
+var inputVariants = cva2(
+  "flex w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-200",
+  {
+    variants: {
+      variant: {
+        default: "border-input hover:border-input/80 focus-visible:border-ring",
+        error: "border-destructive focus-visible:border-destructive",
+        success: "border-green-500 focus-visible:border-green-500",
+        warning: "border-yellow-500 focus-visible:border-yellow-500"
+      },
+      size: {
+        default: "h-10",
+        sm: "h-9 px-2 text-xs",
+        lg: "h-11 px-4 text-base"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var Input = React3.forwardRef(
+  ({ className, type, variant, size, ...props }, ref) => {
+    return /* @__PURE__ */ React3.createElement(
+      "input",
+      {
+        type,
+        className: cn(inputVariants({ variant, size, className })),
+        ref,
+        ...props
+      }
+    );
+  }
+);
+Input.displayName = "Input";
+
+// src/components/ui/label.tsx
+import * as React4 from "react";
+import * as LabelPrimitive from "@radix-ui/react-label";
+import { cva as cva3 } from "class-variance-authority";
+var labelVariants = cva3(
+  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+);
+var Label = React4.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React4.createElement(
+  LabelPrimitive.Root,
+  {
+    ref,
+    className: cn(labelVariants(), className),
+    ...props
+  }
+));
+Label.displayName = LabelPrimitive.Root?.displayName || "Label";
+
+// src/components/ui/badge.tsx
+import * as React5 from "react";
+import { cva as cva4 } from "class-variance-authority";
+var badgeVariants = cva4(
+  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  {
+    variants: {
+      variant: {
+        default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
+        secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+        outline: "text-foreground"
+      }
+    },
+    defaultVariants: {
+      variant: "default"
+    }
+  }
+);
+function Badge({ className, variant, ...props }) {
+  return /* @__PURE__ */ React5.createElement("div", { className: cn(badgeVariants({ variant }), className), ...props });
+}
+
+// src/components/ui/avatar.tsx
+import * as React6 from "react";
+import * as AvatarPrimitive from "@radix-ui/react-avatar";
+var Avatar = React6.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React6.createElement(
+  AvatarPrimitive.Root,
+  {
+    ref,
+    className: cn(
+      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+      className
+    ),
+    ...props
+  }
+));
+Avatar.displayName = AvatarPrimitive.Root?.displayName || "Avatar";
+var AvatarImage = React6.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React6.createElement(
+  AvatarPrimitive.Image,
+  {
+    ref,
+    className: cn("aspect-square h-full w-full", className),
+    ...props
+  }
+));
+AvatarImage.displayName = AvatarPrimitive.Image?.displayName || "AvatarImage";
+var AvatarFallback = React6.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React6.createElement(
+  AvatarPrimitive.Fallback,
+  {
+    ref,
+    className: cn(
+      "flex h-full w-full items-center justify-center rounded-full bg-muted",
+      className
+    ),
+    ...props
+  }
+));
+AvatarFallback.displayName = AvatarPrimitive.Fallback?.displayName || "AvatarFallback";
+
+// src/components/ui/alert.tsx
+import * as React7 from "react";
+import { cva as cva5 } from "class-variance-authority";
+var alertVariants = cva5(
+  "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+  {
+    variants: {
+      variant: {
+        default: "bg-background text-foreground",
+        destructive: "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive"
+      }
+    },
+    defaultVariants: {
+      variant: "default"
+    }
+  }
+);
+var Alert = React7.forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ React7.createElement(
+  "div",
+  {
+    ref,
+    role: "alert",
+    className: cn(alertVariants({ variant }), className),
+    ...props
+  }
+));
+Alert.displayName = "Alert";
+var AlertTitle = React7.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React7.createElement(
+  "h5",
+  {
+    ref,
+    className: cn("mb-1 font-medium leading-none tracking-tight", className),
+    ...props
+  }
+));
+AlertTitle.displayName = "AlertTitle";
+var AlertDescription = React7.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React7.createElement(
+  "div",
+  {
+    ref,
+    className: cn("text-sm [&_p]:leading-relaxed", className),
+    ...props
+  }
+));
+AlertDescription.displayName = "AlertDescription";
+
+// src/components/ui/alert-dialog.tsx
+import * as React8 from "react";
+import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
+var AlertDialog = AlertDialogPrimitive.Root;
+var AlertDialogTrigger = AlertDialogPrimitive.Trigger;
+var AlertDialogPortal = AlertDialogPrimitive.Portal;
+var AlertDialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
+  AlertDialogPrimitive.Overlay,
+  {
+    className: cn(
+      "fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      className
+    ),
+    ...props,
+    ref
+  }
+));
+AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay?.displayName || "AlertDialogOverlay";
+var AlertDialogContent = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(AlertDialogPortal, null, /* @__PURE__ */ React8.createElement(AlertDialogOverlay, null), /* @__PURE__ */ React8.createElement(
+  AlertDialogPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+      className
+    ),
+    ...props
+  }
+)));
+AlertDialogContent.displayName = AlertDialogPrimitive.Content?.displayName || "AlertDialogContent";
+var AlertDialogHeader = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React8.createElement(
+  "div",
+  {
+    className: cn(
+      "flex flex-col space-y-2 text-center sm:text-left",
+      className
+    ),
+    ...props
+  }
+);
+AlertDialogHeader.displayName = "AlertDialogHeader";
+var AlertDialogFooter = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React8.createElement(
+  "div",
+  {
+    className: cn(
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      className
+    ),
+    ...props
+  }
+);
+AlertDialogFooter.displayName = "AlertDialogFooter";
+var AlertDialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
+  AlertDialogPrimitive.Title,
+  {
+    ref,
+    className: cn("text-lg font-semibold", className),
+    ...props
+  }
+));
+AlertDialogTitle.displayName = AlertDialogPrimitive.Title?.displayName || "AlertDialogTitle";
+var AlertDialogDescription = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
+  AlertDialogPrimitive.Description,
+  {
+    ref,
+    className: cn("text-sm text-muted-foreground", className),
+    ...props
+  }
+));
+AlertDialogDescription.displayName = AlertDialogPrimitive.Description.displayName;
+var AlertDialogAction = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
+  AlertDialogPrimitive.Action,
+  {
+    ref,
+    className: cn(buttonVariants(), className),
+    ...props
+  }
+));
+AlertDialogAction.displayName = AlertDialogPrimitive.Action?.displayName || "AlertDialogAction";
+var AlertDialogCancel = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
+  AlertDialogPrimitive.Cancel,
+  {
+    ref,
+    className: cn(
+      buttonVariants({ variant: "outline" }),
+      "mt-2 sm:mt-0",
+      className
+    ),
+    ...props
+  }
+));
+AlertDialogCancel.displayName = AlertDialogPrimitive.Cancel?.displayName || "AlertDialogCancel";
+
+// src/components/ui/dialog.tsx
+import * as React9 from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
+var Dialog = DialogPrimitive.Root;
+var DialogTrigger = DialogPrimitive.Trigger;
+var DialogPortal = DialogPrimitive.Portal;
+var DialogOverlay = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React9.createElement(
+  DialogPrimitive.Overlay,
+  {
+    ref,
+    className: cn(
+      "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      className
+    ),
+    ...props
+  }
+));
+DialogOverlay.displayName = DialogPrimitive.Overlay?.displayName || "DialogOverlay";
+var DialogContent = React9.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React9.createElement(DialogPortal, null, /* @__PURE__ */ React9.createElement(DialogOverlay, null), /* @__PURE__ */ React9.createElement(
+  DialogPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React9.createElement(DialogPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground" }, /* @__PURE__ */ React9.createElement(X, { className: "h-4 w-4" }), /* @__PURE__ */ React9.createElement("span", { className: "sr-only" }, "Close"))
+)));
+DialogContent.displayName = DialogPrimitive.Content?.displayName || "DialogContent";
+var DialogHeader = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React9.createElement(
+  "div",
+  {
+    className: cn(
+      "flex flex-col space-y-1.5 text-center sm:text-left",
+      className
+    ),
+    ...props
+  }
+);
+DialogHeader.displayName = "DialogHeader";
+var DialogFooter = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React9.createElement(
+  "div",
+  {
+    className: cn(
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      className
+    ),
+    ...props
+  }
+);
+DialogFooter.displayName = "DialogFooter";
+var DialogTitle = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React9.createElement(
+  DialogPrimitive.Title,
+  {
+    ref,
+    className: cn(
+      "text-lg font-semibold leading-none tracking-tight",
+      className
+    ),
+    ...props
+  }
+));
+DialogTitle.displayName = DialogPrimitive.Title?.displayName || "DialogTitle";
+var DialogDescription = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React9.createElement(
+  DialogPrimitive.Description,
+  {
+    ref,
+    className: cn("text-sm text-muted-foreground", className),
+    ...props
+  }
+));
+DialogDescription.displayName = DialogPrimitive.Description?.displayName || "DialogDescription";
+
+// src/components/ui/dropdown-menu.tsx
+import * as React10 from "react";
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { Check, ChevronRight, Circle } from "lucide-react";
+var DropdownMenu = DropdownMenuPrimitive.Root;
+var DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+var DropdownMenuSubTrigger = React10.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.SubTrigger,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React10.createElement(ChevronRight, { className: "ml-auto h-4 w-4" })
+));
+DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
+var DropdownMenuSubContent = React10.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.SubContent,
+  {
+    ref,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+));
+DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
+var DropdownMenuContent = React10.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.Portal, null, /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.Content,
+  {
+    ref,
+    sideOffset,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+)));
+DropdownMenuContent.displayName = DropdownMenuPrimitive.Content?.displayName || "DropdownMenuContent";
+var DropdownMenuItem = React10.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.Item,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+DropdownMenuItem.displayName = DropdownMenuPrimitive.Item?.displayName || "DropdownMenuItem";
+var DropdownMenuCheckboxItem = React10.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.CheckboxItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    checked,
+    ...props
+  },
+  /* @__PURE__ */ React10.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React10.createElement(Check, { className: "h-4 w-4" }))),
+  children
+));
+DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
+var DropdownMenuRadioItem = React10.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.RadioItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React10.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React10.createElement(Circle, { className: "h-2 w-2 fill-current" }))),
+  children
+));
+DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem?.displayName || "DropdownMenuRadioItem";
+var DropdownMenuLabel = React10.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.Label,
+  {
+    ref,
+    className: cn(
+      "px-2 py-1.5 text-sm font-semibold",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label?.displayName || "DropdownMenuLabel";
+var DropdownMenuSeparator = React10.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React10.createElement(
+  DropdownMenuPrimitive.Separator,
+  {
+    ref,
+    className: cn("-mx-1 my-1 h-px bg-muted", className),
+    ...props
+  }
+));
+DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator?.displayName || "DropdownMenuSeparator";
+var DropdownMenuShortcut = ({
+  className,
+  ...props
+}) => {
+  return /* @__PURE__ */ React10.createElement(
+    "span",
+    {
+      className: cn("ml-auto text-xs tracking-widest opacity-60", className),
+      ...props
+    }
+  );
+};
+DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
+
+// src/components/form.tsx
+import * as React11 from "react";
+import { Slot as Slot2 } from "@radix-ui/react-slot";
+import {
+  Controller,
+  FormProvider,
+  useFormContext
+} from "react-hook-form";
+var Form = FormProvider;
+var FormFieldContext = React11.createContext(
+  {}
+);
+var FormField = ({
+  ...props
+}) => {
+  return /* @__PURE__ */ React11.createElement(FormFieldContext.Provider, { value: { name: props.name } }, /* @__PURE__ */ React11.createElement(Controller, { ...props }));
+};
+var useFormField = () => {
+  const fieldContext = React11.useContext(FormFieldContext);
+  const itemContext = React11.useContext(FormItemContext);
+  const { getFieldState, formState } = useFormContext();
+  const fieldState = getFieldState(fieldContext.name, formState);
+  if (!fieldContext) {
+    throw new Error("useFormField should be used within <FormField>");
+  }
+  const { id } = itemContext;
+  return {
+    id,
+    name: fieldContext.name,
+    formItemId: `${id}-form-item`,
+    formDescriptionId: `${id}-form-item-description`,
+    formMessageId: `${id}-form-item-message`,
+    ...fieldState
+  };
+};
+var FormItemContext = React11.createContext(
+  {}
+);
+var FormItem = React11.forwardRef(({ className, ...props }, ref) => {
+  const id = React11.useId();
+  return /* @__PURE__ */ React11.createElement(FormItemContext.Provider, { value: { id } }, /* @__PURE__ */ React11.createElement("div", { ref, className: cn("space-y-2", className), ...props }));
+});
+FormItem.displayName = "FormItem";
+var FormLabel = React11.forwardRef(({ className, ...props }, ref) => {
+  const { error, formItemId } = useFormField();
+  return /* @__PURE__ */ React11.createElement(
+    Label,
+    {
+      ref,
+      className: cn(error && "text-destructive", className),
+      htmlFor: formItemId,
+      ...props
+    }
+  );
+});
+FormLabel.displayName = "FormLabel";
+var FormControl = React11.forwardRef(({ ...props }, ref) => {
+  const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
+  return /* @__PURE__ */ React11.createElement(
+    Slot2,
+    {
+      ref,
+      id: formItemId,
+      "aria-describedby": !error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`,
+      "aria-invalid": !!error,
+      ...props
+    }
+  );
+});
+FormControl.displayName = "FormControl";
+var FormDescription = React11.forwardRef(({ className, ...props }, ref) => {
+  const { formDescriptionId } = useFormField();
+  return /* @__PURE__ */ React11.createElement(
+    "p",
+    {
+      ref,
+      id: formDescriptionId,
+      className: cn("text-sm text-muted-foreground", className),
+      ...props
+    }
+  );
+});
+FormDescription.displayName = "FormDescription";
+var FormMessage = React11.forwardRef(({ className, children, ...props }, ref) => {
+  const { error, formMessageId } = useFormField();
+  const body = error ? String(error?.message ?? "") : children;
+  if (!body) {
+    return null;
+  }
+  return /* @__PURE__ */ React11.createElement(
+    "p",
+    {
+      ref,
+      id: formMessageId,
+      className: cn("text-sm font-medium text-destructive", className),
+      ...props
+    },
+    body
+  );
+});
+FormMessage.displayName = "FormMessage";
+
+// src/components/ui/select.tsx
+import * as React12 from "react";
+import * as SelectPrimitive from "@radix-ui/react-select";
+import { Check as Check2, ChevronDown, ChevronUp } from "lucide-react";
+var Select = SelectPrimitive.Root;
+var SelectValue = SelectPrimitive.Value;
+var SelectTrigger = React12.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.Trigger,
+  {
+    ref,
+    className: cn(
+      "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React12.createElement(SelectPrimitive.Icon, { asChild: true }, /* @__PURE__ */ React12.createElement(ChevronDown, { className: "h-4 w-4 opacity-50" }))
+));
+SelectTrigger.displayName = SelectPrimitive.Trigger?.displayName || "SelectTrigger";
+var SelectScrollUpButton = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.ScrollUpButton,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default items-center justify-center py-1",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React12.createElement(ChevronUp, { className: "h-4 w-4" })
+));
+SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton?.displayName || "SelectScrollUpButton";
+var SelectScrollDownButton = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.ScrollDownButton,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default items-center justify-center py-1",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React12.createElement(ChevronDown, { className: "h-4 w-4" })
+));
+SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton?.displayName || "SelectScrollDownButton";
+var SelectContent = React12.forwardRef(({ className, children, position = "popper", ...props }, ref) => /* @__PURE__ */ React12.createElement(SelectPrimitive.Portal, null, /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+      className
+    ),
+    position,
+    ...props
+  },
+  /* @__PURE__ */ React12.createElement(SelectScrollUpButton, null),
+  /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.Viewport,
+    {
+      className: cn(
+        "p-1",
+        position === "popper" && "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+      )
+    },
+    children
+  ),
+  /* @__PURE__ */ React12.createElement(SelectScrollDownButton, null)
+)));
+SelectContent.displayName = SelectPrimitive.Content?.displayName || "SelectContent";
+var SelectLabel = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.Label,
+  {
+    ref,
+    className: cn("py-1.5 pl-8 pr-2 text-sm font-semibold", className),
+    ...props
+  }
+));
+SelectLabel.displayName = SelectPrimitive.Label?.displayName || "SelectLabel";
+var SelectItem = React12.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.Item,
+  {
+    ref,
+    className: cn(
+      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React12.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React12.createElement(SelectPrimitive.ItemIndicator, null, /* @__PURE__ */ React12.createElement(Check2, { className: "h-4 w-4" }))),
+  /* @__PURE__ */ React12.createElement(SelectPrimitive.ItemText, null, children)
+));
+SelectItem.displayName = SelectPrimitive.Item?.displayName || "SelectItem";
+var SelectSeparator = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
+  SelectPrimitive.Separator,
+  {
+    ref,
+    className: cn("-mx-1 my-1 h-px bg-muted", className),
+    ...props
+  }
+));
+SelectSeparator.displayName = SelectPrimitive.Separator?.displayName || "SelectSeparator";
+
+// src/components/ui/tabs.tsx
+import * as React13 from "react";
+import * as TabsPrimitive from "@radix-ui/react-tabs";
+var Tabs = TabsPrimitive.Root;
+var TabsList = React13.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React13.createElement(
+  TabsPrimitive.List,
+  {
+    ref,
+    className: cn(
+      "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+      className
+    ),
+    ...props
+  }
+));
+TabsList.displayName = TabsPrimitive.List?.displayName || "TabsList";
+var TabsTrigger = React13.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React13.createElement(
+  TabsPrimitive.Trigger,
+  {
+    ref,
+    className: cn(
+      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+      className
+    ),
+    ...props
+  }
+));
+TabsTrigger.displayName = TabsPrimitive.Trigger?.displayName || "TabsTrigger";
+var TabsContent = React13.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React13.createElement(
+  TabsPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      className
+    ),
+    ...props
+  }
+));
+TabsContent.displayName = TabsPrimitive.Content?.displayName || "TabsContent";
+
+// src/components/ui/toast.tsx
+import * as React14 from "react";
+import * as ToastPrimitives from "@radix-ui/react-toast";
+import { cva as cva6 } from "class-variance-authority";
+import { X as X2 } from "lucide-react";
+var ToastProvider = ToastPrimitives.Provider;
+var ToastViewport = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
+  ToastPrimitives.Viewport,
+  {
+    ref,
+    className: cn(
+      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+      className
+    ),
+    ...props
+  }
+));
+ToastViewport.displayName = ToastPrimitives.Viewport?.displayName || "ToastViewport";
+var toastVariants = cva6(
+  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
+  {
+    variants: {
+      variant: {
+        default: "border bg-background text-foreground",
+        destructive: "destructive border-destructive bg-destructive text-destructive-foreground"
+      }
+    },
+    defaultVariants: {
+      variant: "default"
+    }
+  }
+);
+var Toast = React14.forwardRef(({ className, variant, ...props }, ref) => {
+  return /* @__PURE__ */ React14.createElement(
+    ToastPrimitives.Root,
+    {
+      ref,
+      className: cn(toastVariants({ variant }), className),
+      ...props
+    }
+  );
+});
+Toast.displayName = ToastPrimitives.Root?.displayName || "Toast";
+var ToastAction = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
+  ToastPrimitives.Action,
+  {
+    ref,
+    className: cn(
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+      className
+    ),
+    ...props
+  }
+));
+ToastAction.displayName = ToastPrimitives.Action?.displayName || "ToastAction";
+var ToastClose = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
+  ToastPrimitives.Close,
+  {
+    ref,
+    className: cn(
+      "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      className
+    ),
+    "toast-close": "",
+    ...props
+  },
+  /* @__PURE__ */ React14.createElement(X2, { className: "h-4 w-4" })
+));
+ToastClose.displayName = ToastPrimitives.Close?.displayName || "ToastClose";
+var ToastTitle = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
+  ToastPrimitives.Title,
+  {
+    ref,
+    className: cn("text-sm font-semibold", className),
+    ...props
+  }
+));
+ToastTitle.displayName = ToastPrimitives.Title?.displayName || "ToastTitle";
+var ToastDescription = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
+  ToastPrimitives.Description,
+  {
+    ref,
+    className: cn("text-sm opacity-90", className),
+    ...props
+  }
+));
+ToastDescription.displayName = ToastPrimitives.Description?.displayName || "ToastDescription";
+
+// src/components/ui/toaster.tsx
+import * as React16 from "react";
+
+// src/hooks/use-toast.ts
+import * as React15 from "react";
+var TOAST_LIMIT = 1;
+var TOAST_REMOVE_DELAY = 1e6;
+var count = 0;
+function genId() {
+  count = (count + 1) % Number.MAX_SAFE_INTEGER;
+  return count.toString();
+}
+var toastTimeouts = /* @__PURE__ */ new Map();
+var addToRemoveQueue = (toastId) => {
+  if (toastTimeouts.has(toastId)) {
+    return;
+  }
+  const timeout = setTimeout(() => {
+    toastTimeouts.delete(toastId);
+    dispatch({
+      type: "REMOVE_TOAST",
+      toastId
+    });
+  }, TOAST_REMOVE_DELAY);
+  toastTimeouts.set(toastId, timeout);
+};
+var reducer = (state, action) => {
+  switch (action.type) {
+    case "ADD_TOAST":
+      return {
+        ...state,
+        toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT)
+      };
+    case "UPDATE_TOAST":
+      return {
+        ...state,
+        toasts: state.toasts.map(
+          (t) => t.id === action.toast.id ? { ...t, ...action.toast } : t
+        )
+      };
+    case "DISMISS_TOAST": {
+      const { toastId } = action;
+      if (toastId) {
+        addToRemoveQueue(toastId);
+      } else {
+        state.toasts.forEach((toast2) => {
+          addToRemoveQueue(toast2.id);
+        });
+      }
+      return {
+        ...state,
+        toasts: state.toasts.map(
+          (t) => t.id === toastId || toastId === void 0 ? {
+            ...t,
+            open: false
+          } : t
+        )
+      };
+    }
+    case "REMOVE_TOAST":
+      if (action.toastId === void 0) {
+        return {
+          ...state,
+          toasts: []
+        };
+      }
+      return {
+        ...state,
+        toasts: state.toasts.filter((t) => t.id !== action.toastId)
+      };
+  }
+};
+var listeners = [];
+var memoryState = { toasts: [] };
+function dispatch(action) {
+  memoryState = reducer(memoryState, action);
+  listeners.forEach((listener) => {
+    listener(memoryState);
+  });
+}
+function toast({ ...props }) {
+  const id = genId();
+  const update = (props2) => dispatch({
+    type: "UPDATE_TOAST",
+    toast: { ...props2, id }
+  });
+  const dismiss = () => dispatch({ type: "DISMISS_TOAST", toastId: id });
+  dispatch({
+    type: "ADD_TOAST",
+    toast: {
+      ...props,
+      id,
+      open: true,
+      onOpenChange: (open) => {
+        if (!open) dismiss();
+      }
+    }
+  });
+  return {
+    id,
+    dismiss,
+    update
+  };
+}
+function useToast() {
+  const [state, setState] = React15.useState(memoryState);
+  React15.useEffect(() => {
+    listeners.push(setState);
+    return () => {
+      const index = listeners.indexOf(setState);
+      if (index > -1) {
+        listeners.splice(index, 1);
+      }
+    };
+  }, [state]);
+  return {
+    ...state,
+    toast,
+    dismiss: (toastId) => dispatch({ type: "DISMISS_TOAST", toastId })
+  };
+}
+
+// src/components/ui/toaster.tsx
+function Toaster() {
+  const { toasts } = useToast();
+  return /* @__PURE__ */ React16.createElement(ToastProvider, null, toasts.map(function({ id, title, description, action, ...props }) {
+    return /* @__PURE__ */ React16.createElement(Toast, { key: id, ...props }, /* @__PURE__ */ React16.createElement("div", { className: "grid gap-1" }, title && /* @__PURE__ */ React16.createElement(ToastTitle, null, title), description && /* @__PURE__ */ React16.createElement(ToastDescription, null, description)), action, /* @__PURE__ */ React16.createElement(ToastClose, null));
+  }), /* @__PURE__ */ React16.createElement(ToastViewport, null));
+}
+
+// src/components/ui/tooltip.tsx
+import * as React17 from "react";
+import * as TooltipPrimitive from "@radix-ui/react-tooltip";
+var TooltipProvider = TooltipPrimitive.Provider;
+var Tooltip = TooltipPrimitive.Root;
+var TooltipTrigger = TooltipPrimitive.Trigger;
+var TooltipContent = React17.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React17.createElement(
+  TooltipPrimitive.Content,
+  {
+    ref,
+    sideOffset,
+    className: cn(
+      "z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+));
+TooltipContent.displayName = TooltipPrimitive.Content?.displayName || "TooltipContent";
+
+// src/components/ui/checkbox.tsx
+import * as React18 from "react";
+import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
+import { Check as Check3 } from "lucide-react";
+var Checkbox = React18.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React18.createElement(
+  CheckboxPrimitive.Root,
+  {
+    ref,
+    className: cn(
+      "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React18.createElement(
+    CheckboxPrimitive.Indicator,
+    {
+      className: cn("flex items-center justify-center text-current")
+    },
+    /* @__PURE__ */ React18.createElement(Check3, { className: "h-4 w-4" })
+  )
+));
+Checkbox.displayName = CheckboxPrimitive.Root?.displayName || "Checkbox";
+
+// src/components/ui/radio-group.tsx
+import * as React19 from "react";
+import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
+import { Circle as Circle2 } from "lucide-react";
+var RadioGroup2 = React19.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React19.createElement(
+    RadioGroupPrimitive.Root,
+    {
+      className: cn("grid gap-2", className),
+      ...props,
+      ref
+    }
+  );
+});
+RadioGroup2.displayName = RadioGroupPrimitive.Root?.displayName || "RadioGroup";
+var RadioGroupItem = React19.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React19.createElement(
+    RadioGroupPrimitive.Item,
+    {
+      ref,
+      className: cn(
+        "aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      ),
+      ...props
+    },
+    /* @__PURE__ */ React19.createElement(RadioGroupPrimitive.Indicator, { className: "flex items-center justify-center" }, /* @__PURE__ */ React19.createElement(Circle2, { className: "h-2.5 w-2.5 fill-current text-current" }))
+  );
+});
+RadioGroupItem.displayName = RadioGroupPrimitive.Item?.displayName || "RadioGroupItem";
+
+// src/components/ui/switch.tsx
+import * as React20 from "react";
+import * as SwitchPrimitives from "@radix-ui/react-switch";
+var Switch = React20.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React20.createElement(
+  SwitchPrimitives.Root,
+  {
+    className: cn(
+      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+      className
+    ),
+    ...props,
+    ref
+  },
+  /* @__PURE__ */ React20.createElement(
+    SwitchPrimitives.Thumb,
+    {
+      className: cn(
+        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+      )
+    }
+  )
+));
+Switch.displayName = SwitchPrimitives.Root?.displayName || "Switch";
+
+// src/components/ui/textarea.tsx
+import * as React21 from "react";
+var Textarea = React21.forwardRef(
+  ({ className, ...props }, ref) => {
+    return /* @__PURE__ */ React21.createElement(
+      "textarea",
+      {
+        className: cn(
+          "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          className
+        ),
+        ref,
+        ...props
+      }
+    );
+  }
+);
+Textarea.displayName = "Textarea";
+
+// src/components/ui/table.tsx
+import * as React22 from "react";
+var Table = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement("div", { className: "relative w-full overflow-auto" }, /* @__PURE__ */ React22.createElement(
+  "table",
+  {
+    ref,
+    className: cn("w-full caption-bottom text-sm", className),
+    ...props
+  }
+)));
+Table.displayName = "Table";
+var TableHeader = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement("thead", { ref, className: cn("[&_tr]:border-b", className), ...props }));
+TableHeader.displayName = "TableHeader";
+var TableBody = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
+  "tbody",
+  {
+    ref,
+    className: cn("[&_tr:last-child]:border-0", className),
+    ...props
+  }
+));
+TableBody.displayName = "TableBody";
+var TableFooter = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
+  "tfoot",
+  {
+    ref,
+    className: cn(
+      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+      className
+    ),
+    ...props
+  }
+));
+TableFooter.displayName = "TableFooter";
+var TableRow = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
+  "tr",
+  {
+    ref,
+    className: cn(
+      "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      className
+    ),
+    ...props
+  }
+));
+TableRow.displayName = "TableRow";
+var TableHead = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
+  "th",
+  {
+    ref,
+    className: cn(
+      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      className
+    ),
+    ...props
+  }
+));
+TableHead.displayName = "TableHead";
+var TableCell = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
+  "td",
+  {
+    ref,
+    className: cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className),
+    ...props
+  }
+));
+TableCell.displayName = "TableCell";
+var TableCaption = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
+  "caption",
+  {
+    ref,
+    className: cn("mt-4 text-sm text-muted-foreground", className),
+    ...props
+  }
+));
+TableCaption.displayName = "TableCaption";
+
+// src/components/ui/separator.tsx
+import * as React23 from "react";
+import * as SeparatorPrimitive from "@radix-ui/react-separator";
+var Separator3 = React23.forwardRef(
+  ({ className, orientation = "horizontal", decorative = true, ...props }, ref) => /* @__PURE__ */ React23.createElement(
+    SeparatorPrimitive.Root,
+    {
+      ref,
+      decorative,
+      orientation,
+      className: cn(
+        "shrink-0 bg-border",
+        orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
+        className
+      ),
+      ...props
+    }
+  )
+);
+Separator3.displayName = SeparatorPrimitive.Root?.displayName || "Separator";
+
+// src/components/ui/skeleton.tsx
+import * as React24 from "react";
+function Skeleton({
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ React24.createElement(
+    "div",
+    {
+      className: cn("animate-pulse rounded-md bg-muted", className),
+      ...props
+    }
+  );
+}
+
+// src/components/ui/sheet.tsx
+import * as React25 from "react";
+import * as SheetPrimitive from "@radix-ui/react-dialog";
+import { cva as cva7 } from "class-variance-authority";
+import { X as X3 } from "lucide-react";
+var Sheet = SheetPrimitive.Root;
+var SheetTrigger = SheetPrimitive.Trigger;
+var SheetPortal = SheetPrimitive.Portal;
+var SheetOverlay = React25.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React25.createElement(
+  SheetPrimitive.Overlay,
+  {
+    className: cn(
+      "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      className
+    ),
+    ...props,
+    ref
+  }
+));
+SheetOverlay.displayName = SheetPrimitive.Overlay?.displayName || "SheetOverlay";
+var sheetVariants = cva7(
+  "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
+  {
+    variants: {
+      side: {
+        top: "inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
+        bottom: "inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
+        left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
+        right: "inset-y-0 right-0 h-full w-3/4  border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm"
+      }
+    },
+    defaultVariants: {
+      side: "right"
+    }
+  }
+);
+var SheetContent = React25.forwardRef(({ side = "right", className, children, ...props }, ref) => /* @__PURE__ */ React25.createElement(SheetPortal, null, /* @__PURE__ */ React25.createElement(SheetOverlay, null), /* @__PURE__ */ React25.createElement(
+  SheetPrimitive.Content,
+  {
+    ref,
+    className: cn(sheetVariants({ side }), className),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React25.createElement(SheetPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary" }, /* @__PURE__ */ React25.createElement(X3, { className: "h-4 w-4" }), /* @__PURE__ */ React25.createElement("span", { className: "sr-only" }, "Close"))
+)));
+SheetContent.displayName = SheetPrimitive.Content?.displayName || "SheetContent";
+var SheetHeader = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React25.createElement(
+  "div",
+  {
+    className: cn(
+      "flex flex-col space-y-2 text-center sm:text-left",
+      className
+    ),
+    ...props
+  }
+);
+SheetHeader.displayName = "SheetHeader";
+var SheetFooter = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React25.createElement(
+  "div",
+  {
+    className: cn(
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      className
+    ),
+    ...props
+  }
+);
+SheetFooter.displayName = "SheetFooter";
+var SheetTitle = React25.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React25.createElement(
+  SheetPrimitive.Title,
+  {
+    ref,
+    className: cn("text-lg font-semibold text-foreground", className),
+    ...props
+  }
+));
+SheetTitle.displayName = SheetPrimitive.Title?.displayName || "SheetTitle";
+var SheetDescription = React25.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React25.createElement(
+  SheetPrimitive.Description,
+  {
+    ref,
+    className: cn("text-sm text-muted-foreground", className),
+    ...props
+  }
+));
+SheetDescription.displayName = SheetPrimitive.Description?.displayName || "SheetDescription";
+
+// src/components/ui/scroll-area.tsx
+import * as React26 from "react";
+import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
+var ScrollArea = React26.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React26.createElement(
+  ScrollAreaPrimitive.Root,
+  {
+    ref,
+    className: cn("relative overflow-hidden", className),
+    ...props
+  },
+  /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.Viewport, { className: "h-full w-full rounded-[inherit]" }, children),
+  /* @__PURE__ */ React26.createElement(ScrollBar, null),
+  /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.Corner, null)
+));
+ScrollArea.displayName = ScrollAreaPrimitive.Root?.displayName || "ScrollArea";
+var ScrollBar = React26.forwardRef(({ className, orientation = "vertical", ...props }, ref) => /* @__PURE__ */ React26.createElement(
+  ScrollAreaPrimitive.ScrollAreaScrollbar,
+  {
+    ref,
+    orientation,
+    className: cn(
+      "flex touch-none select-none transition-colors",
+      orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent p-[1px]",
+      orientation === "horizontal" && "h-2.5 flex-col border-t border-t-transparent p-[1px]",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.ScrollAreaThumb, { className: "relative flex-1 rounded-full bg-border" })
+));
+ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar?.displayName || "ScrollBar";
+
+// src/components/calendar.tsx
+import * as React27 from "react";
+import { ChevronLeft, ChevronRight as ChevronRight2 } from "lucide-react";
+import { DayPicker } from "react-day-picker";
+function Calendar({
+  className,
+  classNames,
+  showOutsideDays = true,
+  ...props
+}) {
+  return /* @__PURE__ */ React27.createElement(
+    DayPicker,
+    {
+      showOutsideDays,
+      className: cn("p-3", className),
+      classNames: {
+        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+        month: "space-y-4",
+        caption: "flex justify-center pt-1 relative items-center",
+        caption_label: "text-sm font-medium",
+        nav: "space-x-1 flex items-center",
+        nav_button: cn(
+          buttonVariants({ variant: "outline" }),
+          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
+        ),
+        nav_button_previous: "absolute left-1",
+        nav_button_next: "absolute right-1",
+        table: "w-full border-collapse space-y-1",
+        head_row: "flex",
+        head_cell: "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
+        row: "flex w-full mt-2",
+        cell: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+        day: cn(
+          buttonVariants({ variant: "ghost" }),
+          "h-9 w-9 p-0 font-normal aria-selected:opacity-100"
+        ),
+        day_range_end: "day-range-end",
+        day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
+        day_today: "bg-accent text-accent-foreground",
+        day_outside: "day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground",
+        day_disabled: "text-muted-foreground opacity-50",
+        day_range_middle: "aria-selected:bg-accent aria-selected:text-accent-foreground",
+        day_hidden: "invisible",
+        ...classNames
+      },
+      components: {
+        Chevron: ({ orientation, ...props2 }) => {
+          const Icon2 = orientation === "left" ? ChevronLeft : ChevronRight2;
+          return /* @__PURE__ */ React27.createElement(Icon2, { className: "h-4 w-4", ...props2 });
+        }
+      },
+      ...props
+    }
+  );
+}
+Calendar.displayName = "Calendar";
+
+// src/components/ui/accordion.tsx
+import * as React28 from "react";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { ChevronDown as ChevronDown2 } from "lucide-react";
+var Accordion = AccordionPrimitive.Root;
+var AccordionItem = React28.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React28.createElement(
+  AccordionPrimitive.Item,
+  {
+    ref,
+    className: cn("border-b", className),
+    value: "",
+    ...props
+  }
+));
+AccordionItem.displayName = "AccordionItem";
+var AccordionTrigger = React28.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React28.createElement(AccordionPrimitive.Header, { className: "flex" }, /* @__PURE__ */ React28.createElement(
+  AccordionPrimitive.Trigger,
+  {
+    ref,
+    className: cn(
+      "flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React28.createElement(ChevronDown2, { className: "h-4 w-4 shrink-0 transition-transform duration-200" })
+)));
+AccordionTrigger.displayName = AccordionPrimitive.Trigger?.displayName || "AccordionTrigger";
+var AccordionContent = React28.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React28.createElement(
+  AccordionPrimitive.Content,
+  {
+    ref,
+    className: "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
+    ...props
+  },
+  /* @__PURE__ */ React28.createElement("div", { className: cn("pb-4 pt-0", className) }, children)
+));
+AccordionContent.displayName = AccordionPrimitive.Content?.displayName || "AccordionContent";
+
+// src/components/sidebar.tsx
+import * as React30 from "react";
+import { Slot as Slot3 } from "@radix-ui/react-slot";
+import { cva as cva8 } from "class-variance-authority";
+import { PanelLeft } from "lucide-react";
+
+// src/hooks/use-mobile.tsx
+import * as React29 from "react";
+var MOBILE_BREAKPOINT = 768;
+function useIsMobile() {
+  const [isMobile, setIsMobile] = React29.useState(void 0);
+  React29.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
+    const onChange = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    };
+    mql.addEventListener("change", onChange);
+    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+  return !!isMobile;
+}
+
+// src/components/sidebar.tsx
+var SIDEBAR_COOKIE_NAME = "sidebar_state";
+var SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
+var SIDEBAR_WIDTH = "16rem";
+var SIDEBAR_WIDTH_MOBILE = "18rem";
+var SIDEBAR_WIDTH_ICON = "3rem";
+var SIDEBAR_KEYBOARD_SHORTCUT = "b";
+var SidebarContext = React30.createContext(null);
+function useSidebar() {
+  const context = React30.useContext(SidebarContext);
+  if (!context) {
+    throw new Error("useSidebar must be used within a SidebarProvider.");
+  }
+  return context;
+}
+var SidebarProvider = React30.forwardRef(
+  ({
+    defaultOpen = true,
+    open: openProp,
+    onOpenChange: setOpenProp,
+    className,
+    style,
+    children,
+    ...props
+  }, ref) => {
+    const isMobile = useIsMobile();
+    const [openMobile, setOpenMobile] = React30.useState(false);
+    const [_open, _setOpen] = React30.useState(defaultOpen);
+    const open = openProp ?? _open;
+    const setOpen = React30.useCallback(
+      (value) => {
+        const openState = typeof value === "function" ? value(open) : value;
+        if (setOpenProp) {
+          setOpenProp(openState);
+        } else {
+          _setOpen(openState);
+        }
+        document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+      },
+      [setOpenProp, open]
+    );
+    const toggleSidebar = React30.useCallback(() => {
+      return isMobile ? setOpenMobile((open2) => !open2) : setOpen((open2) => !open2);
+    }, [isMobile, setOpen, setOpenMobile]);
+    React30.useEffect(() => {
+      if (typeof window === "undefined") return;
+      const handleKeyDown = (event) => {
+        if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
+          event.preventDefault();
+          toggleSidebar();
+        }
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [toggleSidebar]);
+    const state = open ? "expanded" : "collapsed";
+    const contextValue = React30.useMemo(
+      () => ({
+        state,
+        open,
+        setOpen,
+        isMobile,
+        openMobile,
+        setOpenMobile,
+        toggleSidebar
+      }),
+      [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
+    );
+    return /* @__PURE__ */ React30.createElement(SidebarContext.Provider, { value: contextValue }, /* @__PURE__ */ React30.createElement(TooltipProvider, { delayDuration: 0 }, /* @__PURE__ */ React30.createElement(
+      "div",
+      {
+        style: {
+          "--sidebar-width": SIDEBAR_WIDTH,
+          "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+          ...style
+        },
+        className: cn(
+          "group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-background",
+          className
+        ),
+        ref,
+        ...props
+      },
+      children
+    )));
+  }
+);
+SidebarProvider.displayName = "SidebarProvider";
+var Sidebar = React30.forwardRef(
+  ({
+    side = "left",
+    variant = "sidebar",
+    collapsible = "offcanvas",
+    className,
+    children,
+    ...props
+  }, ref) => {
+    const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+    if (isMobile === void 0) {
+      return /* @__PURE__ */ React30.createElement(
+        "div",
+        {
+          className: cn(
+            "group peer hidden md:block text-foreground"
+          )
+        },
+        /* @__PURE__ */ React30.createElement(
+          "div",
+          {
+            className: cn(
+              "relative h-svh w-[--sidebar-width] bg-transparent"
+            )
+          }
+        )
+      );
+    }
+    if (collapsible === "none") {
+      return /* @__PURE__ */ React30.createElement(
+        "div",
+        {
+          className: cn(
+            "flex h-full w-[--sidebar-width] flex-col bg-background text-foreground",
+            className
+          ),
+          ref,
+          ...props
+        },
+        children
+      );
+    }
+    if (isMobile) {
+      return /* @__PURE__ */ React30.createElement(Sheet, { open: openMobile, onOpenChange: setOpenMobile, ...props }, /* @__PURE__ */ React30.createElement(
+        SheetContent,
+        {
+          "data-sidebar": "sidebar",
+          "data-mobile": "true",
+          className: "w-[--sidebar-width] bg-background p-0 text-foreground [&>button]:hidden",
+          style: {
+            "--sidebar-width": SIDEBAR_WIDTH_MOBILE
+          },
+          side
+        },
+        /* @__PURE__ */ React30.createElement(SheetTitle, { className: "sr-only" }, "Admin Menu"),
+        /* @__PURE__ */ React30.createElement(SheetDescription, { className: "sr-only" }, "Navigate the admin panel using the links below."),
+        /* @__PURE__ */ React30.createElement("div", { className: "flex h-full w-full flex-col" }, children)
+      ));
+    }
+    return /* @__PURE__ */ React30.createElement(
+      "div",
+      {
+        ref,
+        className: "group peer hidden md:block text-foreground",
+        "data-state": state,
+        "data-collapsible": state === "collapsed" ? collapsible : "",
+        "data-variant": variant,
+        "data-side": side
+      },
+      /* @__PURE__ */ React30.createElement(
+        "div",
+        {
+          className: cn(
+            "duration-200 relative h-svh w-[--sidebar-width] bg-transparent transition-[width] ease-linear",
+            "group-data-[collapsible=offcanvas]:w-0",
+            "group-data-[side=right]:rotate-180",
+            variant === "floating" || variant === "inset" ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon]"
+          )
+        }
+      ),
+      /* @__PURE__ */ React30.createElement(
+        "div",
+        {
+          className: cn(
+            "duration-200 fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] ease-linear md:flex",
+            side === "left" ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]" : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
+            // Adjust the padding for floating and inset variants.
+            variant === "floating" || variant === "inset" ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            className
+          ),
+          ...props
+        },
+        /* @__PURE__ */ React30.createElement(
+          "div",
+          {
+            "data-sidebar": "sidebar",
+            className: "flex h-full w-full flex-col bg-background group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-border group-data-[variant=floating]:shadow"
+          },
+          children
+        )
+      )
+    );
+  }
+);
+Sidebar.displayName = "Sidebar";
+var SidebarTrigger = React30.forwardRef(({ className, onClick, children, ...props }, ref) => {
+  const { toggleSidebar } = useSidebar();
+  return /* @__PURE__ */ React30.createElement(
+    Button,
+    {
+      ref,
+      "data-sidebar": "trigger",
+      variant: "ghost",
+      size: "icon",
+      className: cn("h-7 w-7", className),
+      onClick: (event) => {
+        onClick?.(event);
+        toggleSidebar();
+      },
+      ...props
+    },
+    children ?? /* @__PURE__ */ React30.createElement(PanelLeft, null),
+    /* @__PURE__ */ React30.createElement("span", { className: "sr-only" }, "Toggle Sidebar")
+  );
+});
+SidebarTrigger.displayName = "SidebarTrigger";
+var SidebarRail = React30.forwardRef(({ className, ...props }, ref) => {
+  const { toggleSidebar } = useSidebar();
+  return /* @__PURE__ */ React30.createElement(
+    "button",
+    {
+      ref,
+      "data-sidebar": "rail",
+      "aria-label": "Toggle Sidebar",
+      tabIndex: -1,
+      onClick: toggleSidebar,
+      title: "Toggle Sidebar",
+      className: cn(
+        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-border group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex",
+        "[[data-side=left]_&]:cursor-w-resize [[data-side=right]_&]:cursor-e-resize",
+        "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
+        "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full group-data-[collapsible=offcanvas]:hover:bg-background",
+        "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
+        "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarRail.displayName = "SidebarRail";
+var SidebarInset = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    "main",
+    {
+      ref,
+      className: cn(
+        "relative flex min-h-svh flex-1 flex-col bg-background",
+        "peer-data-[variant=inset]:min-h-[calc(100svh-theme(spacing.4))] md:peer-data-[variant=inset]:m-2 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ml-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarInset.displayName = "SidebarInset";
+var SidebarInput = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    Input,
+    {
+      ref,
+      "data-sidebar": "input",
+      className: cn(
+        "h-8 w-full bg-background shadow-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarInput.displayName = "SidebarInput";
+var SidebarHeader = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    {
+      ref,
+      "data-sidebar": "header",
+      className: cn("flex flex-col gap-2 p-2", className),
+      ...props
+    }
+  );
+});
+SidebarHeader.displayName = "SidebarHeader";
+var SidebarFooter = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    {
+      ref,
+      "data-sidebar": "footer",
+      className: cn("flex flex-col gap-2 p-2", className),
+      ...props
+    }
+  );
+});
+SidebarFooter.displayName = "SidebarFooter";
+var SidebarSeparator = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    Separator3,
+    {
+      ref,
+      "data-sidebar": "separator",
+      className: cn("mx-2 w-auto bg-border", className),
+      ...props
+    }
+  );
+});
+SidebarSeparator.displayName = "SidebarSeparator";
+var SidebarContent = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    {
+      ref,
+      "data-sidebar": "content",
+      className: cn(
+        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarContent.displayName = "SidebarContent";
+var SidebarGroup = React30.forwardRef(({ className, ...props }, ref) => {
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    {
+      ref,
+      "data-sidebar": "group",
+      className: cn("relative flex w-full min-w-0 flex-col p-2", className),
+      ...props
+    }
+  );
+});
+SidebarGroup.displayName = "SidebarGroup";
+var SidebarGroupLabel = React30.forwardRef(({ className, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot3 : "div";
+  return /* @__PURE__ */ React30.createElement(
+    Comp,
+    {
+      ref,
+      "data-sidebar": "group-label",
+      className: cn(
+        "duration-200 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-foreground/70 outline-none ring-ring focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarGroupLabel.displayName = "SidebarGroupLabel";
+var SidebarGroupAction = React30.forwardRef(({ className, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot3 : "button";
+  return /* @__PURE__ */ React30.createElement(
+    Comp,
+    {
+      ref,
+      "data-sidebar": "group-action",
+      className: cn(
+        "absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-foreground outline-none ring-ring transition-transform hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        // Increases the hit area of the button on mobile.
+        "after:absolute after:-inset-2 after:md:hidden",
+        "group-data-[collapsible=icon]:hidden",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarGroupAction.displayName = "SidebarGroupAction";
+var SidebarGroupContent = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
+  "div",
+  {
+    ref,
+    "data-sidebar": "group-content",
+    className: cn("w-full text-sm", className),
+    ...props
+  }
+));
+SidebarGroupContent.displayName = "SidebarGroupContent";
+var SidebarMenu = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
+  "ul",
+  {
+    ref,
+    "data-sidebar": "menu",
+    className: cn("flex w-full min-w-0 flex-col gap-1", className),
+    ...props
+  }
+));
+SidebarMenu.displayName = "SidebarMenu";
+var SidebarMenuItem = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
+  "li",
+  {
+    ref,
+    "data-sidebar": "menu-item",
+    className: cn("group/menu-item relative", className),
+    ...props
+  }
+));
+SidebarMenuItem.displayName = "SidebarMenuItem";
+var sidebarMenuButtonVariants = cva8(
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-ring transition-[width,height,padding] hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 active:bg-accent active:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[state=open]:hover:bg-accent data-[state=open]:hover:text-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default: "hover:bg-accent hover:text-accent-foreground",
+        outline: "bg-background shadow-[0_0_0_1px_hsl(var(--border))] hover:bg-accent hover:text-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--accent))]"
+      },
+      size: {
+        default: "h-8 text-sm",
+        sm: "h-7 text-xs",
+        lg: "h-12 text-sm group-data-[collapsible=icon]:!p-0"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var SidebarMenuButton = React30.forwardRef(
+  ({
+    asChild = false,
+    isActive = false,
+    variant = "default",
+    size = "default",
+    tooltip,
+    className,
+    ...props
+  }, ref) => {
+    const Comp = asChild ? Slot3 : "button";
+    const { isMobile, state } = useSidebar();
+    const button = /* @__PURE__ */ React30.createElement(
+      Comp,
+      {
+        ref,
+        "data-sidebar": "menu-button",
+        "data-size": size,
+        "data-active": isActive,
+        className: cn(sidebarMenuButtonVariants({ variant, size, className })),
+        ...props
+      }
+    );
+    if (!tooltip) {
+      return button;
+    }
+    if (typeof tooltip === "string") {
+      tooltip = {
+        children: tooltip
+      };
+    }
+    return /* @__PURE__ */ React30.createElement(Tooltip, null, /* @__PURE__ */ React30.createElement(TooltipTrigger, { asChild: true }, button), /* @__PURE__ */ React30.createElement(
+      TooltipContent,
+      {
+        side: "right",
+        align: "center",
+        hidden: state !== "collapsed" || !!isMobile,
+        ...tooltip
+      }
+    ));
+  }
+);
+SidebarMenuButton.displayName = "SidebarMenuButton";
+var SidebarMenuAction = React30.forwardRef(({ className, asChild = false, showOnHover = false, ...props }, ref) => {
+  const Comp = asChild ? Slot3 : "button";
+  return /* @__PURE__ */ React30.createElement(
+    Comp,
+    {
+      ref,
+      "data-sidebar": "menu-action",
+      className: cn(
+        "absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-foreground outline-none ring-ring transition-transform hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 peer-hover/menu-button:text-accent-foreground [&>svg]:size-4 [&>svg]:shrink-0",
+        // Increases the hit area of the button on mobile.
+        "after:absolute after:-inset-2 after:md:hidden",
+        "peer-data-[size=sm]/menu-button:top-1",
+        "peer-data-[size=default]/menu-button:top-1.5",
+        "peer-data-[size=lg]/menu-button:top-2.5",
+        "group-data-[collapsible=icon]:hidden",
+        showOnHover && "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-accent-foreground md:opacity-0",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarMenuAction.displayName = "SidebarMenuAction";
+var SidebarMenuBadge = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
+  "div",
+  {
+    ref,
+    "data-sidebar": "menu-badge",
+    className: cn(
+      "absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-foreground select-none pointer-events-none",
+      "peer-hover/menu-button:text-accent-foreground peer-data-[active=true]/menu-button:text-accent-foreground",
+      "peer-data-[size=sm]/menu-button:top-1",
+      "peer-data-[size=default]/menu-button:top-1.5",
+      "peer-data-[size=lg]/menu-button:top-2.5",
+      "group-data-[collapsible=icon]:hidden",
+      className
+    ),
+    ...props
+  }
+));
+SidebarMenuBadge.displayName = "SidebarMenuBadge";
+var SidebarMenuSkeleton = React30.forwardRef(({ className, showIcon = false, ...props }, ref) => {
+  const width = React30.useMemo(() => {
+    return `${Math.floor(Math.random() * 40) + 50}%`;
+  }, []);
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    {
+      ref,
+      "data-sidebar": "menu-skeleton",
+      className: cn("rounded-md h-8 flex gap-2 px-2 items-center", className),
+      ...props
+    },
+    showIcon && /* @__PURE__ */ React30.createElement(
+      Skeleton,
+      {
+        className: "size-4 rounded-md",
+        "data-sidebar": "menu-skeleton-icon"
+      }
+    ),
+    /* @__PURE__ */ React30.createElement(
+      Skeleton,
+      {
+        className: "h-4 flex-1 max-w-[--skeleton-width]",
+        "data-sidebar": "menu-skeleton-text",
+        style: {
+          "--skeleton-width": width
+        }
+      }
+    )
+  );
+});
+SidebarMenuSkeleton.displayName = "SidebarMenuSkeleton";
+var SidebarMenuSub = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
+  "ul",
+  {
+    ref,
+    "data-sidebar": "menu-sub",
+    className: cn(
+      "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-border px-2.5 py-0.5",
+      "group-data-[collapsible=icon]:hidden",
+      className
+    ),
+    ...props
+  }
+));
+SidebarMenuSub.displayName = "SidebarMenuSub";
+var SidebarMenuSubItem = React30.forwardRef(({ ...props }, ref) => /* @__PURE__ */ React30.createElement("li", { ref, ...props }));
+SidebarMenuSubItem.displayName = "SidebarMenuSubItem";
+var SidebarMenuSubButton = React30.forwardRef(({ asChild = false, size = "md", isActive, className, ...props }, ref) => {
+  const Comp = asChild ? Slot3 : "a";
+  return /* @__PURE__ */ React30.createElement(
+    Comp,
+    {
+      ref,
+      "data-sidebar": "menu-sub-button",
+      "data-size": size,
+      "data-active": isActive,
+      className: cn(
+        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-foreground outline-none ring-ring hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 active:bg-accent active:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-accent-foreground",
+        "data-[active=true]:bg-accent data-[active=true]:text-accent-foreground",
+        size === "sm" && "text-xs",
+        size === "md" && "text-sm",
+        "group-data-[collapsible=icon]:hidden",
+        className
+      ),
+      ...props
+    }
+  );
+});
+SidebarMenuSubButton.displayName = "SidebarMenuSubButton";
+
+// src/components/ui/progress.tsx
+import * as React31 from "react";
+import * as ProgressPrimitive from "@radix-ui/react-progress";
+var Progress = React31.forwardRef(({ className, value, ...props }, ref) => /* @__PURE__ */ React31.createElement(
+  ProgressPrimitive.Root,
+  {
+    ref,
+    className: cn(
+      "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React31.createElement(
+    ProgressPrimitive.Indicator,
+    {
+      className: "h-full w-full flex-1 bg-primary transition-all",
+      style: { transform: `translateX(-${100 - (value || 0)}%)` }
+    }
+  )
+));
+Progress.displayName = ProgressPrimitive.Root?.displayName || "Progress";
+
+// src/components/ui/popover.tsx
+import * as React32 from "react";
+import * as PopoverPrimitive from "@radix-ui/react-popover";
+var Popover = PopoverPrimitive.Root;
+var PopoverTrigger = PopoverPrimitive.Trigger;
+var PopoverContent = React32.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React32.createElement(PopoverPrimitive.Portal, null, /* @__PURE__ */ React32.createElement(
+  PopoverPrimitive.Content,
+  {
+    ref,
+    align,
+    sideOffset,
+    className: cn(
+      "z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+)));
+PopoverContent.displayName = PopoverPrimitive.Content?.displayName || "PopoverContent";
+
+// src/components/menubar.tsx
+import * as React33 from "react";
+import * as MenubarPrimitive from "@radix-ui/react-menubar";
+import { Check as Check4, ChevronRight as ChevronRight3, Circle as Circle3 } from "lucide-react";
+function MenubarMenu({
+  ...props
+}) {
+  return /* @__PURE__ */ React33.createElement(MenubarPrimitive.Menu, { ...props, as: true, any: true });
+}
+var Menubar = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.Root,
+  {
+    ref,
+    className: cn(
+      "flex h-10 items-center space-x-1 rounded-md border bg-background p-1",
+      className
+    ),
+    ...props
+  }
+));
+Menubar.displayName = MenubarPrimitive.Root?.displayName || "Menubar";
+var MenubarTrigger = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.Trigger,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+      className
+    ),
+    ...props
+  }
+));
+MenubarTrigger.displayName = MenubarPrimitive.Trigger?.displayName || "MenubarTrigger";
+var MenubarSubTrigger = React33.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.SubTrigger,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React33.createElement(ChevronRight3, { className: "ml-auto h-4 w-4" })
+));
+MenubarSubTrigger.displayName = MenubarPrimitive.SubTrigger?.displayName || "MenubarSubTrigger";
+var MenubarSubContent = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.SubContent,
+  {
+    ref,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+));
+MenubarSubContent.displayName = MenubarPrimitive.SubContent?.displayName || "MenubarSubContent";
+var MenubarContent = React33.forwardRef(
+  ({ className, align = "start", alignOffset = -4, sideOffset = 8, ...props }, ref) => /* @__PURE__ */ React33.createElement(MenubarPrimitive.Portal, null, /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.Content,
+    {
+      ref,
+      align,
+      alignOffset,
+      sideOffset,
+      className: cn(
+        "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      ),
+      ...props
+    }
+  ))
+);
+MenubarContent.displayName = MenubarPrimitive.Content?.displayName || "MenubarContent";
+var MenubarItem = React33.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.Item,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+MenubarItem.displayName = MenubarPrimitive.Item?.displayName || "MenubarItem";
+var MenubarCheckboxItem = React33.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.CheckboxItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    checked,
+    ...props
+  },
+  /* @__PURE__ */ React33.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React33.createElement(MenubarPrimitive.ItemIndicator, null, /* @__PURE__ */ React33.createElement(Check4, { className: "h-4 w-4" }))),
+  children
+));
+MenubarCheckboxItem.displayName = MenubarPrimitive.CheckboxItem?.displayName || "MenubarCheckboxItem";
+var MenubarRadioItem = React33.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.RadioItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    value: "",
+    ...props
+  },
+  /* @__PURE__ */ React33.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React33.createElement(MenubarPrimitive.ItemIndicator, null, /* @__PURE__ */ React33.createElement(Circle3, { className: "h-2 w-2 fill-current" }))),
+  children
+));
+MenubarRadioItem.displayName = MenubarPrimitive.RadioItem?.displayName || "MenubarRadioItem";
+var MenubarLabel = React33.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.Label,
+  {
+    ref,
+    className: cn(
+      "px-2 py-1.5 text-sm font-semibold",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+MenubarLabel.displayName = MenubarPrimitive.Label?.displayName || "MenubarLabel";
+var MenubarSeparator = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
+  MenubarPrimitive.Separator,
+  {
+    ref,
+    className: cn("-mx-1 my-1 h-px bg-muted", className),
+    ...props
+  }
+));
+MenubarSeparator.displayName = MenubarPrimitive.Separator?.displayName || "MenubarSeparator";
+var MenubarShortcut = ({
+  className,
+  ...props
+}) => {
+  return /* @__PURE__ */ React33.createElement(
+    "span",
+    {
+      className: cn(
+        "ml-auto text-xs tracking-widest text-muted-foreground",
+        className
+      ),
+      ...props
+    }
+  );
+};
+MenubarShortcut.displayname = "MenubarShortcut";
+
+// src/components/ui/slider.tsx
+import * as React34 from "react";
+import * as SliderPrimitive from "@radix-ui/react-slider";
+var Slider = React34.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React34.createElement(
+  SliderPrimitive.Root,
+  {
+    ref,
+    className: cn(
+      "relative flex w-full touch-none select-none items-center",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React34.createElement(SliderPrimitive.Track, { className: "relative h-2 w-full grow overflow-hidden rounded-full bg-secondary" }, /* @__PURE__ */ React34.createElement(SliderPrimitive.Range, { className: "absolute h-full bg-primary" })),
+  /* @__PURE__ */ React34.createElement(SliderPrimitive.Thumb, { className: "block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" })
+));
+Slider.displayName = SliderPrimitive.Root?.displayName || "Slider";
+
+// src/components/ui/breadcrumb.tsx
+import * as React35 from "react";
+import { Slot as Slot4 } from "@radix-ui/react-slot";
+import { ChevronRight as ChevronRight4, MoreHorizontal } from "lucide-react";
+var Breadcrumb = React35.forwardRef(({ ...props }, ref) => /* @__PURE__ */ React35.createElement("nav", { ref, "aria-label": "breadcrumb", ...props }));
+Breadcrumb.displayName = "Breadcrumb";
+var BreadcrumbList = React35.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React35.createElement(
+  "ol",
+  {
+    ref,
+    className: cn(
+      "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
+      className
+    ),
+    ...props
+  }
+));
+BreadcrumbList.displayName = "BreadcrumbList";
+var BreadcrumbItem = React35.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React35.createElement(
+  "li",
+  {
+    ref,
+    className: cn("inline-flex items-center gap-1.5", className),
+    ...props
+  }
+));
+BreadcrumbItem.displayName = "BreadcrumbItem";
+var BreadcrumbLink = React35.forwardRef(({ asChild, className, ...props }, ref) => {
+  const Comp = asChild ? Slot4 : "a";
+  return /* @__PURE__ */ React35.createElement(
+    Comp,
+    {
+      ref,
+      className: cn("transition-colors hover:text-foreground", className),
+      ...props
+    }
+  );
+});
+BreadcrumbLink.displayName = "BreadcrumbLink";
+var BreadcrumbPage = React35.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React35.createElement(
+  "span",
+  {
+    ref,
+    role: "link",
+    "aria-disabled": "true",
+    "aria-current": "page",
+    className: cn("font-normal text-foreground", className),
+    ...props
+  }
+));
+BreadcrumbPage.displayName = "BreadcrumbPage";
+var BreadcrumbSeparator = ({
+  children,
+  className,
+  ...props
+}) => /* @__PURE__ */ React35.createElement(
+  "li",
+  {
+    role: "presentation",
+    "aria-hidden": "true",
+    className: cn("[&>svg]:size-3.5", className),
+    ...props
+  },
+  children ?? /* @__PURE__ */ React35.createElement(ChevronRight4, null)
+);
+BreadcrumbSeparator.displayName = "BreadcrumbSeparator";
+var BreadcrumbEllipsis = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React35.createElement(
+  "span",
+  {
+    role: "presentation",
+    "aria-hidden": "true",
+    className: cn("flex h-9 w-9 items-center justify-center", className),
+    ...props
+  },
+  /* @__PURE__ */ React35.createElement(MoreHorizontal, { className: "h-4 w-4" }),
+  /* @__PURE__ */ React35.createElement("span", { className: "sr-only" }, "More")
+);
+BreadcrumbEllipsis.displayName = "BreadcrumbEllipsis";
+
+// src/components/ui/command.tsx
+import * as React36 from "react";
+import { Command as CommandPrimitive } from "cmdk";
+import { Search } from "lucide-react";
+var Command = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
+  CommandPrimitive,
+  {
+    ref,
+    className: cn(
+      "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
+      className
+    ),
+    ...props
+  }
+));
+Command.displayName = CommandPrimitive?.displayName || "Command";
+var CommandDialog = ({ children, ...props }) => {
+  return /* @__PURE__ */ React36.createElement(Dialog, { ...props }, /* @__PURE__ */ React36.createElement(DialogContent, { className: "overflow-hidden p-0 shadow-lg" }, /* @__PURE__ */ React36.createElement(Command, { className: "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5" }, children)));
+};
+var CommandInput = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement("div", { className: "flex items-center border-b px-3", "cmdk-input-wrapper": "" }, /* @__PURE__ */ React36.createElement(Search, { className: "mr-2 h-4 w-4 shrink-0 opacity-50" }), /* @__PURE__ */ React36.createElement(
+  CommandPrimitive.Input,
+  {
+    ref,
+    className: cn(
+      "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+      className
+    ),
+    ...props
+  }
+)));
+CommandInput.displayName = CommandPrimitive.Input?.displayName || "CommandInput";
+var CommandList = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
+  CommandPrimitive.List,
+  {
+    ref,
+    className: cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className),
+    ...props
+  }
+));
+CommandList.displayName = CommandPrimitive.List?.displayName || "CommandList";
+var CommandEmpty = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
+  CommandPrimitive.Empty,
+  {
+    ref,
+    className: cn("py-6 text-center text-sm", className),
+    ...props
+  }
+));
+CommandEmpty.displayName = CommandPrimitive.Empty?.displayName || "CommandEmpty";
+var CommandGroup = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
+  CommandPrimitive.Group,
+  {
+    ref,
+    className: cn(
+      "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
+      className
+    ),
+    ...props
+  }
+));
+CommandGroup.displayName = CommandPrimitive.Group?.displayName || "CommandGroup";
+var CommandSeparator = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
+  CommandPrimitive.Separator,
+  {
+    ref,
+    className: cn("-mx-1 h-px bg-border", className),
+    ...props
+  }
+));
+CommandSeparator.displayName = CommandPrimitive.Separator?.displayName || "CommandSeparator";
+var CommandItem = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
+  CommandPrimitive.Item,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    ...props
+  }
+));
+CommandItem.displayName = CommandPrimitive.Item?.displayName || "CommandItem";
+var CommandShortcut = ({
+  className,
+  ...props
+}) => {
+  return /* @__PURE__ */ React36.createElement(
+    "span",
+    {
+      className: cn(
+        "ml-auto text-xs tracking-widest text-muted-foreground",
+        className
+      ),
+      ...props
+    }
+  );
+};
+CommandShortcut.displayName = "CommandShortcut";
+
+// src/components/ui/hover-card.tsx
+import * as React37 from "react";
+import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
+var HoverCard = HoverCardPrimitive.Root;
+var HoverCardTrigger = HoverCardPrimitive.Trigger;
+var HoverCardContent = React37.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React37.createElement(
+  HoverCardPrimitive.Content,
+  {
+    ref,
+    align,
+    sideOffset,
+    className: cn(
+      "z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+));
+HoverCardContent.displayName = HoverCardPrimitive.Content?.displayName || "HoverCardContent";
+
+// src/components/ui/navigation-menu.tsx
+import * as React38 from "react";
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cva as cva9 } from "class-variance-authority";
+import { ChevronDown as ChevronDown3 } from "lucide-react";
+var NavigationMenu = React38.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React38.createElement(
+  NavigationMenuPrimitive.Root,
+  {
+    ref,
+    className: cn(
+      "relative z-10 flex max-w-max flex-1 items-center justify-center",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React38.createElement(NavigationMenuViewport, null)
+));
+NavigationMenu.displayName = NavigationMenuPrimitive.Root?.displayName || "NavigationMenu";
+var NavigationMenuList = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement(
+  NavigationMenuPrimitive.List,
+  {
+    ref,
+    className: cn(
+      "group flex flex-1 list-none items-center justify-center space-x-1",
+      className
+    ),
+    ...props
+  }
+));
+NavigationMenuList.displayName = NavigationMenuPrimitive.List?.displayName || "NavigationMenuList";
+var NavigationMenuItem = NavigationMenuPrimitive.Item;
+var navigationMenuTriggerStyle = cva9(
+  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+);
+var NavigationMenuTrigger = React38.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React38.createElement(
+  NavigationMenuPrimitive.Trigger,
+  {
+    ref,
+    className: cn(navigationMenuTriggerStyle(), "group", className),
+    ...props
+  },
+  children,
+  " ",
+  /* @__PURE__ */ React38.createElement(
+    ChevronDown3,
+    {
+      className: "relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180",
+      "aria-hidden": "true"
+    }
+  )
+));
+NavigationMenuTrigger.displayName = NavigationMenuPrimitive.Trigger?.displayName || "NavigationMenuTrigger";
+var NavigationMenuContent = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement(
+  NavigationMenuPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
+      className
+    ),
+    ...props
+  }
+));
+NavigationMenuContent.displayName = NavigationMenuPrimitive.Content?.displayName || "NavigationMenuContent";
+var NavigationMenuLink = NavigationMenuPrimitive.Link;
+var NavigationMenuViewport = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement("div", { className: cn("absolute left-0 top-full flex justify-center") }, /* @__PURE__ */ React38.createElement(
+  NavigationMenuPrimitive.Viewport,
+  {
+    className: cn(
+      "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
+      className
+    ),
+    ref,
+    ...props
+  }
+)));
+NavigationMenuViewport.displayName = NavigationMenuPrimitive.Viewport.displayName;
+var NavigationMenuIndicator = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement(
+  NavigationMenuPrimitive.Indicator,
+  {
+    ref,
+    className: cn(
+      "top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React38.createElement("div", { className: "relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" })
+));
+NavigationMenuIndicator.displayName = NavigationMenuPrimitive.Indicator.displayName;
+
+// src/components/ui/pagination.tsx
+import * as React39 from "react";
+import { ChevronLeft as ChevronLeft2, ChevronRight as ChevronRight5, MoreHorizontal as MoreHorizontal2 } from "lucide-react";
+var Pagination = ({ className, ...props }) => /* @__PURE__ */ React39.createElement(
+  "nav",
+  {
+    role: "navigation",
+    "aria-label": "pagination",
+    className: cn("mx-auto flex w-full justify-center", className),
+    ...props
+  }
+);
+Pagination.displayName = "Pagination";
+var PaginationContent = React39.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React39.createElement(
+  "ul",
+  {
+    ref,
+    className: cn("flex flex-row items-center gap-1", className),
+    ...props
+  }
+));
+PaginationContent.displayName = "PaginationContent";
+var PaginationItem = React39.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ React39.createElement("li", { ref, className: cn("", className), ...props })
+);
+PaginationItem.displayName = "PaginationItem";
+var PaginationLink = ({
+  className,
+  isActive,
+  size = "icon",
+  ...props
+}) => /* @__PURE__ */ React39.createElement(
+  "a",
+  {
+    "aria-current": isActive ? "page" : void 0,
+    className: cn(
+      buttonVariants({
+        variant: isActive ? "outline" : "ghost",
+        size
+      }),
+      className
+    ),
+    ...props
+  }
+);
+PaginationLink.displayName = "PaginationLink";
+var PaginationPrevious = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React39.createElement(
+  PaginationLink,
+  {
+    "aria-label": "Go to previous page",
+    size: "default",
+    className: cn("gap-1 pl-2.5", className),
+    ...props
+  },
+  /* @__PURE__ */ React39.createElement(ChevronLeft2, { className: "h-4 w-4" }),
+  /* @__PURE__ */ React39.createElement("span", null, "Previous")
+);
+PaginationPrevious.displayName = "PaginationPrevious";
+var PaginationNext = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React39.createElement(
+  PaginationLink,
+  {
+    "aria-label": "Go to next page",
+    size: "default",
+    className: cn("gap-1 pr-2.5", className),
+    ...props
+  },
+  /* @__PURE__ */ React39.createElement("span", null, "Next"),
+  /* @__PURE__ */ React39.createElement(ChevronRight5, { className: "h-4 w-4" })
+);
+PaginationNext.displayName = "PaginationNext";
+var PaginationEllipsis = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React39.createElement(
+  "span",
+  {
+    "aria-hidden": true,
+    className: cn("flex h-9 w-9 items-center justify-center", className),
+    ...props
+  },
+  /* @__PURE__ */ React39.createElement(MoreHorizontal2, { className: "h-4 w-4" }),
+  /* @__PURE__ */ React39.createElement("span", { className: "sr-only" }, "More pages")
+);
+PaginationEllipsis.displayName = "PaginationEllipsis";
+
+// src/components/ui/toggle.tsx
+import * as React40 from "react";
+import * as TogglePrimitive from "@radix-ui/react-toggle";
+import { cva as cva10 } from "class-variance-authority";
+var toggleVariants = cva10(
+  "inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground",
+  {
+    variants: {
+      variant: {
+        default: "bg-transparent",
+        outline: "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground"
+      },
+      size: {
+        default: "h-10 px-3",
+        sm: "h-9 px-2.5",
+        lg: "h-11 px-5"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var Toggle = React40.forwardRef(({ className, variant, size, ...props }, ref) => /* @__PURE__ */ React40.createElement(
+  TogglePrimitive.Root,
+  {
+    ref,
+    className: cn(toggleVariants({ variant, size, className })),
+    ...props
+  }
+));
+Toggle.displayName = TogglePrimitive.Root?.displayName || "Toggle";
+
+// src/components/ui/toggle-group.tsx
+import * as React41 from "react";
+import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group";
+import { cva as cva11 } from "class-variance-authority";
+var toggleGroupVariants = cva11(
+  "inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground",
+  {
+    variants: {
+      variant: {
+        default: "bg-transparent",
+        outline: "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground"
+      },
+      size: {
+        default: "h-10 px-3",
+        sm: "h-9 px-2.5",
+        lg: "h-11 px-5"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var ToggleGroup = React41.forwardRef(({ className, variant, size, children, ...props }, ref) => /* @__PURE__ */ React41.createElement(
+  ToggleGroupPrimitive.Root,
+  {
+    ref,
+    className: cn("flex items-center justify-center gap-1", className),
+    ...props
+  },
+  children
+));
+ToggleGroup.displayName = ToggleGroupPrimitive.Root?.displayName || "ToggleGroup";
+var ToggleGroupItem = React41.forwardRef(({ className, children, variant, size, ...props }, ref) => /* @__PURE__ */ React41.createElement(
+  ToggleGroupPrimitive.Item,
+  {
+    ref,
+    className: cn(toggleGroupVariants({ variant, size, className })),
+    ...props
+  },
+  children
+));
+ToggleGroupItem.displayName = ToggleGroupPrimitive.Item?.displayName || "ToggleGroupItem";
+
+// src/components/ui/context-menu.tsx
+import * as React42 from "react";
+import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+import { Check as Check5, ChevronRight as ChevronRight6, Circle as Circle4 } from "lucide-react";
+var ContextMenu = ContextMenuPrimitive.Root;
+var ContextMenuTrigger = ContextMenuPrimitive.Trigger;
+var ContextMenuGroup = ContextMenuPrimitive.Group;
+var ContextMenuPortal = ContextMenuPrimitive.Portal;
+var ContextMenuSub = ContextMenuPrimitive.Sub;
+var ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup;
+var ContextMenuSubTrigger = React42.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.SubTrigger,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  },
+  children,
+  /* @__PURE__ */ React42.createElement(ChevronRight6, { className: "ml-auto h-4 w-4" })
+));
+ContextMenuSubTrigger.displayName = ContextMenuPrimitive.SubTrigger?.displayName || "ContextMenuSubTrigger";
+var ContextMenuSubContent = React42.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.SubContent,
+  {
+    ref,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+));
+ContextMenuSubContent.displayName = ContextMenuPrimitive.SubContent?.displayName || "ContextMenuSubContent";
+var ContextMenuContent = React42.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.Portal, null, /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md animate-in fade-in-80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+)));
+ContextMenuContent.displayName = ContextMenuPrimitive.Content?.displayName || "ContextMenuContent";
+var ContextMenuItem = React42.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.Item,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+ContextMenuItem.displayName = ContextMenuPrimitive.Item?.displayName || "ContextMenuItem";
+var ContextMenuCheckboxItem = React42.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.CheckboxItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    checked,
+    ...props
+  },
+  /* @__PURE__ */ React42.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React42.createElement(Check5, { className: "h-4 w-4" }))),
+  children
+));
+ContextMenuCheckboxItem.displayName = ContextMenuPrimitive.CheckboxItem?.displayName || "ContextMenuCheckboxItem";
+var ContextMenuRadioItem = React42.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.RadioItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    value: "",
+    ...props
+  },
+  /* @__PURE__ */ React42.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React42.createElement(Circle4, { className: "h-2 w-2 fill-current" }))),
+  children
+));
+ContextMenuRadioItem.displayName = ContextMenuPrimitive.RadioItem?.displayName || "ContextMenuRadioItem";
+var ContextMenuLabel = React42.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.Label,
+  {
+    ref,
+    className: cn(
+      "px-2 py-1.5 text-sm font-semibold text-foreground",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+ContextMenuLabel.displayName = ContextMenuPrimitive.Label?.displayName || "ContextMenuLabel";
+var ContextMenuSeparator = React42.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React42.createElement(
+  ContextMenuPrimitive.Separator,
+  {
+    ref,
+    className: cn("-mx-1 my-1 h-px bg-border", className),
+    ...props
+  }
+));
+ContextMenuSeparator.displayName = ContextMenuPrimitive.Separator?.displayName || "ContextMenuSeparator";
+var ContextMenuShortcut = ({
+  className,
+  ...props
+}) => {
+  return /* @__PURE__ */ React42.createElement(
+    "span",
+    {
+      className: cn(
+        "ml-auto text-xs tracking-widest text-muted-foreground",
+        className
+      ),
+      ...props
+    }
+  );
+};
+ContextMenuShortcut.displayName = "ContextMenuShortcut";
+
+// src/components/ui/collapsible.tsx
+import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+var Collapsible = CollapsiblePrimitive.Root;
+var CollapsibleTrigger2 = CollapsiblePrimitive.CollapsibleTrigger;
+var CollapsibleContent2 = CollapsiblePrimitive.CollapsibleContent;
+
+// src/components/ui/combobox.tsx
+import * as React43 from "react";
+import { Check as Check6, ChevronsUpDown } from "lucide-react";
+function Combobox({
+  options,
+  value,
+  onValueChange,
+  placeholder = "Select option...",
+  searchPlaceholder = "Search...",
+  emptyText = "No option found.",
+  className,
+  disabled
+}) {
+  const [open, setOpen] = React43.useState(false);
+  return /* @__PURE__ */ React43.createElement(Popover, { open, onOpenChange: setOpen }, /* @__PURE__ */ React43.createElement(PopoverTrigger, { asChild: true }, /* @__PURE__ */ React43.createElement(
+    Button,
+    {
+      variant: "outline",
+      role: "combobox",
+      "aria-expanded": open,
+      className: cn("w-full justify-between", className),
+      disabled
+    },
+    value ? options.find((option) => option.value === value)?.label : placeholder,
+    /* @__PURE__ */ React43.createElement(ChevronsUpDown, { className: "ml-2 h-4 w-4 shrink-0 opacity-50" })
+  )), /* @__PURE__ */ React43.createElement("div", { className: "w-full p-0" }, /* @__PURE__ */ React43.createElement("div", null, /* @__PURE__ */ React43.createElement("input", { placeholder: searchPlaceholder, className: "w-full p-2 border rounded" }), /* @__PURE__ */ React43.createElement("div", null, /* @__PURE__ */ React43.createElement("div", { className: "p-2 text-sm text-gray-500" }, emptyText), /* @__PURE__ */ React43.createElement("div", null, options.map((option) => /* @__PURE__ */ React43.createElement(
+    "div",
+    {
+      key: option.value,
+      onClick: () => {
+        onValueChange?.(option.value === value ? "" : option.value);
+        setOpen(false);
+      },
+      className: "cursor-pointer p-2 hover:bg-gray-100 flex items-center"
+    },
+    /* @__PURE__ */ React43.createElement(
+      Check6,
+      {
+        className: cn(
+          "mr-2 h-4 w-4",
+          value === option.value ? "opacity-100" : "opacity-0"
+        )
+      }
+    ),
+    option.label
+  )))))));
+}
+
+// src/components/ui/drawer.tsx
+import * as React44 from "react";
+import { Drawer as DrawerPrimitive } from "vaul";
+var Drawer = ({
+  shouldScaleBackground = true,
+  ...props
+}) => /* @__PURE__ */ React44.createElement(
+  DrawerPrimitive.Root,
+  {
+    shouldScaleBackground,
+    ...props
+  }
+);
+Drawer.displayName = "Drawer";
+var DrawerTrigger = DrawerPrimitive.Trigger;
+var DrawerPortal = DrawerPrimitive.Portal;
+var DrawerClose = DrawerPrimitive.Close;
+var DrawerOverlay = React44.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React44.createElement(
+  DrawerPrimitive.Overlay,
+  {
+    ref,
+    className: cn("fixed inset-0 z-50 bg-black/80", className),
+    ...props
+  }
+));
+DrawerOverlay.displayName = DrawerPrimitive.Overlay?.displayName || "DrawerOverlay";
+var DrawerContent = React44.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React44.createElement(DrawerPortal, null, /* @__PURE__ */ React44.createElement(DrawerOverlay, null), /* @__PURE__ */ React44.createElement(
+  DrawerPrimitive.Content,
+  {
+    ref,
+    className: cn(
+      "fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background",
+      className
+    ),
+    ...props
+  },
+  /* @__PURE__ */ React44.createElement("div", { className: "mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" }),
+  children
+)));
+DrawerContent.displayName = "DrawerContent";
+var DrawerHeader = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React44.createElement(
+  "div",
+  {
+    className: cn("grid gap-1.5 p-4 text-center sm:text-left", className),
+    ...props
+  }
+);
+DrawerHeader.displayName = "DrawerHeader";
+var DrawerFooter = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React44.createElement("div", { className: cn("mt-auto flex flex-col gap-2 p-4", className), ...props });
+DrawerFooter.displayName = "DrawerFooter";
+var DrawerTitle = React44.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React44.createElement(
+  DrawerPrimitive.Title,
+  {
+    ref,
+    className: cn(
+      "text-lg font-semibold leading-none tracking-tight",
+      className
+    ),
+    ...props
+  }
+));
+DrawerTitle.displayName = DrawerPrimitive.Title?.displayName || "DrawerTitle";
+var DrawerDescription = React44.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React44.createElement(
+  DrawerPrimitive.Description,
+  {
+    ref,
+    className: cn("text-sm text-muted-foreground", className),
+    ...props
+  }
+));
+DrawerDescription.displayName = DrawerPrimitive.Description?.displayName || "DrawerDescription";
+
+// src/components/ui/resizable.tsx
+import * as React45 from "react";
+import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
+var ResizablePanelGroup = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React45.createElement(
+  PanelGroup,
+  {
+    className: cn(
+      "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
+      className
+    ),
+    ...props
+  }
+);
+var ResizablePanel = Panel;
+var ResizableHandle = ({
+  withHandle,
+  className,
+  ...props
+}) => /* @__PURE__ */ React45.createElement(
+  PanelResizeHandle,
+  {
+    className: cn(
+      "relative flex w-px items-center justify-center bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:-translate-y-1/2 data-[panel-group-direction=vertical]:after:translate-x-0 [&[data-panel-group-direction=vertical]>div]:rotate-90",
+      className
+    ),
+    ...props
+  },
+  withHandle && /* @__PURE__ */ React45.createElement("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border bg-border" }, /* @__PURE__ */ React45.createElement(
+    "svg",
+    {
+      width: "15",
+      height: "15",
+      viewBox: "0 0 15 15",
+      fill: "none",
+      xmlns: "http://www.w3.org/2000/svg",
+      className: "h-2.5 w-2.5"
+    },
+    /* @__PURE__ */ React45.createElement(
+      "path",
+      {
+        d: "M5.5 4.625C6.12132 4.625 6.625 4.12132 6.625 3.5C6.625 2.87868 6.12132 2.375 5.5 2.375C4.87868 2.375 4.375 2.87868 4.375 3.5C4.375 4.12132 4.87868 4.625 5.5 4.625ZM9.5 4.625C10.1213 4.625 10.625 4.12132 10.625 3.5C10.625 2.87868 10.1213 2.375 9.5 2.375C8.87868 2.375 8.375 2.87868 8.375 3.5C8.375 4.12132 8.87868 4.625 9.5 4.625ZM5.5 8.125C6.12132 8.125 6.625 7.62132 6.625 7C6.625 6.37868 6.12132 5.875 5.5 5.875C4.87868 5.875 4.375 6.37868 4.375 7C4.375 7.62132 4.87868 8.125 5.5 8.125ZM9.5 8.125C10.1213 8.125 10.625 7.62132 10.625 7C10.625 6.37868 10.1213 5.875 9.5 5.875C8.87868 5.875 8.375 6.37868 8.375 7C8.375 7.62132 8.87868 8.125 9.5 8.125ZM5.5 11.625C6.12132 11.625 6.625 11.1213 6.625 10.5C6.625 9.87868 6.12132 9.375 5.5 9.375C4.87868 9.375 4.375 9.87868 4.375 10.5C4.375 11.1213 4.87868 11.625 5.5 11.625ZM9.5 11.625C10.1213 11.625 10.625 11.1213 10.625 10.5C10.625 9.87868 10.1213 9.375 9.5 9.375C8.87868 9.375 8.375 9.87868 8.375 10.5C8.375 11.1213 8.87868 11.625 9.5 11.625Z",
+        fill: "currentColor",
+        fillRule: "evenodd",
+        clipRule: "evenodd"
+      }
+    )
+  ))
+);
+
+// src/components/ui/sonner.tsx
+import * as React46 from "react";
+import { useTheme } from "next-themes";
+import { Toaster as Sonner } from "sonner";
+var Toaster2 = ({ ...props }) => {
+  const { theme = "system" } = useTheme();
+  return /* @__PURE__ */ React46.createElement(
+    Sonner,
+    {
+      theme,
+      className: "toaster group",
+      toastOptions: {
+        classNames: {
+          toast: "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+          description: "group-[.toast]:text-muted-foreground",
+          actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
+          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground"
+        }
+      },
+      ...props
+    }
+  );
+};
+
+// src/components/ui/typography.tsx
+import * as React47 from "react";
+var TypographyH1 = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "h1",
+  {
+    className: cn(
+      "scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
+      className
+    ),
+    ...props
+  }
+);
+var TypographyH2 = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "h2",
+  {
+    className: cn(
+      "scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0",
+      className
+    ),
+    ...props
+  }
+);
+var TypographyH3 = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "h3",
+  {
+    className: cn(
+      "scroll-m-20 text-2xl font-semibold tracking-tight",
+      className
+    ),
+    ...props
+  }
+);
+var TypographyH4 = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "h4",
+  {
+    className: cn(
+      "scroll-m-20 text-xl font-semibold tracking-tight",
+      className
+    ),
+    ...props
+  }
+);
+var TypographyP = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "p",
+  {
+    className: cn("leading-7 [&:not(:first-child)]:mt-6", className),
+    ...props
+  }
+);
+var TypographyBlockquote = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "blockquote",
+  {
+    className: cn("mt-6 border-l-2 pl-6 italic", className),
+    ...props
+  }
+);
+var TypographyList = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement("ul", { className: cn("my-6 ml-6 list-disc [&>li]:mt-2", className), ...props });
+var TypographyInlineCode = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "code",
+  {
+    className: cn(
+      "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+      className
+    ),
+    ...props
+  }
+);
+var TypographyLead = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "p",
+  {
+    className: cn("text-xl text-muted-foreground", className),
+    ...props
+  }
+);
+var TypographyLarge = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement("div", { className: cn("text-lg font-semibold", className), ...props });
+var TypographySmall = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "small",
+  {
+    className: cn("text-sm font-medium leading-none", className),
+    ...props
+  }
+);
+var TypographyMuted = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ React47.createElement(
+  "p",
+  {
+    className: cn("text-sm text-muted-foreground", className),
+    ...props
+  }
+);
+
+// src/components/ui/component-showcase.tsx
+import * as React48 from "react";
+function ComponentShowcase() {
+  const [sliderValue, setSliderValue] = React48.useState([50]);
+  const [progressValue, setProgressValue] = React48.useState(33);
+  return /* @__PURE__ */ React48.createElement("div", { className: "container mx-auto p-8 space-y-8" }, /* @__PURE__ */ React48.createElement(TypographyH1, null, "shadcn/ui Component Showcase"), /* @__PURE__ */ React48.createElement(TypographyP, { className: "text-muted-foreground" }, "A comprehensive showcase of all available shadcn/ui components with their variants and states."), /* @__PURE__ */ React48.createElement(Separator3, null), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Typography"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Text components with consistent styling")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement(TypographyH1, null, "Heading 1"), /* @__PURE__ */ React48.createElement(TypographyH2, null, "Heading 2"), /* @__PURE__ */ React48.createElement(TypographyH3, null, "Heading 3"), /* @__PURE__ */ React48.createElement(TypographyP, null, "This is a paragraph with regular text styling."), /* @__PURE__ */ React48.createElement(TypographyMuted, null, "This is muted text for secondary information."))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Buttons"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Various button styles and sizes")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ React48.createElement(Button, { variant: "default" }, "Default"), /* @__PURE__ */ React48.createElement(Button, { variant: "secondary" }, "Secondary"), /* @__PURE__ */ React48.createElement(Button, { variant: "destructive" }, "Destructive"), /* @__PURE__ */ React48.createElement(Button, { variant: "outline" }, "Outline"), /* @__PURE__ */ React48.createElement(Button, { variant: "ghost" }, "Ghost"), /* @__PURE__ */ React48.createElement(Button, { variant: "link" }, "Link"), /* @__PURE__ */ React48.createElement(Button, { variant: "success" }, "Success"), /* @__PURE__ */ React48.createElement(Button, { variant: "warning" }, "Warning"), /* @__PURE__ */ React48.createElement(Button, { variant: "info" }, "Info")), /* @__PURE__ */ React48.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ React48.createElement(Button, { size: "xs" }, "Extra Small"), /* @__PURE__ */ React48.createElement(Button, { size: "sm" }, "Small"), /* @__PURE__ */ React48.createElement(Button, { size: "default" }, "Default"), /* @__PURE__ */ React48.createElement(Button, { size: "lg" }, "Large"), /* @__PURE__ */ React48.createElement(Button, { size: "xl" }, "Extra Large"), /* @__PURE__ */ React48.createElement(Button, { size: "icon" }, "\u{1F680}")))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Form Elements"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Input fields, selects, and form controls")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "email" }, "Email"), /* @__PURE__ */ React48.createElement(Input, { id: "email", type: "email", placeholder: "Enter your email" })), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "password" }, "Password"), /* @__PURE__ */ React48.createElement(Input, { id: "password", type: "password", placeholder: "Enter your password" })), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "message" }, "Message"), /* @__PURE__ */ React48.createElement(Textarea, { id: "message", placeholder: "Enter your message" })), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "select" }, "Select Option"), /* @__PURE__ */ React48.createElement(Select, null, /* @__PURE__ */ React48.createElement(SelectTrigger, null, /* @__PURE__ */ React48.createElement(SelectValue, { placeholder: "Select an option" })), /* @__PURE__ */ React48.createElement(SelectContent, null, /* @__PURE__ */ React48.createElement(SelectItem, { value: "option1" }, "Option 1"), /* @__PURE__ */ React48.createElement(SelectItem, { value: "option2" }, "Option 2"), /* @__PURE__ */ React48.createElement(SelectItem, { value: "option3" }, "Option 3"))))), /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-4" }, /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React48.createElement(Checkbox, { id: "terms" }), /* @__PURE__ */ React48.createElement(Label, { htmlFor: "terms" }, "Accept terms and conditions")), /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React48.createElement(Switch, { id: "notifications" }), /* @__PURE__ */ React48.createElement(Label, { htmlFor: "notifications" }, "Enable notifications"))), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, null, "Choose an option"), /* @__PURE__ */ React48.createElement("div", null, /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React48.createElement("input", { type: "radio", value: "option1", id: "r1", name: "radio-group", defaultChecked: true }), /* @__PURE__ */ React48.createElement(Label, { htmlFor: "r1" }, "Option 1")), /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React48.createElement("input", { type: "radio", value: "option2", id: "r2", name: "radio-group" }), /* @__PURE__ */ React48.createElement(Label, { htmlFor: "r2" }, "Option 2")))))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Data Display"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Components for displaying data and information")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ React48.createElement(Badge, null, "Default"), /* @__PURE__ */ React48.createElement(Badge, { variant: "secondary" }, "Secondary"), /* @__PURE__ */ React48.createElement(Badge, { variant: "destructive" }, "Destructive"), /* @__PURE__ */ React48.createElement(Badge, { variant: "outline" }, "Outline")), /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-4" }, /* @__PURE__ */ React48.createElement(Avatar, null, /* @__PURE__ */ React48.createElement(AvatarImage, { src: "https://github.com/shadcn.png", alt: "User" }), /* @__PURE__ */ React48.createElement(AvatarFallback, null, "CN")), /* @__PURE__ */ React48.createElement("div", null, /* @__PURE__ */ React48.createElement("p", { className: "text-sm font-medium" }, "John Doe"), /* @__PURE__ */ React48.createElement("p", { className: "text-xs text-muted-foreground" }, "john@example.com"))), /* @__PURE__ */ React48.createElement(Alert, null, /* @__PURE__ */ React48.createElement(AlertTitle, null, "Heads up!"), /* @__PURE__ */ React48.createElement(AlertDescription, null, "You can add components to your app using the cli.")))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Navigation"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Navigation components and breadcrumbs")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement(Breadcrumb, null, /* @__PURE__ */ React48.createElement(BreadcrumbList, null, /* @__PURE__ */ React48.createElement(BreadcrumbItem, null, /* @__PURE__ */ React48.createElement(BreadcrumbLink, { href: "/" }, "Home")), /* @__PURE__ */ React48.createElement(BreadcrumbSeparator, null), /* @__PURE__ */ React48.createElement(BreadcrumbItem, null, /* @__PURE__ */ React48.createElement(BreadcrumbLink, { href: "/components" }, "Components")), /* @__PURE__ */ React48.createElement(BreadcrumbSeparator, null), /* @__PURE__ */ React48.createElement(BreadcrumbItem, null, /* @__PURE__ */ React48.createElement(BreadcrumbPage, null, "Breadcrumb")))), /* @__PURE__ */ React48.createElement(Tabs, { defaultValue: "account", className: "w-full" }, /* @__PURE__ */ React48.createElement(TabsList, null, /* @__PURE__ */ React48.createElement(TabsTrigger, { value: "account" }, "Account"), /* @__PURE__ */ React48.createElement(TabsTrigger, { value: "password" }, "Password")), /* @__PURE__ */ React48.createElement(TabsContent, { value: "account" }, /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Account"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Make changes to your account here. Click save when you're done.")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-2" }, /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "name" }, "Name"), /* @__PURE__ */ React48.createElement(Input, { id: "name", defaultValue: "Pedro Duarte" })), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "username" }, "Username"), /* @__PURE__ */ React48.createElement(Input, { id: "username", defaultValue: "@peduarte" }))))), /* @__PURE__ */ React48.createElement(TabsContent, { value: "password" }, /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Password"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Change your password here. After saving, you'll be logged out.")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-2" }, /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "current" }, "Current password"), /* @__PURE__ */ React48.createElement(Input, { id: "current", type: "password" })), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, { htmlFor: "new" }, "New password"), /* @__PURE__ */ React48.createElement(Input, { id: "new", type: "password" })))))))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Interactive Components"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Components with interactive states and animations")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, null, "Progress: ", progressValue, "%"), /* @__PURE__ */ React48.createElement("div", { className: "w-full bg-gray-200 rounded-full h-2" }, /* @__PURE__ */ React48.createElement(
+    "div",
+    {
+      className: "bg-blue-500 h-2 rounded-full transition-all duration-300",
+      style: { width: `${progressValue}%` }
+    }
+  )), /* @__PURE__ */ React48.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React48.createElement(Button, { size: "sm", onClick: () => setProgressValue(Math.max(0, progressValue - 10)) }, "-10"), /* @__PURE__ */ React48.createElement(Button, { size: "sm", onClick: () => setProgressValue(Math.min(100, progressValue + 10)) }, "+10"))), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, null, "Slider: ", sliderValue[0]), /* @__PURE__ */ React48.createElement(
+    "input",
+    {
+      type: "range",
+      min: "0",
+      max: "100",
+      step: "1",
+      value: sliderValue[0],
+      onChange: (e) => setSliderValue([parseInt(e.target.value)]),
+      className: "w-full"
+    }
+  )), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Label, null, "Toggle Group"), /* @__PURE__ */ React48.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React48.createElement("button", { className: "px-3 py-1 border rounded hover:bg-gray-100" }, "Bold"), /* @__PURE__ */ React48.createElement("button", { className: "px-3 py-1 border rounded hover:bg-gray-100" }, "Italic"), /* @__PURE__ */ React48.createElement("button", { className: "px-3 py-1 border rounded hover:bg-gray-100" }, "Underline"))))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Data Table"), /* @__PURE__ */ React48.createElement(CardDescription, null, "A sample data table with user information")), /* @__PURE__ */ React48.createElement(CardContent, null, /* @__PURE__ */ React48.createElement(Table, null, /* @__PURE__ */ React48.createElement(TableHeader, null, /* @__PURE__ */ React48.createElement(TableRow, null, /* @__PURE__ */ React48.createElement(TableHead, null, "Name"), /* @__PURE__ */ React48.createElement(TableHead, null, "Status"), /* @__PURE__ */ React48.createElement(TableHead, null, "Email"), /* @__PURE__ */ React48.createElement(TableHead, null, "Actions"))), /* @__PURE__ */ React48.createElement(TableBody, null, /* @__PURE__ */ React48.createElement(TableRow, null, /* @__PURE__ */ React48.createElement(TableCell, { className: "font-medium" }, "John Doe"), /* @__PURE__ */ React48.createElement(TableCell, null, /* @__PURE__ */ React48.createElement(Badge, { variant: "secondary" }, "Active")), /* @__PURE__ */ React48.createElement(TableCell, null, "john@example.com"), /* @__PURE__ */ React48.createElement(TableCell, null, /* @__PURE__ */ React48.createElement(Button, { size: "sm", variant: "outline" }, "Edit"))), /* @__PURE__ */ React48.createElement(TableRow, null, /* @__PURE__ */ React48.createElement(TableCell, { className: "font-medium" }, "Jane Smith"), /* @__PURE__ */ React48.createElement(TableCell, null, /* @__PURE__ */ React48.createElement(Badge, { variant: "destructive" }, "Inactive")), /* @__PURE__ */ React48.createElement(TableCell, null, "jane@example.com"), /* @__PURE__ */ React48.createElement(TableCell, null, /* @__PURE__ */ React48.createElement(Button, { size: "sm", variant: "outline" }, "Edit"))))))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Accordion"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Collapsible content sections")), /* @__PURE__ */ React48.createElement(CardContent, null, /* @__PURE__ */ React48.createElement(Accordion, { type: "single", collapsible: true, className: "w-full" }, /* @__PURE__ */ React48.createElement(AccordionItem, { value: "item-1" }, /* @__PURE__ */ React48.createElement(AccordionTrigger, null, "Is it accessible?"), /* @__PURE__ */ React48.createElement(AccordionContent, null, "Yes. It adheres to the WAI-ARIA design pattern.")), /* @__PURE__ */ React48.createElement(AccordionItem, { value: "item-2" }, /* @__PURE__ */ React48.createElement(AccordionTrigger, null, "Is it styled?"), /* @__PURE__ */ React48.createElement(AccordionContent, null, "Yes. It comes with default styles that matches the other components' aesthetic.")), /* @__PURE__ */ React48.createElement(AccordionItem, { value: "item-3" }, /* @__PURE__ */ React48.createElement(AccordionTrigger, null, "Is it animated?"), /* @__PURE__ */ React48.createElement(AccordionContent, null, "Yes. It's animated by default, but you can disable it if you prefer."))))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Pagination"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Navigation for paginated content")), /* @__PURE__ */ React48.createElement(CardContent, null, /* @__PURE__ */ React48.createElement(Pagination, null, /* @__PURE__ */ React48.createElement(PaginationContent, null, /* @__PURE__ */ React48.createElement(PaginationItem, null, /* @__PURE__ */ React48.createElement(PaginationPrevious, { href: "#" })), /* @__PURE__ */ React48.createElement(PaginationItem, null, /* @__PURE__ */ React48.createElement(PaginationLink, { href: "#" }, "1")), /* @__PURE__ */ React48.createElement(PaginationItem, null, /* @__PURE__ */ React48.createElement(PaginationLink, { href: "#", isActive: true }, "2")), /* @__PURE__ */ React48.createElement(PaginationItem, null, /* @__PURE__ */ React48.createElement(PaginationLink, { href: "#" }, "3")), /* @__PURE__ */ React48.createElement(PaginationItem, null, /* @__PURE__ */ React48.createElement(PaginationEllipsis, null)), /* @__PURE__ */ React48.createElement(PaginationItem, null, /* @__PURE__ */ React48.createElement(PaginationNext, { href: "#" })))))), /* @__PURE__ */ React48.createElement(Card, null, /* @__PURE__ */ React48.createElement(CardHeader, null, /* @__PURE__ */ React48.createElement(CardTitle, null, "Loading States"), /* @__PURE__ */ React48.createElement(CardDescription, null, "Skeleton loaders and loading indicators")), /* @__PURE__ */ React48.createElement(CardContent, { className: "space-y-4" }, /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Skeleton, { className: "h-4 w-[250px]" }), /* @__PURE__ */ React48.createElement(Skeleton, { className: "h-4 w-[200px]" }), /* @__PURE__ */ React48.createElement(Skeleton, { className: "h-4 w-[150px]" })), /* @__PURE__ */ React48.createElement("div", { className: "flex items-center space-x-4" }, /* @__PURE__ */ React48.createElement(Skeleton, { className: "h-12 w-12 rounded-full" }), /* @__PURE__ */ React48.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React48.createElement(Skeleton, { className: "h-4 w-[200px]" }), /* @__PURE__ */ React48.createElement(Skeleton, { className: "h-4 w-[160px]" }))))));
+}
+
+// src/components/enhanced-button.tsx
+import * as React49 from "react";
+import { Slot as Slot5 } from "@radix-ui/react-slot";
+import { cva as cva12 } from "class-variance-authority";
+var buttonVariants2 = cva12(
+  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary-500 text-white shadow-md hover:bg-primary-600 hover:shadow-lg hover:-translate-y-0.5",
+        destructive: "bg-error-500 text-white shadow-md hover:bg-error-600 hover:shadow-lg hover:-translate-y-0.5",
+        outline: "border border-neutral-300 bg-white hover:bg-neutral-50 hover:border-neutral-400 shadow-sm hover:shadow-md",
+        secondary: "bg-neutral-100 text-neutral-900 hover:bg-neutral-200 shadow-sm hover:shadow-md",
+        ghost: "hover:bg-neutral-100 hover:text-neutral-900",
+        link: "text-primary-500 underline-offset-4 hover:underline hover:text-primary-600",
+        premium: "bg-gradient-to-r from-primary-600 to-primary-800 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 relative overflow-hidden",
+        glass: "bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 shadow-lg",
+        success: "bg-success-500 text-white shadow-md hover:bg-success-600 hover:shadow-lg hover:-translate-y-0.5",
+        warning: "bg-warning-500 text-white shadow-md hover:bg-warning-600 hover:shadow-lg hover:-translate-y-0.5",
+        info: "bg-info-500 text-white shadow-md hover:bg-info-600 hover:shadow-lg hover:-translate-y-0.5"
+      },
+      size: {
+        default: "h-10 px-4 py-2",
+        sm: "h-8 rounded-md px-3 text-xs",
+        lg: "h-12 rounded-lg px-8 text-base",
+        xl: "h-14 rounded-xl px-10 text-lg",
+        icon: "h-10 w-10",
+        "icon-sm": "h-8 w-8",
+        "icon-lg": "h-12 w-12"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var EnhancedButton = React49.forwardRef(
+  ({ className, variant, size, asChild = false, loading = false, leftIcon, rightIcon, children, disabled, ...props }, ref) => {
+    const Comp = asChild ? Slot5 : "button";
+    return /* @__PURE__ */ React49.createElement(
+      Comp,
+      {
+        className: cn(buttonVariants2({ variant, size, className })),
+        ref,
+        disabled: disabled || loading,
+        ...props
+      },
+      loading && /* @__PURE__ */ React49.createElement("div", { className: "mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" }),
+      leftIcon && !loading && /* @__PURE__ */ React49.createElement("span", { className: "mr-2" }, leftIcon),
+      children,
+      rightIcon && /* @__PURE__ */ React49.createElement("span", { className: "ml-2" }, rightIcon),
+      variant === "premium" && /* @__PURE__ */ React49.createElement("div", { className: "absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transform translate-x-[-100%] hover:translate-x-[100%] transition-transform duration-700" })
+    );
+  }
+);
+EnhancedButton.displayName = "EnhancedButton";
+
+// src/components/enhanced-card.tsx
+import * as React50 from "react";
+import { cva as cva13 } from "class-variance-authority";
+var cardVariants = cva13(
+  "rounded-xl border bg-card text-card-foreground transition-all duration-200",
+  {
+    variants: {
+      variant: {
+        default: "border-neutral-200 shadow-sm hover:shadow-md",
+        elevated: "border-neutral-200 shadow-lg hover:shadow-xl hover:-translate-y-1",
+        glass: "bg-white/80 backdrop-blur-md border-white/30 shadow-lg",
+        outline: "border-2 border-neutral-300 hover:border-primary-300 shadow-none",
+        gradient: "bg-gradient-to-br from-primary-50 to-primary-100 border-primary-200 shadow-md",
+        premium: "bg-gradient-to-br from-neutral-900 to-neutral-800 text-white border-neutral-700 shadow-xl",
+        interactive: "border-neutral-200 shadow-sm hover:shadow-lg hover:-translate-y-1 cursor-pointer transition-all duration-300"
+      },
+      padding: {
+        none: "p-0",
+        sm: "p-4",
+        default: "p-6",
+        lg: "p-8"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      padding: "default"
+    }
+  }
+);
+var Card2 = React50.forwardRef(({ className, variant, padding, ...props }, ref) => /* @__PURE__ */ React50.createElement(
+  "div",
+  {
+    ref,
+    className: cn(cardVariants({ variant, padding }), className),
+    ...props
+  }
+));
+Card2.displayName = "Card";
+var CardHeader2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
+  "div",
+  {
+    ref,
+    className: cn("flex flex-col space-y-1.5 p-6", className),
+    ...props
+  }
+));
+CardHeader2.displayName = "CardHeader";
+var CardTitle2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
+  "h3",
+  {
+    ref,
+    className: cn("font-display text-2xl font-semibold leading-none tracking-tight", className),
+    ...props
+  }
+));
+CardTitle2.displayName = "CardTitle";
+var CardDescription2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
+  "p",
+  {
+    ref,
+    className: cn("text-sm text-muted-foreground leading-relaxed", className),
+    ...props
+  }
+));
+CardDescription2.displayName = "CardDescription";
+var CardContent2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement("div", { ref, className: cn("p-6 pt-0", className), ...props }));
+CardContent2.displayName = "CardContent";
+var CardFooter2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
+  "div",
+  {
+    ref,
+    className: cn("flex items-center p-6 pt-0", className),
+    ...props
+  }
+));
+CardFooter2.displayName = "CardFooter";
+var EnhancedCard = Card2;
+var EnhancedCardHeader = CardHeader2;
+var EnhancedCardTitle = CardTitle2;
+var EnhancedCardDescription = CardDescription2;
+var EnhancedCardContent = CardContent2;
+var EnhancedCardFooter = CardFooter2;
+
+// src/components/modern-layout.tsx
+import * as React51 from "react";
+var ModernLayout = React51.forwardRef(
+  ({
+    children,
+    className,
+    sidebar,
+    header,
+    footer,
+    mobileNavigation,
+    variant = "default",
+    showMobileNav = true,
+    ...props
+  }, ref) => {
+    const layoutVariants = {
+      default: "min-h-screen bg-neutral-50 font-sans",
+      dashboard: "min-h-screen bg-neutral-50 font-sans",
+      auth: "min-h-screen bg-gradient-to-br from-primary-50 via-blue-50 to-indigo-100 font-sans",
+      landing: "min-h-screen bg-gradient-to-br from-neutral-900 via-primary-900 to-indigo-900 font-sans",
+      "mobile-first": "min-h-screen bg-neutral-50 pb-16 md:pb-0 font-sans"
+    };
+    if (variant === "auth") {
+      return /* @__PURE__ */ React51.createElement(
+        "div",
+        {
+          ref,
+          className: cn(layoutVariants[variant], className),
+          ...props
+        },
+        /* @__PURE__ */ React51.createElement("div", { className: "absolute inset-0 opacity-30" }, /* @__PURE__ */ React51.createElement("div", { className: "w-full h-full", style: {
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundRepeat: "repeat"
+        } })),
+        /* @__PURE__ */ React51.createElement("div", { className: "relative z-10 flex min-h-screen items-center justify-center px-4 py-12" }, children)
+      );
+    }
+    if (variant === "mobile-first") {
+      return /* @__PURE__ */ React51.createElement(
+        "div",
+        {
+          ref,
+          className: cn(layoutVariants[variant], className),
+          ...props
+        },
+        header,
+        /* @__PURE__ */ React51.createElement("main", { className: "container-fluid py-6" }, children),
+        footer,
+        showMobileNav && mobileNavigation
+      );
+    }
+    return /* @__PURE__ */ React51.createElement(
+      "div",
+      {
+        ref,
+        className: cn(layoutVariants[variant], className),
+        ...props
+      },
+      header && /* @__PURE__ */ React51.createElement("header", { className: "sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200/50 shadow-sm" }, header),
+      /* @__PURE__ */ React51.createElement("div", { className: "flex flex-1" }, sidebar && /* @__PURE__ */ React51.createElement("aside", { className: "hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:pt-16 bg-white/80 backdrop-blur-sm border-r border-neutral-200/50" }, /* @__PURE__ */ React51.createElement("div", { className: "flex-1 flex flex-col min-h-0 pt-5 pb-4 overflow-y-auto" }, sidebar)), /* @__PURE__ */ React51.createElement("main", { className: cn(
+        "flex-1 min-w-0",
+        sidebar && "lg:pl-64",
+        header && "pt-16"
+      ) }, /* @__PURE__ */ React51.createElement("div", { className: "container-fluid py-8" }, children))),
+      footer && /* @__PURE__ */ React51.createElement("footer", { className: "bg-white/95 backdrop-blur-md border-t border-neutral-200/50" }, footer),
+      showMobileNav && mobileNavigation
+    );
+  }
+);
+ModernLayout.displayName = "ModernLayout";
+
+// src/components/modern-navigation.tsx
+import * as React52 from "react";
+import { Bell, Search as Search2, Menu as Menu2, LogOut, Settings, User } from "lucide-react";
+var ModernNavigation = React52.forwardRef(
+  ({ title, subtitle, items, user, onSignOut, className, variant = "default", ...props }, ref) => {
+    const [mobileMenuOpen, setMobileMenuOpen] = React52.useState(false);
+    const variantClasses = {
+      default: "bg-white/95 backdrop-blur-md border-b border-gray-200/50 shadow-sm",
+      glass: "bg-white/10 backdrop-blur-xl border-b border-white/20",
+      minimal: "bg-white border-b border-gray-100"
+    };
+    return /* @__PURE__ */ React52.createElement(
+      "nav",
+      {
+        ref,
+        className: cn(variantClasses[variant], "sticky top-0 z-50", className),
+        ...props
+      },
+      /* @__PURE__ */ React52.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" }, /* @__PURE__ */ React52.createElement("div", { className: "flex items-center justify-between h-16" }, /* @__PURE__ */ React52.createElement("div", { className: "flex items-center" }, /* @__PURE__ */ React52.createElement("div", { className: "flex-shrink-0 flex items-center" }, /* @__PURE__ */ React52.createElement("div", { className: "h-10 w-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center" }, /* @__PURE__ */ React52.createElement("span", { className: "text-white font-bold text-lg" }, "A")), /* @__PURE__ */ React52.createElement("div", { className: "ml-3" }, /* @__PURE__ */ React52.createElement("h1", { className: "text-xl font-bold text-gray-900" }, title), subtitle && /* @__PURE__ */ React52.createElement("p", { className: "text-sm text-gray-500" }, subtitle)))), /* @__PURE__ */ React52.createElement("div", { className: "hidden md:block" }, /* @__PURE__ */ React52.createElement("div", { className: "flex items-center space-x-2" }, items.map((item) => /* @__PURE__ */ React52.createElement(
+        "a",
+        {
+          key: item.href,
+          href: item.href,
+          className: cn(
+            "px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2",
+            item.active ? "bg-blue-100 text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+          )
+        },
+        item.icon,
+        item.label,
+        item.badge && /* @__PURE__ */ React52.createElement("span", { className: "inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full" }, item.badge)
+      )))), /* @__PURE__ */ React52.createElement("div", { className: "flex items-center gap-4" }, /* @__PURE__ */ React52.createElement("div", { className: "hidden sm:block" }, /* @__PURE__ */ React52.createElement("div", { className: "relative" }, /* @__PURE__ */ React52.createElement("div", { className: "absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" }, /* @__PURE__ */ React52.createElement(Search2, { className: "h-4 w-4 text-gray-400" })), /* @__PURE__ */ React52.createElement(
+        "input",
+        {
+          type: "text",
+          placeholder: "Search...",
+          className: "block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+        }
+      ))), /* @__PURE__ */ React52.createElement("button", { className: "p-2 rounded-lg text-gray-400 hover:text-gray-500 hover:bg-gray-100 transition-colors" }, /* @__PURE__ */ React52.createElement(Bell, { className: "h-5 w-5" })), user && /* @__PURE__ */ React52.createElement(DropdownMenu, null, /* @__PURE__ */ React52.createElement(DropdownMenuTrigger, { asChild: true }, /* @__PURE__ */ React52.createElement("button", { className: "flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 transition-colors" }, /* @__PURE__ */ React52.createElement(Avatar, { className: "h-8 w-8" }, /* @__PURE__ */ React52.createElement(AvatarImage, { src: user.image, alt: user.name }), /* @__PURE__ */ React52.createElement(AvatarFallback, { className: "bg-blue-600 text-white text-sm font-medium" }, user.initials)), /* @__PURE__ */ React52.createElement("div", { className: "hidden sm:block text-left" }, /* @__PURE__ */ React52.createElement("p", { className: "text-sm font-medium text-gray-900" }, user.name), /* @__PURE__ */ React52.createElement("p", { className: "text-xs text-gray-500" }, user.email)))), /* @__PURE__ */ React52.createElement(DropdownMenuContent, { align: "end", className: "w-56" }, /* @__PURE__ */ React52.createElement(DropdownMenuLabel, null, /* @__PURE__ */ React52.createElement("div", { className: "flex flex-col space-y-1" }, /* @__PURE__ */ React52.createElement("p", { className: "text-sm font-medium leading-none" }, user.name), /* @__PURE__ */ React52.createElement("p", { className: "text-xs leading-none text-muted-foreground" }, user.email))), /* @__PURE__ */ React52.createElement(DropdownMenuSeparator, null), /* @__PURE__ */ React52.createElement(DropdownMenuItem, null, /* @__PURE__ */ React52.createElement(User, { className: "mr-2 h-4 w-4" }), /* @__PURE__ */ React52.createElement("span", null, "Profile")), /* @__PURE__ */ React52.createElement(DropdownMenuItem, null, /* @__PURE__ */ React52.createElement(Settings, { className: "mr-2 h-4 w-4" }), /* @__PURE__ */ React52.createElement("span", null, "Settings")), /* @__PURE__ */ React52.createElement(DropdownMenuSeparator, null), onSignOut && /* @__PURE__ */ React52.createElement(DropdownMenuItem, { onClick: onSignOut }, /* @__PURE__ */ React52.createElement(LogOut, { className: "mr-2 h-4 w-4" }), /* @__PURE__ */ React52.createElement("span", null, "Sign out")))), /* @__PURE__ */ React52.createElement(
+        "button",
+        {
+          onClick: () => setMobileMenuOpen(!mobileMenuOpen),
+          className: "md:hidden p-2 rounded-lg text-gray-400 hover:text-gray-500 hover:bg-gray-100 transition-colors"
+        },
+        mobileMenuOpen ? /* @__PURE__ */ React52.createElement(Menu2, { className: "h-5 w-5" }) : /* @__PURE__ */ React52.createElement(Menu2, { className: "h-5 w-5" })
+      ))), mobileMenuOpen && /* @__PURE__ */ React52.createElement("div", { className: "md:hidden" }, /* @__PURE__ */ React52.createElement("div", { className: "px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/80 backdrop-blur-md border-t border-gray-200/50" }, items.map((item) => /* @__PURE__ */ React52.createElement(
+        "a",
+        {
+          key: item.href,
+          href: item.href,
+          className: cn(
+            "block px-3 py-2 rounded-lg text-base font-medium transition-colors flex items-center gap-2",
+            item.active ? "bg-blue-100 text-blue-700" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+          ),
+          onClick: () => setMobileMenuOpen(false)
+        },
+        item.icon,
+        item.label,
+        item.badge && /* @__PURE__ */ React52.createElement("span", { className: "ml-auto inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full" }, item.badge)
+      )))))
+    );
+  }
+);
+ModernNavigation.displayName = "ModernNavigation";
+
+// src/components/modern-auth.tsx
+import * as React53 from "react";
+import { Eye, EyeOff, Mail, Lock, Shield } from "lucide-react";
+var ModernAuthForm = React53.forwardRef(
+  ({ title, subtitle, onSubmit, loading = false, error, className, portalType, ...props }, ref) => {
+    const [email, setEmail] = React53.useState("");
+    const [password, setPassword] = React53.useState("");
+    const [showPassword, setShowPassword] = React53.useState(false);
+    const portalConfig = {
+      admin: {
+        gradient: "from-blue-600 to-indigo-700",
+        icon: Shield,
+        accentColor: "blue"
+      },
+      owner: {
+        gradient: "from-green-600 to-emerald-700",
+        icon: Shield,
+        accentColor: "green"
+      },
+      tenant: {
+        gradient: "from-purple-600 to-violet-700",
+        icon: Shield,
+        accentColor: "purple"
+      }
+    };
+    const config = portalConfig[portalType];
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      await onSubmit(email, password);
+    };
+    return /* @__PURE__ */ React53.createElement(
+      "div",
+      {
+        ref,
+        className: cn("w-full max-w-md space-y-8", className),
+        ...props
+      },
+      /* @__PURE__ */ React53.createElement("div", { className: "text-center" }, /* @__PURE__ */ React53.createElement("div", { className: cn(
+        "mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br flex items-center justify-center mb-6 shadow-lg",
+        config.gradient
+      ) }, /* @__PURE__ */ React53.createElement(config.icon, { className: "h-8 w-8 text-white" })), /* @__PURE__ */ React53.createElement("h2", { className: "text-3xl font-bold tracking-tight text-gray-900" }, title), subtitle && /* @__PURE__ */ React53.createElement("p", { className: "mt-2 text-sm text-gray-600" }, subtitle)),
+      /* @__PURE__ */ React53.createElement(EnhancedCard, { variant: "elevated", className: "relative overflow-hidden" }, /* @__PURE__ */ React53.createElement("div", { className: cn(
+        "absolute top-0 left-0 w-full h-1 bg-gradient-to-r",
+        config.gradient
+      ) }), /* @__PURE__ */ React53.createElement("form", { onSubmit: handleSubmit }, /* @__PURE__ */ React53.createElement(EnhancedCardHeader, { className: "text-center" }, /* @__PURE__ */ React53.createElement(EnhancedCardTitle, { className: "text-xl" }, "Sign in to continue"), /* @__PURE__ */ React53.createElement(EnhancedCardDescription, null, "Enter your credentials to access the ", portalType, " portal")), /* @__PURE__ */ React53.createElement(EnhancedCardContent, { className: "space-y-6" }, error && /* @__PURE__ */ React53.createElement("div", { className: "p-4 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2" }, /* @__PURE__ */ React53.createElement("div", { className: "w-4 h-4 bg-red-500 rounded-full flex-shrink-0" }), error), /* @__PURE__ */ React53.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React53.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React53.createElement(Label, { htmlFor: "email", className: "text-sm font-medium text-gray-700" }, "Email Address"), /* @__PURE__ */ React53.createElement("div", { className: "relative" }, /* @__PURE__ */ React53.createElement(Mail, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" }), /* @__PURE__ */ React53.createElement(
+        Input,
+        {
+          id: "email",
+          type: "email",
+          placeholder: "Enter your email",
+          value: email,
+          onChange: (e) => setEmail(e.target.value),
+          className: "pl-10 h-12 border-gray-300 focus:border-blue-500 focus:ring-blue-500",
+          required: true
+        }
+      ))), /* @__PURE__ */ React53.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React53.createElement(Label, { htmlFor: "password", className: "text-sm font-medium text-gray-700" }, "Password"), /* @__PURE__ */ React53.createElement("div", { className: "relative" }, /* @__PURE__ */ React53.createElement(Lock, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" }), /* @__PURE__ */ React53.createElement(
+        Input,
+        {
+          id: "password",
+          type: showPassword ? "text" : "password",
+          placeholder: "Enter your password",
+          value: password,
+          onChange: (e) => setPassword(e.target.value),
+          className: "pl-10 pr-10 h-12 border-gray-300 focus:border-blue-500 focus:ring-blue-500",
+          required: true
+        }
+      ), /* @__PURE__ */ React53.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setShowPassword(!showPassword),
+          className: "absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+        },
+        showPassword ? /* @__PURE__ */ React53.createElement(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ React53.createElement(Eye, { className: "h-4 w-4" })
+      )))), /* @__PURE__ */ React53.createElement(
+        EnhancedButton,
+        {
+          type: "submit",
+          className: "w-full h-12",
+          variant: portalType === "tenant" ? "premium" : "default",
+          loading,
+          disabled: loading || !email || !password
+        },
+        loading ? "Signing in..." : "Sign in"
+      ), /* @__PURE__ */ React53.createElement("div", { className: "text-center" }, /* @__PURE__ */ React53.createElement("p", { className: "text-xs text-gray-500" }, "Having trouble signing in?", " ", /* @__PURE__ */ React53.createElement("a", { href: "/auth/help", className: "text-blue-600 hover:text-blue-800 font-medium" }, "Get help")))))),
+      /* @__PURE__ */ React53.createElement("div", { className: "text-center" }, /* @__PURE__ */ React53.createElement("p", { className: "text-xs text-gray-400 flex items-center justify-center gap-1" }, /* @__PURE__ */ React53.createElement(Shield, { className: "h-3 w-3" }), "Your connection is secure and encrypted"))
+    );
+  }
+);
+ModernAuthForm.displayName = "ModernAuthForm";
+
+// src/components/animated-stats.tsx
+import * as React54 from "react";
+import { TrendingUp, TrendingDown, Minus } from "lucide-react";
+var AnimatedStat = React54.forwardRef(
+  ({
+    label,
+    value,
+    previousValue,
+    trend,
+    trendValue,
+    prefix = "",
+    suffix = "",
+    className,
+    size = "md",
+    variant = "default",
+    ...props
+  }, ref) => {
+    const [displayValue, setDisplayValue] = React54.useState(0);
+    const [isAnimating, setIsAnimating] = React54.useState(false);
+    React54.useEffect(() => {
+      const numericValue = typeof value === "string" ? parseFloat(value.replace(/[^0-9.-]+/g, "")) : value;
+      if (isNaN(numericValue)) return;
+      setIsAnimating(true);
+      const duration = 1e3;
+      const startTime = Date.now();
+      const startValue = displayValue;
+      const animate = () => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+        const currentValue = startValue + (numericValue - startValue) * easeOutCubic;
+        setDisplayValue(currentValue);
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          setIsAnimating(false);
+        }
+      };
+      animate();
+    }, [value]);
+    const sizeClasses = {
+      sm: "text-lg",
+      md: "text-2xl",
+      lg: "text-4xl"
+    };
+    const variantClasses = {
+      default: "text-gray-900",
+      success: "text-green-600",
+      warning: "text-yellow-600",
+      danger: "text-red-600"
+    };
+    const trendIcon = {
+      up: /* @__PURE__ */ React54.createElement(TrendingUp, { className: "h-4 w-4 text-green-500" }),
+      down: /* @__PURE__ */ React54.createElement(TrendingDown, { className: "h-4 w-4 text-red-500" }),
+      neutral: /* @__PURE__ */ React54.createElement(Minus, { className: "h-4 w-4 text-gray-500" })
+    };
+    return /* @__PURE__ */ React54.createElement(
+      "div",
+      {
+        ref,
+        className: cn("space-y-2", className),
+        ...props
+      },
+      /* @__PURE__ */ React54.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React54.createElement("p", { className: "text-sm font-medium text-gray-600" }, label), trend && trendValue && /* @__PURE__ */ React54.createElement("div", { className: "flex items-center gap-1" }, trendIcon[trend], /* @__PURE__ */ React54.createElement("span", { className: cn(
+        "text-xs font-medium",
+        trend === "up" && "text-green-600",
+        trend === "down" && "text-red-600",
+        trend === "neutral" && "text-gray-600"
+      ) }, trendValue))),
+      /* @__PURE__ */ React54.createElement("div", { className: cn(
+        "font-bold transition-all duration-300",
+        sizeClasses[size],
+        variantClasses[variant],
+        isAnimating && "transform scale-105"
+      ) }, prefix, typeof value === "number" ? displayValue.toLocaleString() : value, suffix)
+    );
+  }
+);
+AnimatedStat.displayName = "AnimatedStat";
+var StatsGrid = React54.forwardRef(
+  ({ children, className, cols = 3, ...props }, ref) => {
+    const gridCols = {
+      2: "grid-cols-2",
+      3: "grid-cols-1 sm:grid-cols-3",
+      4: "grid-cols-2 lg:grid-cols-4"
+    };
+    return /* @__PURE__ */ React54.createElement(
+      "div",
+      {
+        ref,
+        className: cn(
+          "grid gap-4",
+          gridCols[cols],
+          className
+        ),
+        ...props
+      },
+      children
+    );
+  }
+);
+StatsGrid.displayName = "StatsGrid";
+
+// src/components/advanced-data-table.tsx
+import React55, { useState as useState10, useMemo as useMemo2, useCallback as useCallback2 } from "react";
+import { ChevronDown as ChevronDown4, ChevronUp as ChevronUp2, Filter, Search as Search3, MoreHorizontal as MoreHorizontal3, Download, Trash2, Edit, Eye as Eye2 } from "lucide-react";
+function AdvancedDataTable({
+  data,
+  columns,
+  pageSize = 10,
+  searchable = true,
+  selectable = true,
+  bulkActions = [],
+  onRowClick,
+  loading = false,
+  emptyMessage = "No data available",
+  className = ""
+}) {
+  const [currentPage, setCurrentPage] = useState10(1);
+  const [searchTerm, setSearchTerm] = useState10("");
+  const [sortConfig, setSortConfig] = useState10(null);
+  const [selectedRows, setSelectedRows] = useState10(/* @__PURE__ */ new Set());
+  const [filters, setFilters] = useState10({});
+  const filteredData = useMemo2(() => {
+    let filtered = data;
+    if (searchTerm) {
+      filtered = filtered.filter(
+        (row) => Object.values(row).some(
+          (value) => String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        )
+      );
+    }
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value && value !== "") {
+        filtered = filtered.filter((row) => {
+          const rowValue = row[key];
+          if (typeof value === "string") {
+            return String(rowValue).toLowerCase().includes(value.toLowerCase());
+          }
+          return rowValue === value;
+        });
+      }
+    });
+    return filtered;
+  }, [data, searchTerm, filters]);
+  const sortedData = useMemo2(() => {
+    if (!sortConfig) return filteredData;
+    return [...filteredData].sort((a, b) => {
+      const aValue = a[sortConfig.key];
+      const bValue = b[sortConfig.key];
+      if (aValue < bValue) return sortConfig.direction === "asc" ? -1 : 1;
+      if (aValue > bValue) return sortConfig.direction === "asc" ? 1 : -1;
+      return 0;
+    });
+  }, [filteredData, sortConfig]);
+  const paginatedData = useMemo2(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    return sortedData.slice(startIndex, startIndex + pageSize);
+  }, [sortedData, currentPage, pageSize]);
+  const handleSort = useCallback2((key) => {
+    setSortConfig((current) => {
+      if (current?.key === key) {
+        if (current.direction === "asc") {
+          return { key, direction: "desc" };
+        }
+        return null;
+      }
+      return { key, direction: "asc" };
+    });
+  }, []);
+  const handleSelectRow = useCallback2((rowId) => {
+    setSelectedRows((current) => {
+      const newSet = new Set(current);
+      if (newSet.has(rowId)) {
+        newSet.delete(rowId);
+      } else {
+        newSet.add(rowId);
+      }
+      return newSet;
+    });
+  }, []);
+  const handleSelectAll = useCallback2(() => {
+    if (selectedRows.size === paginatedData.length) {
+      setSelectedRows(/* @__PURE__ */ new Set());
+    } else {
+      setSelectedRows(new Set(paginatedData.map((row) => String(row.id || row.key || row.name))));
+    }
+  }, [selectedRows.size, paginatedData]);
+  const handleBulkAction = useCallback2((action) => {
+    const selectedData = data.filter(
+      (row) => selectedRows.has(String(row.id || row.key || row.name))
+    );
+    action(selectedData);
+    setSelectedRows(/* @__PURE__ */ new Set());
+  }, [data, selectedRows]);
+  const totalPages = Math.ceil(filteredData.length / pageSize);
+  const getRowId = (row) => String(row.id || row.key || row.name || Math.random());
+  return /* @__PURE__ */ React55.createElement("div", { className: `space-y-4 ${className}` }, /* @__PURE__ */ React55.createElement("div", { className: "flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between" }, /* @__PURE__ */ React55.createElement("div", { className: "flex flex-col sm:flex-row gap-4 items-start sm:items-center" }, searchable && /* @__PURE__ */ React55.createElement("div", { className: "relative" }, /* @__PURE__ */ React55.createElement(Search3, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" }), /* @__PURE__ */ React55.createElement(
+    Input,
+    {
+      placeholder: "Search...",
+      value: searchTerm,
+      onChange: (e) => setSearchTerm(e.target.value),
+      className: "pl-10 w-64"
+    }
+  )), selectable && selectedRows.size > 0 && /* @__PURE__ */ React55.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React55.createElement("span", { className: "text-sm text-gray-600" }, selectedRows.size, " selected"), bulkActions.map((action, index) => /* @__PURE__ */ React55.createElement(
+    Button,
+    {
+      key: index,
+      variant: action.variant || "outline",
+      size: "sm",
+      onClick: () => handleBulkAction(action.action)
+    },
+    action.label
+  )))), /* @__PURE__ */ React55.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React55.createElement(Button, { variant: "outline", size: "sm" }, /* @__PURE__ */ React55.createElement(Filter, { className: "h-4 w-4 mr-2" }), "Filters"), /* @__PURE__ */ React55.createElement(Button, { variant: "outline", size: "sm" }, /* @__PURE__ */ React55.createElement(Download, { className: "h-4 w-4 mr-2" }), "Export"))), /* @__PURE__ */ React55.createElement("div", { className: "border border-gray-200 rounded-lg overflow-hidden" }, /* @__PURE__ */ React55.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ React55.createElement("table", { className: "w-full" }, /* @__PURE__ */ React55.createElement("thead", { className: "bg-gray-50 border-b border-gray-200" }, /* @__PURE__ */ React55.createElement("tr", null, selectable && /* @__PURE__ */ React55.createElement("th", { className: "px-4 py-3 text-left" }, /* @__PURE__ */ React55.createElement(
+    Checkbox,
+    {
+      checked: selectedRows.size === paginatedData.length && paginatedData.length > 0,
+      onChange: handleSelectAll
+    }
+  )), columns.map((column) => /* @__PURE__ */ React55.createElement(
+    "th",
+    {
+      key: String(column.key),
+      className: `px-4 py-3 text-left text-sm font-medium text-gray-700 ${column.width ? `w-${column.width}` : ""} ${column.align === "center" ? "text-center" : column.align === "right" ? "text-right" : ""}`
+    },
+    /* @__PURE__ */ React55.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React55.createElement("span", null, column.header), column.sortable && /* @__PURE__ */ React55.createElement(
+      "button",
+      {
+        onClick: () => handleSort(column.key),
+        className: "hover:bg-gray-100 p-1 rounded"
+      },
+      sortConfig?.key === column.key ? sortConfig.direction === "asc" ? /* @__PURE__ */ React55.createElement(ChevronUp2, { className: "h-4 w-4" }) : /* @__PURE__ */ React55.createElement(ChevronDown4, { className: "h-4 w-4" }) : /* @__PURE__ */ React55.createElement("div", { className: "h-4 w-4 text-gray-400" }, /* @__PURE__ */ React55.createElement(ChevronUp2, { className: "h-3 w-3" }), /* @__PURE__ */ React55.createElement(ChevronDown4, { className: "h-3 w-3 -mt-1" }))
+    ))
+  )), /* @__PURE__ */ React55.createElement("th", { className: "px-4 py-3 text-right w-16" }, /* @__PURE__ */ React55.createElement("span", { className: "sr-only" }, "Actions")))), /* @__PURE__ */ React55.createElement("tbody", { className: "divide-y divide-gray-200" }, loading ? /* @__PURE__ */ React55.createElement("tr", null, /* @__PURE__ */ React55.createElement("td", { colSpan: columns.length + (selectable ? 2 : 1), className: "px-4 py-8 text-center" }, /* @__PURE__ */ React55.createElement("div", { className: "flex items-center justify-center" }, /* @__PURE__ */ React55.createElement("div", { className: "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" }), /* @__PURE__ */ React55.createElement("span", { className: "ml-2 text-gray-500" }, "Loading...")))) : paginatedData.length === 0 ? /* @__PURE__ */ React55.createElement("tr", null, /* @__PURE__ */ React55.createElement("td", { colSpan: columns.length + (selectable ? 2 : 1), className: "px-4 py-8 text-center text-gray-500" }, emptyMessage)) : paginatedData.map((row, rowIndex) => {
+    const rowId = getRowId(row);
+    return /* @__PURE__ */ React55.createElement(
+      "tr",
+      {
+        key: rowId,
+        className: `hover:bg-gray-50 ${onRowClick ? "cursor-pointer" : ""} ${selectedRows.has(rowId) ? "bg-blue-50" : ""}`,
+        onClick: () => onRowClick?.(row)
+      },
+      selectable && /* @__PURE__ */ React55.createElement("td", { className: "px-4 py-3" }, /* @__PURE__ */ React55.createElement(
+        Checkbox,
+        {
+          checked: selectedRows.has(rowId),
+          onChange: () => handleSelectRow(rowId),
+          onClick: (e) => e.stopPropagation()
+        }
+      )),
+      columns.map((column) => /* @__PURE__ */ React55.createElement(
+        "td",
+        {
+          key: String(column.key),
+          className: `px-4 py-3 text-sm ${column.align === "center" ? "text-center" : column.align === "right" ? "text-right" : ""}`
+        },
+        column.render ? column.render(row[column.key], row) : /* @__PURE__ */ React55.createElement("span", { className: "text-gray-900" }, String(row[column.key] || ""))
+      )),
+      /* @__PURE__ */ React55.createElement("td", { className: "px-4 py-3 text-right" }, /* @__PURE__ */ React55.createElement(DropdownMenu, null, /* @__PURE__ */ React55.createElement(DropdownMenuTrigger, { asChild: true }, /* @__PURE__ */ React55.createElement(Button, { variant: "ghost", size: "sm", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React55.createElement(MoreHorizontal3, { className: "h-4 w-4" }))), /* @__PURE__ */ React55.createElement(DropdownMenuContent, { align: "end" }, /* @__PURE__ */ React55.createElement(DropdownMenuItem, { onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React55.createElement(Eye2, { className: "h-4 w-4 mr-2" }), "View"), /* @__PURE__ */ React55.createElement(DropdownMenuItem, { onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React55.createElement(Edit, { className: "h-4 w-4 mr-2" }), "Edit"), /* @__PURE__ */ React55.createElement(DropdownMenuItem, { onClick: (e) => e.stopPropagation(), className: "text-red-600" }, /* @__PURE__ */ React55.createElement(Trash2, { className: "h-4 w-4 mr-2" }), "Delete"))))
+    );
+  }))))), totalPages > 1 && /* @__PURE__ */ React55.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React55.createElement("div", { className: "text-sm text-gray-700" }, "Showing ", (currentPage - 1) * pageSize + 1, " to", " ", Math.min(currentPage * pageSize, filteredData.length), " of ", filteredData.length, " results"), /* @__PURE__ */ React55.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React55.createElement(
+    Button,
+    {
+      variant: "outline",
+      size: "sm",
+      onClick: () => setCurrentPage((current) => Math.max(1, current - 1)),
+      disabled: currentPage === 1
+    },
+    "Previous"
+  ), Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+    let pageNum;
+    if (totalPages <= 5) {
+      pageNum = i + 1;
+    } else if (currentPage <= 3) {
+      pageNum = i + 1;
+    } else if (currentPage >= totalPages - 2) {
+      pageNum = totalPages - 4 + i;
+    } else {
+      pageNum = currentPage - 2 + i;
+    }
+    return /* @__PURE__ */ React55.createElement(
+      Button,
+      {
+        key: pageNum,
+        variant: currentPage === pageNum ? "default" : "outline",
+        size: "sm",
+        onClick: () => setCurrentPage(pageNum)
+      },
+      pageNum
+    );
+  }), /* @__PURE__ */ React55.createElement(
+    Button,
+    {
+      variant: "outline",
+      size: "sm",
+      onClick: () => setCurrentPage((current) => Math.min(totalPages, current + 1)),
+      disabled: currentPage === totalPages
+    },
+    "Next"
+  ))));
+}
+
+// src/components/multi-step-wizard.tsx
+import React56, { useState as useState11, useCallback as useCallback3 } from "react";
+import { ChevronLeft as ChevronLeft3, ChevronRight as ChevronRight7, Check as Check7, AlertCircle } from "lucide-react";
+function MultiStepWizard({
+  steps,
+  onComplete,
+  onStepChange,
+  showProgress = true,
+  showStepNumbers = true,
+  allowStepNavigation = true,
+  className = "",
+  initialData = {}
+}) {
+  const [currentStep, setCurrentStep] = useState11(0);
+  const [formData, setFormData] = useState11(initialData);
+  const [completedSteps, setCompletedSteps] = useState11(/* @__PURE__ */ new Set());
+  const [errors, setErrors] = useState11({});
+  const [isSubmitting, setIsSubmitting] = useState11(false);
+  const currentStepData = steps[currentStep];
+  const isFirstStep = currentStep === 0;
+  const isLastStep = currentStep === steps.length - 1;
+  const totalSteps = steps.length;
+  const updateFormData = useCallback3((data) => {
+    setFormData((prev) => ({ ...prev, ...data }));
+  }, []);
+  const validateCurrentStep = useCallback3(async () => {
+    if (!currentStepData.validation) return true;
+    try {
+      const isValid = await currentStepData.validation();
+      if (!isValid) {
+        setErrors((prev) => ({
+          ...prev,
+          [currentStepData.id]: "Please complete all required fields"
+        }));
+      }
+      return isValid;
+    } catch (error) {
+      setErrors((prev) => ({
+        ...prev,
+        [currentStepData.id]: "Validation failed"
+      }));
+      return false;
+    }
+  }, [currentStepData]);
+  const goToStep = useCallback3(async (stepIndex) => {
+    if (!allowStepNavigation) return;
+    if (currentStepData.validation) {
+      const isValid = await validateCurrentStep();
+      if (!isValid) return;
+    }
+    setCurrentStep(stepIndex);
+    onStepChange?.(stepIndex, steps[stepIndex].id);
+    setErrors((prev) => ({ ...prev, [currentStepData.id]: "" }));
+  }, [allowStepNavigation, currentStep, currentStepData, validateCurrentStep, onStepChange, steps]);
+  const goToNextStep = useCallback3(async () => {
+    if (isLastStep) return;
+    const isValid = await validateCurrentStep();
+    if (!isValid) return;
+    setCompletedSteps((prev) => /* @__PURE__ */ new Set([...prev, currentStep]));
+    const nextStep = currentStep + 1;
+    setCurrentStep(nextStep);
+    onStepChange?.(nextStep, steps[nextStep].id);
+    setErrors((prev) => ({ ...prev, [currentStepData.id]: "" }));
+  }, [currentStep, isLastStep, validateCurrentStep, onStepChange, steps, currentStepData.id]);
+  const goToPreviousStep = useCallback3(() => {
+    if (isFirstStep) return;
+    const prevStep = currentStep - 1;
+    setCurrentStep(prevStep);
+    onStepChange?.(prevStep, steps[prevStep].id);
+  }, [currentStep, isFirstStep, onStepChange, steps]);
+  const completeWizard = useCallback3(async () => {
+    const isValid = await validateCurrentStep();
+    if (!isValid) return;
+    setIsSubmitting(true);
+    try {
+      setCompletedSteps((prev) => /* @__PURE__ */ new Set([...prev, currentStep]));
+      onComplete?.(formData);
+    } catch (error) {
+      console.error("Error completing wizard:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [currentStep, validateCurrentStep, onComplete, formData]);
+  const progressPercentage = (currentStep + 1) / totalSteps * 100;
+  const isStepAccessible = (stepIndex) => {
+    if (stepIndex === 0) return true;
+    if (allowStepNavigation) return true;
+    return completedSteps.has(stepIndex - 1);
+  };
+  const getStepStatus = (stepIndex) => {
+    if (completedSteps.has(stepIndex)) return "completed";
+    if (stepIndex === currentStep) return "current";
+    if (isStepAccessible(stepIndex)) return "upcoming";
+    return "locked";
+  };
+  return /* @__PURE__ */ React56.createElement("div", { className: `space-y-6 ${className}` }, showProgress && /* @__PURE__ */ React56.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React56.createElement("div", { className: "flex items-center justify-between text-sm text-gray-600" }, /* @__PURE__ */ React56.createElement("span", null, "Step ", currentStep + 1, " of ", totalSteps), /* @__PURE__ */ React56.createElement("span", null, Math.round(progressPercentage), "% Complete")), /* @__PURE__ */ React56.createElement("div", { className: "w-full bg-gray-200 rounded-full h-2" }, /* @__PURE__ */ React56.createElement(
+    "div",
+    {
+      className: "bg-blue-600 h-2 rounded-full transition-all duration-300 ease-in-out",
+      style: { width: `${progressPercentage}%` }
+    }
+  ))), /* @__PURE__ */ React56.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, steps.map((step, index) => {
+    const status = getStepStatus(index);
+    const isAccessible = isStepAccessible(index);
+    return /* @__PURE__ */ React56.createElement(
+      "button",
+      {
+        key: step.id,
+        onClick: () => isAccessible && goToStep(index),
+        disabled: !isAccessible,
+        className: `
+                relative p-4 rounded-lg border-2 transition-all duration-200 text-left
+                ${status === "completed" ? "border-green-500 bg-green-50 hover:bg-green-100" : status === "current" ? "border-blue-500 bg-blue-50" : status === "upcoming" ? "border-gray-300 bg-white hover:bg-gray-50 hover:border-gray-400" : "border-gray-200 bg-gray-100 cursor-not-allowed opacity-50"}
+                ${isAccessible ? "cursor-pointer" : "cursor-not-allowed"}
+              `
+      },
+      /* @__PURE__ */ React56.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React56.createElement("div", { className: `
+                  w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium
+                  ${status === "completed" ? "bg-green-500 text-white" : status === "current" ? "bg-blue-500 text-white" : status === "upcoming" ? "bg-gray-300 text-gray-600" : "bg-gray-200 text-gray-400"}
+                ` }, status === "completed" ? /* @__PURE__ */ React56.createElement(Check7, { className: "w-4 h-4" }) : showStepNumbers ? index + 1 : step.icon), /* @__PURE__ */ React56.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React56.createElement("h3", { className: `font-medium ${status === "completed" ? "text-green-800" : status === "current" ? "text-blue-800" : status === "upcoming" ? "text-gray-800" : "text-gray-500"}` }, step.title), step.description && /* @__PURE__ */ React56.createElement("p", { className: `text-sm ${status === "completed" ? "text-green-600" : status === "current" ? "text-blue-600" : status === "upcoming" ? "text-gray-600" : "text-gray-400"}` }, step.description))),
+      step.isOptional && /* @__PURE__ */ React56.createElement("span", { className: "absolute top-2 right-2 text-xs text-gray-500 bg-white px-2 py-1 rounded" }, "Optional")
+    );
+  })), /* @__PURE__ */ React56.createElement(Card, { className: "p-6" }, /* @__PURE__ */ React56.createElement("div", { className: "mb-6" }, /* @__PURE__ */ React56.createElement("h2", { className: "text-2xl font-semibold text-gray-900 mb-2" }, currentStepData.title), currentStepData.description && /* @__PURE__ */ React56.createElement("p", { className: "text-gray-600" }, currentStepData.description)), errors[currentStepData.id] && /* @__PURE__ */ React56.createElement("div", { className: "mb-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700" }, /* @__PURE__ */ React56.createElement(AlertCircle, { className: "w-4 h-4" }), /* @__PURE__ */ React56.createElement("span", null, errors[currentStepData.id])), /* @__PURE__ */ React56.createElement("div", { className: "mb-6" }, React56.cloneElement(currentStepData.component, {
+    formData,
+    updateFormData,
+    errors: errors[currentStepData.id]
+  })), /* @__PURE__ */ React56.createElement("div", { className: "flex items-center justify-between pt-6 border-t border-gray-200" }, /* @__PURE__ */ React56.createElement("div", { className: "flex items-center gap-3" }, !isFirstStep && /* @__PURE__ */ React56.createElement(
+    Button,
+    {
+      variant: "outline",
+      onClick: goToPreviousStep,
+      disabled: isSubmitting
+    },
+    /* @__PURE__ */ React56.createElement(ChevronLeft3, { className: "w-4 h-4 mr-2" }),
+    "Previous"
+  )), /* @__PURE__ */ React56.createElement("div", { className: "flex items-center gap-3" }, currentStepData.isOptional && /* @__PURE__ */ React56.createElement(
+    Button,
+    {
+      variant: "ghost",
+      onClick: goToNextStep,
+      disabled: isSubmitting
+    },
+    "Skip"
+  ), !isLastStep ? /* @__PURE__ */ React56.createElement(
+    Button,
+    {
+      onClick: goToNextStep,
+      disabled: isSubmitting
+    },
+    "Next",
+    /* @__PURE__ */ React56.createElement(ChevronRight7, { className: "w-4 h-4 ml-2" })
+  ) : /* @__PURE__ */ React56.createElement(
+    Button,
+    {
+      onClick: completeWizard,
+      disabled: isSubmitting,
+      className: "bg-green-600 hover:bg-green-700"
+    },
+    isSubmitting ? "Completing..." : "Complete",
+    /* @__PURE__ */ React56.createElement(Check7, { className: "w-4 h-4 ml-2" })
+  )))));
+}
+
+// src/components/file-upload.tsx
+import React57, { useState as useState12, useCallback as useCallback4, useRef } from "react";
+import { Upload, X as X4, File, Image as Image2, FileText, Music, Video, Archive, Trash2 as Trash22 } from "lucide-react";
+function FileUpload({
+  multiple = false,
+  accept,
+  maxSize = 10 * 1024 * 1024,
+  // 10MB default
+  maxFiles = 10,
+  onFilesChange,
+  onUpload,
+  showPreview = true,
+  showProgress = true,
+  className = "",
+  disabled = false,
+  dragActive = false
+}) {
+  const [files, setFiles] = useState12([]);
+  const [isDragOver, setIsDragOver] = useState12(false);
+  const [isUploading, setIsUploading] = useState12(false);
+  const fileInputRef = useRef(null);
+  const generateId = () => Math.random().toString(36).substr(2, 9);
+  const getFileIcon = (file) => {
+    const type = file.type.split("/")[0];
+    switch (type) {
+      case "image":
+        return /* @__PURE__ */ React57.createElement(Image2, { className: "w-8 h-8 text-blue-500" });
+      case "text":
+        return /* @__PURE__ */ React57.createElement(FileText, { className: "w-8 h-8 text-green-500" });
+      case "audio":
+        return /* @__PURE__ */ React57.createElement(Music, { className: "w-8 h-8 text-purple-500" });
+      case "video":
+        return /* @__PURE__ */ React57.createElement(Video, { className: "w-8 h-8 text-red-500" });
+      case "application":
+        if (file.name.endsWith(".zip") || file.name.endsWith(".rar")) {
+          return /* @__PURE__ */ React57.createElement(Archive, { className: "w-8 h-8 text-orange-500" });
+        }
+        return /* @__PURE__ */ React57.createElement(File, { className: "w-8 h-8 text-gray-500" });
+      default:
+        return /* @__PURE__ */ React57.createElement(File, { className: "w-8 h-8 text-gray-500" });
+    }
+  };
+  const formatFileSize = (bytes) => {
+    if (bytes === 0) return "0 Bytes";
+    const k = 1024;
+    const sizes = ["Bytes", "KB", "MB", "GB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  };
+  const validateFile = (file) => {
+    if (maxSize && file.size > maxSize) {
+      return `File size exceeds ${formatFileSize(maxSize)}`;
+    }
+    if (accept) {
+      const acceptedTypes = accept.split(",").map((type) => type.trim());
+      const fileType = file.type;
+      const fileExtension = "." + file.name.split(".").pop();
+      const isAccepted = acceptedTypes.some((type) => {
+        if (type.startsWith(".")) {
+          return fileExtension.toLowerCase() === type.toLowerCase();
+        }
+        return fileType === type || fileType.startsWith(type.replace("*", ""));
+      });
+      if (!isAccepted) {
+        return `File type not allowed. Accepted: ${accept}`;
+      }
+    }
+    return null;
+  };
+  const addFiles = useCallback4((newFiles) => {
+    const fileArray = Array.from(newFiles);
+    const validFiles = [];
+    fileArray.forEach((file) => {
+      const error = validateFile(file);
+      if (error) {
+        console.warn(`File ${file.name} rejected:`, error);
+        return;
+      }
+      const fileId = generateId();
+      const fileObj = {
+        id: fileId,
+        file,
+        status: "uploading",
+        progress: 0
+      };
+      if (file.type.startsWith("image/") && showPreview) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          setFiles((prev) => prev.map(
+            (f) => f.id === fileId ? { ...f, preview: e.target?.result } : f
+          ));
+        };
+        reader.readAsDataURL(file);
+      }
+      validFiles.push(fileObj);
+    });
+    if (validFiles.length > 0) {
+      const updatedFiles = multiple ? [...files, ...validFiles] : validFiles;
+      const finalFiles = updatedFiles.slice(-maxFiles);
+      setFiles(finalFiles);
+      onFilesChange?.(finalFiles);
+    }
+  }, [files, multiple, maxFiles, showPreview, onFilesChange]);
+  const removeFile = useCallback4((fileId) => {
+    setFiles((prev) => {
+      const updated = prev.filter((f) => f.id !== fileId);
+      onFilesChange?.(updated);
+      return updated;
+    });
+  }, [onFilesChange]);
+  const handleFileInputChange = useCallback4((event) => {
+    const selectedFiles = event.target.files;
+    if (selectedFiles) {
+      addFiles(selectedFiles);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  }, [addFiles]);
+  const handleDragOver = useCallback4((event) => {
+    event.preventDefault();
+    if (!disabled) {
+      setIsDragOver(true);
+    }
+  }, [disabled]);
+  const handleDragLeave = useCallback4((event) => {
+    event.preventDefault();
+    setIsDragOver(false);
+  }, []);
+  const handleDrop = useCallback4((event) => {
+    event.preventDefault();
+    setIsDragOver(false);
+    if (disabled) return;
+    const droppedFiles = event.dataTransfer.files;
+    if (droppedFiles.length > 0) {
+      addFiles(droppedFiles);
+    }
+  }, [disabled, addFiles]);
+  const handleUpload = useCallback4(async () => {
+    if (!onUpload || files.length === 0) return;
+    setIsUploading(true);
+    try {
+      const filesWithProgress = files.map((file) => ({ ...file, progress: 0 }));
+      setFiles(filesWithProgress);
+      for (let i = 0; i < filesWithProgress.length; i++) {
+        const file = filesWithProgress[i];
+        for (let progress = 0; progress <= 100; progress += 10) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+          setFiles((prev) => prev.map(
+            (f) => f.id === file.id ? { ...f, progress } : f
+          ));
+        }
+      }
+      setFiles((prev) => prev.map((f) => ({ ...f, status: "completed" })));
+      await onUpload(files);
+    } catch (error) {
+      console.error("Upload failed:", error);
+      setFiles((prev) => prev.map((f) => ({
+        ...f,
+        status: "error",
+        error: "Upload failed"
+      })));
+    } finally {
+      setIsUploading(false);
+    }
+  }, [onUpload, files]);
+  const openFilePicker = useCallback4(() => {
+    fileInputRef.current?.click();
+  }, []);
+  return /* @__PURE__ */ React57.createElement("div", { className: `space-y-4 ${className}` }, /* @__PURE__ */ React57.createElement(
+    "input",
+    {
+      ref: fileInputRef,
+      type: "file",
+      multiple,
+      accept,
+      onChange: handleFileInputChange,
+      className: "hidden",
+      disabled
+    }
+  ), /* @__PURE__ */ React57.createElement(
+    "div",
+    {
+      className: `
+          relative border-2 border-dashed rounded-lg p-8 text-center transition-all duration-200
+          ${isDragOver ? "border-blue-500 bg-blue-50" : "border-gray-300 hover:border-gray-400"}
+          ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
+        `,
+      onDragOver: handleDragOver,
+      onDragLeave: handleDragLeave,
+      onDrop: handleDrop,
+      onClick: !disabled ? openFilePicker : void 0
+    },
+    /* @__PURE__ */ React57.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React57.createElement(Upload, { className: `mx-auto h-12 w-12 ${isDragOver ? "text-blue-500" : "text-gray-400"}` }), /* @__PURE__ */ React57.createElement("div", null, /* @__PURE__ */ React57.createElement("p", { className: "text-lg font-medium text-gray-900" }, isDragOver ? "Drop files here" : "Drag and drop files here"), /* @__PURE__ */ React57.createElement("p", { className: "text-sm text-gray-500 mt-1" }, "or", " ", /* @__PURE__ */ React57.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: (e) => {
+          e.stopPropagation();
+          openFilePicker();
+        },
+        className: "text-blue-600 hover:text-blue-500 font-medium",
+        disabled
+      },
+      "browse files"
+    ))), /* @__PURE__ */ React57.createElement("div", { className: "text-xs text-gray-500" }, accept && `Accepted formats: ${accept}`, maxSize && ` \u2022 Max size: ${formatFileSize(maxSize)}`, maxFiles > 1 && ` \u2022 Max files: ${maxFiles}`))
+  ), files.length > 0 && /* @__PURE__ */ React57.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ React57.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React57.createElement("h3", { className: "text-lg font-medium text-gray-900" }, "Selected Files (", files.length, ")"), onUpload && /* @__PURE__ */ React57.createElement(
+    Button,
+    {
+      onClick: handleUpload,
+      disabled: isUploading || disabled,
+      className: "bg-green-600 hover:bg-green-700"
+    },
+    isUploading ? "Uploading..." : "Upload All"
+  )), /* @__PURE__ */ React57.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, files.map((fileObj) => /* @__PURE__ */ React57.createElement(
+    "div",
+    {
+      key: fileObj.id,
+      className: "border border-gray-200 rounded-lg p-4 space-y-3"
+    },
+    showPreview && fileObj.preview && fileObj.file.type.startsWith("image/") ? /* @__PURE__ */ React57.createElement("div", { className: "relative" }, /* @__PURE__ */ React57.createElement(
+      "img",
+      {
+        src: fileObj.preview,
+        alt: fileObj.file.name,
+        className: "w-full h-32 object-cover rounded-lg"
+      }
+    ), /* @__PURE__ */ React57.createElement(
+      "button",
+      {
+        onClick: () => removeFile(fileObj.id),
+        className: "absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+      },
+      /* @__PURE__ */ React57.createElement(X4, { className: "w-4 h-4" })
+    )) : /* @__PURE__ */ React57.createElement("div", { className: "flex items-center gap-3" }, getFileIcon(fileObj.file), /* @__PURE__ */ React57.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React57.createElement("p", { className: "text-sm font-medium text-gray-900 truncate" }, fileObj.file.name), /* @__PURE__ */ React57.createElement("p", { className: "text-xs text-gray-500" }, formatFileSize(fileObj.file.size))), /* @__PURE__ */ React57.createElement(
+      "button",
+      {
+        onClick: () => removeFile(fileObj.id),
+        className: "p-1 text-gray-400 hover:text-red-500 transition-colors"
+      },
+      /* @__PURE__ */ React57.createElement(Trash22, { className: "w-4 h-4" })
+    )),
+    showProgress && fileObj.status === "uploading" && /* @__PURE__ */ React57.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React57.createElement("div", { className: "flex items-center justify-between text-xs text-gray-500" }, /* @__PURE__ */ React57.createElement("span", null, "Uploading..."), /* @__PURE__ */ React57.createElement("span", null, fileObj.progress, "%")), /* @__PURE__ */ React57.createElement("div", { className: "w-full bg-gray-200 rounded-full h-2" }, /* @__PURE__ */ React57.createElement(
+      "div",
+      {
+        className: "bg-blue-500 h-2 rounded-full transition-all duration-300",
+        style: { width: `${fileObj.progress || 0}%` }
+      }
+    ))),
+    fileObj.status === "completed" && /* @__PURE__ */ React57.createElement("div", { className: "flex items-center gap-2 text-green-600 text-sm" }, /* @__PURE__ */ React57.createElement("div", { className: "w-2 h-2 bg-green-500 rounded-full" }), "Uploaded successfully"),
+    fileObj.status === "error" && /* @__PURE__ */ React57.createElement("div", { className: "flex items-center gap-2 text-red-600 text-sm" }, /* @__PURE__ */ React57.createElement("div", { className: "w-2 h-2 bg-red-500 rounded-full" }), fileObj.error || "Upload failed")
+  )))));
+}
+
+// src/components/smart-sidebar.tsx
+import React58, { useState as useState13, useCallback as useCallback5, useMemo as useMemo3 } from "react";
+import {
+  ChevronLeft as ChevronLeft4,
+  ChevronRight as ChevronRight8,
+  Search as Search4,
+  Settings as Settings2,
+  Menu as Menu3,
+  X as X5
+} from "lucide-react";
+function SmartSidebar({
+  sections,
+  isCollapsed = false,
+  onCollapseChange,
+  searchable = true,
+  showSectionTitles = true,
+  className = "",
+  onItemClick,
+  mobileOpen = false,
+  onMobileToggle,
+  showMobileOverlay = true
+}) {
+  const [searchTerm, setSearchTerm] = useState13("");
+  const [collapsedSections, setCollapsedSections] = useState13(/* @__PURE__ */ new Set());
+  const [localCollapsed, setLocalCollapsed] = useState13(isCollapsed);
+  const handleCollapseToggle = useCallback5(() => {
+    const newCollapsed = !localCollapsed;
+    setLocalCollapsed(newCollapsed);
+    onCollapseChange?.(newCollapsed);
+  }, [localCollapsed, onCollapseChange]);
+  const handleSectionCollapse = useCallback5((sectionId) => {
+    setCollapsedSections((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(sectionId)) {
+        newSet.delete(sectionId);
+      } else {
+        newSet.add(sectionId);
+      }
+      return newSet;
+    });
+  }, []);
+  const filteredSections = useMemo3(() => {
+    if (!searchTerm) return sections;
+    return sections.map((section) => ({
+      ...section,
+      items: section.items.filter(
+        (item) => item.label.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    })).filter((section) => section.items.length > 0);
+  }, [sections, searchTerm]);
+  const handleItemClick = useCallback5((item, sectionId) => {
+    if (item.isDisabled) return;
+    if (item.onClick) {
+      item.onClick();
+    } else if (onItemClick) {
+      onItemClick(item, sectionId);
+    }
+    if (mobileOpen && onMobileToggle) {
+      onMobileToggle(false);
+    }
+  }, [mobileOpen, onMobileToggle, onItemClick]);
+  const closeMobileSidebar = useCallback5(() => {
+    if (onMobileToggle) {
+      onMobileToggle(false);
+    }
+  }, [onMobileToggle]);
+  const renderSidebarItem = (item, sectionId) => {
+    const isActive = item.isActive;
+    const isDisabled = item.isDisabled;
+    return /* @__PURE__ */ React58.createElement(
+      "button",
+      {
+        key: item.id,
+        onClick: () => handleItemClick(item, sectionId),
+        disabled: isDisabled,
+        className: cn(
+          "w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+          "hover:bg-gray-100 hover:text-gray-900",
+          isActive && "bg-blue-50 text-blue-700 hover:bg-blue-100",
+          isDisabled && "opacity-50 cursor-not-allowed hover:bg-transparent hover:text-gray-500",
+          localCollapsed && "justify-center px-2"
+        )
+      },
+      item.icon && /* @__PURE__ */ React58.createElement("span", { className: cn(
+        "flex-shrink-0",
+        localCollapsed ? "w-5 h-5" : "w-4 h-4"
+      ) }, item.icon),
+      !localCollapsed && /* @__PURE__ */ React58.createElement(React58.Fragment, null, /* @__PURE__ */ React58.createElement("span", { className: "flex-1 text-left truncate" }, item.label), item.badge && /* @__PURE__ */ React58.createElement(
+        Badge,
+        {
+          variant: item.badgeVariant || "secondary",
+          className: "ml-auto flex-shrink-0"
+        },
+        item.badge
+      ))
+    );
+  };
+  const renderSidebarSection = (section) => {
+    const isSectionCollapsed = collapsedSections.has(section.id);
+    const hasItems = section.items.length > 0;
+    if (!hasItems) return null;
+    return /* @__PURE__ */ React58.createElement("div", { key: section.id, className: "space-y-2" }, showSectionTitles && !localCollapsed && /* @__PURE__ */ React58.createElement("div", { className: "flex items-center justify-between px-3 py-2" }, /* @__PURE__ */ React58.createElement("div", { className: "flex items-center gap-2" }, section.icon && /* @__PURE__ */ React58.createElement("span", { className: "w-4 h-4 text-gray-500" }, section.icon), /* @__PURE__ */ React58.createElement("h3", { className: "text-xs font-semibold text-gray-500 uppercase tracking-wider" }, section.title)), section.badge && /* @__PURE__ */ React58.createElement(Badge, { variant: "outline", className: "text-xs" }, section.badge), section.isCollapsible && /* @__PURE__ */ React58.createElement(
+      "button",
+      {
+        onClick: () => handleSectionCollapse(section.id),
+        className: "p-1 hover:bg-gray-100 rounded transition-colors"
+      },
+      /* @__PURE__ */ React58.createElement(
+        ChevronRight8,
+        {
+          className: cn(
+            "w-3 h-3 text-gray-400 transition-transform",
+            isSectionCollapsed && "rotate-90"
+          )
+        }
+      )
+    )), (!section.isCollapsible || !isSectionCollapsed) && /* @__PURE__ */ React58.createElement("div", { className: "space-y-1" }, section.items.map((item) => renderSidebarItem(item, section.id))));
+  };
+  const sidebarContent = /* @__PURE__ */ React58.createElement("div", { className: cn(
+    "flex flex-col h-full bg-white border-r border-gray-200 transition-all duration-300",
+    localCollapsed ? "w-16" : "w-64",
+    className
+  ) }, /* @__PURE__ */ React58.createElement("div", { className: "flex items-center justify-between p-4 border-b border-gray-200" }, !localCollapsed && /* @__PURE__ */ React58.createElement("h1", { className: "text-lg font-semibold text-gray-900" }, "AetherNest"), /* @__PURE__ */ React58.createElement(
+    Button,
+    {
+      variant: "ghost",
+      size: "sm",
+      onClick: handleCollapseToggle,
+      className: cn(
+        "h-8 w-8 p-0",
+        localCollapsed && "mx-auto"
+      )
+    },
+    localCollapsed ? /* @__PURE__ */ React58.createElement(ChevronRight8, { className: "w-4 h-4" }) : /* @__PURE__ */ React58.createElement(ChevronLeft4, { className: "w-4 h-4" })
+  )), searchable && !localCollapsed && /* @__PURE__ */ React58.createElement("div", { className: "p-4 border-b border-gray-200" }, /* @__PURE__ */ React58.createElement("div", { className: "relative" }, /* @__PURE__ */ React58.createElement(Search4, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" }), /* @__PURE__ */ React58.createElement(
+    Input,
+    {
+      placeholder: "Search...",
+      value: searchTerm,
+      onChange: (e) => setSearchTerm(e.target.value),
+      className: "pl-10 h-9"
+    }
+  ))), /* @__PURE__ */ React58.createElement("div", { className: "flex-1 overflow-y-auto p-4 space-y-6" }, filteredSections.map(renderSidebarSection)), !localCollapsed && /* @__PURE__ */ React58.createElement("div", { className: "p-4 border-t border-gray-200" }, /* @__PURE__ */ React58.createElement("div", { className: "flex items-center gap-3 text-sm text-gray-500" }, /* @__PURE__ */ React58.createElement(Settings2, { className: "w-4 h-4" }), /* @__PURE__ */ React58.createElement("span", null, "Settings"))));
+  if (showMobileOverlay && mobileOpen) {
+    return /* @__PURE__ */ React58.createElement(React58.Fragment, null, /* @__PURE__ */ React58.createElement(
+      "div",
+      {
+        className: "fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden",
+        onClick: closeMobileSidebar
+      }
+    ), /* @__PURE__ */ React58.createElement("div", { className: "fixed inset-y-0 left-0 z-50 lg:hidden" }, sidebarContent));
+  }
+  return sidebarContent;
+}
+function MobileSidebarToggle({
+  isOpen,
+  onToggle,
+  className = ""
+}) {
+  return /* @__PURE__ */ React58.createElement(
+    Button,
+    {
+      variant: "ghost",
+      size: "sm",
+      onClick: () => onToggle(!isOpen),
+      className: cn("lg:hidden", className)
+    },
+    isOpen ? /* @__PURE__ */ React58.createElement(X5, { className: "w-5 h-5" }) : /* @__PURE__ */ React58.createElement(Menu3, { className: "w-5 h-5" })
+  );
+}
+function ResponsiveSidebar(props) {
+  const [mobileOpen, setMobileOpen] = useState13(false);
+  return /* @__PURE__ */ React58.createElement(React58.Fragment, null, /* @__PURE__ */ React58.createElement(
+    MobileSidebarToggle,
+    {
+      isOpen: mobileOpen,
+      onToggle: setMobileOpen,
+      className: "fixed top-4 left-4 z-30 lg:hidden"
+    }
+  ), /* @__PURE__ */ React58.createElement(
+    SmartSidebar,
+    {
+      ...props,
+      mobileOpen,
+      onMobileToggle: setMobileOpen
+    }
+  ));
+}
+
+// src/components/floating-action-button.tsx
+import React59, { useState as useState14, useRef as useRef2, useCallback as useCallback6, useEffect as useEffect6 } from "react";
+import { Plus, X as X6, ChevronUp as ChevronUp3, ChevronDown as ChevronDown5 } from "lucide-react";
+function FloatingActionButton({
+  items,
+  mainIcon = /* @__PURE__ */ React59.createElement(Plus, { className: "w-5 h-5" }),
+  position = "bottom-right",
+  direction = "up",
+  spacing = 16,
+  showLabels = true,
+  className = "",
+  disabled = false,
+  autoHide = false,
+  autoHideDelay = 3e3,
+  onStateChange
+}) {
+  const [isOpen, setIsOpen] = useState14(false);
+  const [isVisible, setIsVisible] = useState14(true);
+  const [isHovered, setIsHovered] = useState14(false);
+  const timeoutRef = useRef2();
+  const containerRef = useRef2(null);
+  useEffect6(() => {
+    if (!autoHide || isOpen || isHovered) return;
+    timeoutRef.current = setTimeout(() => {
+      setIsVisible(false);
+    }, autoHideDelay);
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [autoHide, autoHideDelay, isOpen, isHovered]);
+  useEffect6(() => {
+    const handleScroll = () => setIsVisible(true);
+    const handleMouseMove = () => setIsVisible(true);
+    if (autoHide) {
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      document.addEventListener("mousemove", handleMouseMove, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", handleScroll);
+        document.removeEventListener("mousemove", handleMouseMove);
+      };
+    }
+  }, [autoHide]);
+  const handleMainClick = useCallback6(() => {
+    if (disabled) return;
+    const newState = !isOpen;
+    setIsOpen(newState);
+    onStateChange?.(newState);
+    if (newState && autoHide) {
+      setIsVisible(true);
+    }
+  }, [disabled, isOpen, onStateChange, autoHide]);
+  const handleItemClick = useCallback6((item) => {
+    if (item.disabled) return;
+    item.onClick();
+    setIsOpen(false);
+    onStateChange?.(false);
+  }, [onStateChange]);
+  const handleContainerHover = useCallback6((hovered) => {
+    setIsHovered(hovered);
+    if (hovered && autoHide) {
+      setIsVisible(true);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    }
+  }, [autoHide]);
+  const getPositionClasses = () => {
+    const baseClasses = "fixed z-50";
+    switch (position) {
+      case "bottom-right":
+        return `${baseClasses} bottom-6 right-6`;
+      case "bottom-left":
+        return `${baseClasses} bottom-6 left-6`;
+      case "top-right":
+        return `${baseClasses} top-6 right-6`;
+      case "top-left":
+        return `${baseClasses} top-6 left-6`;
+      default:
+        return `${baseClasses} bottom-6 right-6`;
+    }
+  };
+  const getDirectionStyles = () => {
+    switch (direction) {
+      case "up":
+        return {
+          containerClass: "flex-col-reverse",
+          itemStyle: (index) => ({
+            transform: `translateY(${(index + 1) * spacing}px)`,
+            opacity: isOpen ? 1 : 0,
+            pointerEvents: isOpen ? "auto" : "none"
+          })
+        };
+      case "down":
+        return {
+          containerClass: "flex-col",
+          itemStyle: (index) => ({
+            transform: `translateY(-${(index + 1) * spacing}px)`,
+            opacity: isOpen ? 1 : 0,
+            pointerEvents: isOpen ? "auto" : "none"
+          })
+        };
+      case "left":
+        return {
+          containerClass: "flex-row-reverse",
+          itemStyle: (index) => ({
+            transform: `translateX(${(index + 1) * spacing}px)`,
+            opacity: isOpen ? 1 : 0,
+            pointerEvents: isOpen ? "auto" : "none"
+          })
+        };
+      case "right":
+        return {
+          containerClass: "flex-row",
+          itemStyle: (index) => ({
+            transform: `translateX(-${(index + 1) * spacing}px)`,
+            opacity: isOpen ? 1 : 0,
+            pointerEvents: isOpen ? "auto" : "none"
+          })
+        };
+      default:
+        return {
+          containerClass: "flex-col-reverse",
+          itemStyle: (index) => ({
+            transform: `translateY(${(index + 1) * spacing}px)`,
+            opacity: isOpen ? 1 : 0,
+            pointerEvents: isOpen ? "auto" : "none"
+          })
+        };
+    }
+  };
+  const { containerClass, itemStyle } = getDirectionStyles();
+  if (!isVisible) return null;
+  return /* @__PURE__ */ React59.createElement(
+    "div",
+    {
+      ref: containerRef,
+      className: cn(getPositionClasses(), className),
+      onMouseEnter: () => handleContainerHover(true),
+      onMouseLeave: () => handleContainerHover(false)
+    },
+    /* @__PURE__ */ React59.createElement("div", { className: cn("flex items-center", containerClass) }, items.map((item, index) => /* @__PURE__ */ React59.createElement(
+      "div",
+      {
+        key: item.id,
+        className: "mb-2 last:mb-0 transition-all duration-300 ease-out",
+        style: itemStyle(index)
+      },
+      /* @__PURE__ */ React59.createElement("div", { className: "flex items-center gap-2" }, showLabels && isOpen && /* @__PURE__ */ React59.createElement("div", { className: "flex flex-col items-end" }, /* @__PURE__ */ React59.createElement("span", { className: "text-sm font-medium text-gray-900 bg-white px-3 py-1 rounded-lg shadow-lg border border-gray-200 whitespace-nowrap" }, item.label), item.description && /* @__PURE__ */ React59.createElement("span", { className: "text-xs text-gray-500 bg-white px-2 py-1 rounded shadow-lg border border-gray-200 mt-1 max-w-32 text-right" }, item.description)), /* @__PURE__ */ React59.createElement(
+        Button,
+        {
+          variant: item.variant || "default",
+          size: "sm",
+          onClick: () => handleItemClick(item),
+          disabled: item.disabled,
+          className: cn(
+            "h-12 w-12 rounded-full shadow-lg transition-all duration-200",
+            "hover:scale-110 active:scale-95",
+            item.disabled && "opacity-50 cursor-not-allowed"
+          )
+        },
+        item.icon,
+        item.badge && /* @__PURE__ */ React59.createElement("span", { className: "absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" }, item.badge)
+      ))
+    ))),
+    /* @__PURE__ */ React59.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "lg",
+        onClick: handleMainClick,
+        disabled,
+        className: cn(
+          "h-14 w-14 rounded-full shadow-lg transition-all duration-300",
+          "hover:scale-110 active:scale-95",
+          isOpen && "rotate-45",
+          disabled && "opacity-50 cursor-not-allowed"
+        )
+      },
+      isOpen ? /* @__PURE__ */ React59.createElement(X6, { className: "w-6 h-6" }) : mainIcon
+    )
+  );
+}
+function QuickActionFAB({
+  primaryAction,
+  secondaryActions = [],
+  className = ""
+}) {
+  const allActions = [primaryAction, ...secondaryActions];
+  return /* @__PURE__ */ React59.createElement(
+    FloatingActionButton,
+    {
+      items: allActions,
+      mainIcon: primaryAction.icon,
+      showLabels: false,
+      className
+    }
+  );
+}
+function ContextualFAB({
+  context,
+  className = ""
+}) {
+  const getContextActions = () => {
+    switch (context) {
+      case "dashboard":
+        return [
+          {
+            id: "quick-report",
+            label: "Quick Report",
+            icon: /* @__PURE__ */ React59.createElement(ChevronUp3, { className: "w-5 h-5" }),
+            onClick: () => console.log("Quick Report")
+          },
+          {
+            id: "add-property",
+            label: "Add Property",
+            icon: /* @__PURE__ */ React59.createElement(Plus, { className: "w-5 h-5" }),
+            onClick: () => console.log("Add Property")
+          }
+        ];
+      case "properties":
+        return [
+          {
+            id: "add-property",
+            label: "Add Property",
+            icon: /* @__PURE__ */ React59.createElement(Plus, { className: "w-5 h-5" }),
+            onClick: () => console.log("Add Property")
+          },
+          {
+            id: "import-properties",
+            label: "Import Properties",
+            icon: /* @__PURE__ */ React59.createElement(ChevronDown5, { className: "w-5 h-5" }),
+            onClick: () => console.log("Import Properties")
+          }
+        ];
+      case "tenants":
+        return [
+          {
+            id: "add-tenant",
+            label: "Add Tenant",
+            icon: /* @__PURE__ */ React59.createElement(Plus, { className: "w-5 h-5" }),
+            onClick: () => console.log("Add Tenant")
+          }
+        ];
+      case "maintenance":
+        return [
+          {
+            id: "create-request",
+            label: "Create Request",
+            icon: /* @__PURE__ */ React59.createElement(Plus, { className: "w-5 h-5" }),
+            onClick: () => console.log("Create Request")
+          }
+        ];
+      case "financials":
+        return [
+          {
+            id: "add-transaction",
+            label: "Add Transaction",
+            icon: /* @__PURE__ */ React59.createElement(Plus, { className: "w-5 h-5" }),
+            onClick: () => console.log("Add Transaction")
+          }
+        ];
+      default:
+        return [];
+    }
+  };
+  return /* @__PURE__ */ React59.createElement(
+    FloatingActionButton,
+    {
+      items: getContextActions(),
+      className
+    }
+  );
+}
+
+// src/components/interactive-charts.tsx
+import React60, { useState as useState15, useMemo as useMemo4, useCallback as useCallback7 } from "react";
+import {
+  BarChart3 as BarChart32,
+  LineChart,
+  PieChart,
+  TrendingUp as TrendingUp2,
+  TrendingDown as TrendingDown2,
+  MoreHorizontal as MoreHorizontal4,
+  Download as Download2,
+  Maximize2,
+  RefreshCw,
+  Eye as Eye4,
+  DollarSign as DollarSign2,
+  Building2 as Building22
+} from "lucide-react";
+function InteractiveBarChart({
+  data,
+  title,
+  height = 300,
+  color = "rgb(59 130 246)",
+  showValues = true,
+  animate = true,
+  className,
+  onBarClick
+}) {
+  const [hoveredIndex, setHoveredIndex] = useState15(null);
+  const maxValue = Math.max(...data.map((d) => d.value));
+  return /* @__PURE__ */ React60.createElement("div", { className: cn("w-full", className) }, title && /* @__PURE__ */ React60.createElement("h3", { className: "text-lg font-semibold text-gray-900 mb-4" }, title), /* @__PURE__ */ React60.createElement("div", { className: "relative", style: { height } }, /* @__PURE__ */ React60.createElement("div", { className: "flex items-end justify-between h-full gap-2 px-4" }, data.map((item, index) => {
+    const barHeight = item.value / maxValue * (height - 60);
+    const isHovered = hoveredIndex === index;
+    return /* @__PURE__ */ React60.createElement(
+      "div",
+      {
+        key: item.label,
+        className: "flex flex-col items-center flex-1 group cursor-pointer",
+        onMouseEnter: () => setHoveredIndex(index),
+        onMouseLeave: () => setHoveredIndex(null),
+        onClick: () => onBarClick?.(item)
+      },
+      (showValues || isHovered) && /* @__PURE__ */ React60.createElement("div", { className: cn(
+        "mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded transition-all duration-200",
+        isHovered ? "opacity-100 scale-110" : "opacity-0 group-hover:opacity-100"
+      ) }, typeof item.value === "number" ? item.value.toLocaleString() : item.value),
+      /* @__PURE__ */ React60.createElement(
+        "div",
+        {
+          className: cn(
+            "w-full rounded-t-lg transition-all duration-300 relative overflow-hidden",
+            animate && "animate-chart-bar",
+            isHovered && "shadow-lg"
+          ),
+          style: {
+            height: barHeight,
+            backgroundColor: item.color || color,
+            opacity: isHovered ? 1 : 0.8,
+            transform: isHovered ? "scale(1.05)" : "scale(1)"
+          }
+        },
+        /* @__PURE__ */ React60.createElement("div", { className: cn(
+          "absolute inset-0 bg-white/20 transition-opacity duration-200",
+          isHovered ? "opacity-100" : "opacity-0"
+        ) })
+      ),
+      /* @__PURE__ */ React60.createElement("div", { className: "mt-2 text-xs font-medium text-gray-600 text-center truncate w-full" }, item.label)
+    );
+  }))));
+}
+function InteractiveLineChart({
+  data,
+  title,
+  height = 300,
+  color = "rgb(59 130 246)",
+  showDots = true,
+  animate = true,
+  className,
+  onPointClick
+}) {
+  const [hoveredIndex, setHoveredIndex] = useState15(null);
+  const maxValue = Math.max(...data.map((d) => d.value));
+  const minValue = Math.min(...data.map((d) => d.value));
+  const range = maxValue - minValue;
+  const pathData = useMemo4(() => {
+    if (data.length === 0) return "";
+    const width = 100;
+    const stepX = width / (data.length - 1);
+    const points = data.map((point, index) => {
+      const x = index * stepX;
+      const y = 100 - (point.value - minValue) / range * 80;
+      return `${x},${y}`;
+    });
+    return `M ${points.join(" L ")}`;
+  }, [data, maxValue, minValue, range]);
+  return /* @__PURE__ */ React60.createElement("div", { className: cn("w-full", className) }, title && /* @__PURE__ */ React60.createElement("h3", { className: "text-lg font-semibold text-gray-900 mb-4" }, title), /* @__PURE__ */ React60.createElement("div", { className: "relative", style: { height } }, /* @__PURE__ */ React60.createElement("svg", { className: "w-full h-full", viewBox: "0 0 100 100", preserveAspectRatio: "none" }, /* @__PURE__ */ React60.createElement("defs", null, /* @__PURE__ */ React60.createElement("pattern", { id: "grid", width: "10", height: "10", patternUnits: "userSpaceOnUse" }, /* @__PURE__ */ React60.createElement("path", { d: "M 10 0 L 0 0 0 10", fill: "none", stroke: "#f3f4f6", strokeWidth: "0.5" }))), /* @__PURE__ */ React60.createElement("rect", { width: "100", height: "100", fill: "url(#grid)" }), /* @__PURE__ */ React60.createElement(
+    "path",
+    {
+      d: pathData,
+      fill: "none",
+      stroke: color,
+      strokeWidth: "2",
+      vectorEffect: "non-scaling-stroke",
+      className: cn(animate && "animate-chart-line")
+    }
+  ), showDots && data.map((point, index) => {
+    const x = index / (data.length - 1) * 100;
+    const y = 100 - (point.value - minValue) / range * 80;
+    const isHovered = hoveredIndex === index;
+    return /* @__PURE__ */ React60.createElement(
+      "circle",
+      {
+        key: index,
+        cx: x,
+        cy: y,
+        r: isHovered ? "3" : "2",
+        fill: color,
+        className: "cursor-pointer transition-all duration-200",
+        onMouseEnter: () => setHoveredIndex(index),
+        onMouseLeave: () => setHoveredIndex(null),
+        onClick: () => onPointClick?.(point)
+      }
+    );
+  })), hoveredIndex !== null && /* @__PURE__ */ React60.createElement(
+    "div",
+    {
+      className: "absolute bg-gray-900 text-white text-xs px-2 py-1 rounded shadow-lg pointer-events-none z-10",
+      style: {
+        left: `${hoveredIndex / (data.length - 1) * 100}%`,
+        top: `${100 - (data[hoveredIndex].value - minValue) / range * 80}%`,
+        transform: "translate(-50%, -100%)",
+        marginTop: "-8px"
+      }
+    },
+    /* @__PURE__ */ React60.createElement("div", { className: "font-medium" }, data[hoveredIndex].value.toLocaleString()),
+    /* @__PURE__ */ React60.createElement("div", { className: "text-gray-300" }, data[hoveredIndex].date)
+  )));
+}
+function ChartContainer({
+  title,
+  description,
+  children,
+  actions = [],
+  className
+}) {
+  return /* @__PURE__ */ React60.createElement(EnhancedCard, { variant: "elevated", className }, /* @__PURE__ */ React60.createElement(EnhancedCardHeader, null, /* @__PURE__ */ React60.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React60.createElement("div", null, /* @__PURE__ */ React60.createElement(EnhancedCardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React60.createElement(BarChart32, { className: "h-5 w-5" }), title), description && /* @__PURE__ */ React60.createElement("p", { className: "text-sm text-gray-600 mt-1" }, description)), actions.length > 0 && /* @__PURE__ */ React60.createElement("div", { className: "flex items-center gap-2" }, actions.map((action, index) => /* @__PURE__ */ React60.createElement(
+    EnhancedButton,
+    {
+      key: index,
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: action.onClick,
+      className: "h-8 w-8"
+    },
+    action.icon || /* @__PURE__ */ React60.createElement(MoreHorizontal4, { className: "h-4 w-4" })
+  ))))), /* @__PURE__ */ React60.createElement(EnhancedCardContent, null, children));
+}
+function PerformanceMetrics({ metrics, className }) {
+  const formatChange = (current, previous) => {
+    const change = (current - previous) / previous * 100;
+    return {
+      value: Math.abs(change).toFixed(1),
+      isPositive: change >= 0
+    };
+  };
+  const metricCards = [
+    {
+      label: "Revenue",
+      value: `$${metrics.revenue.current.toLocaleString()}`,
+      change: formatChange(metrics.revenue.current, metrics.revenue.previous),
+      icon: /* @__PURE__ */ React60.createElement(DollarSign2, { className: "h-5 w-5" }),
+      color: "green"
+    },
+    {
+      label: "Occupancy Rate",
+      value: `${metrics.occupancy.current}%`,
+      change: formatChange(metrics.occupancy.current, metrics.occupancy.previous),
+      icon: /* @__PURE__ */ React60.createElement(Building22, { className: "h-5 w-5" }),
+      color: "blue"
+    },
+    {
+      label: "Maintenance Requests",
+      value: metrics.maintenance.current.toString(),
+      change: formatChange(metrics.maintenance.current, metrics.maintenance.previous),
+      icon: /* @__PURE__ */ React60.createElement(BarChart32, { className: "h-5 w-5" }),
+      color: "orange"
+    },
+    {
+      label: "Tenant Satisfaction",
+      value: `${metrics.satisfaction.current}/5`,
+      change: formatChange(metrics.satisfaction.current, metrics.satisfaction.previous),
+      icon: /* @__PURE__ */ React60.createElement(TrendingUp2, { className: "h-5 w-5" }),
+      color: "purple"
+    }
+  ];
+  return /* @__PURE__ */ React60.createElement("div", { className: cn("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4", className) }, metricCards.map((metric, index) => /* @__PURE__ */ React60.createElement(EnhancedCard, { key: index, variant: "elevated", className: "group cursor-pointer" }, /* @__PURE__ */ React60.createElement(EnhancedCardContent, { className: "p-6" }, /* @__PURE__ */ React60.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React60.createElement("div", { className: cn(
+    "p-2 rounded-lg",
+    metric.color === "green" && "bg-green-50 text-green-600",
+    metric.color === "blue" && "bg-blue-50 text-blue-600",
+    metric.color === "orange" && "bg-orange-50 text-orange-600",
+    metric.color === "purple" && "bg-purple-50 text-purple-600"
+  ) }, metric.icon), /* @__PURE__ */ React60.createElement("div", { className: cn(
+    "flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full",
+    metric.change.isPositive ? "text-green-600 bg-green-50" : "text-red-600 bg-red-50"
+  ) }, metric.change.isPositive ? /* @__PURE__ */ React60.createElement(TrendingUp2, { className: "h-3 w-3" }) : /* @__PURE__ */ React60.createElement(TrendingDown2, { className: "h-3 w-3" }), metric.change.value, "%")), /* @__PURE__ */ React60.createElement("div", { className: "mt-4" }, /* @__PURE__ */ React60.createElement("p", { className: "text-2xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors" }, metric.value), /* @__PURE__ */ React60.createElement("p", { className: "text-sm text-gray-600" }, metric.label))))));
+}
+function DashboardWidget({
+  title,
+  description,
+  children,
+  size = "medium",
+  draggable = false,
+  onEdit,
+  onRemove,
+  className
+}) {
+  const sizeClasses = {
+    small: "col-span-1",
+    medium: "col-span-1 md:col-span-2",
+    large: "col-span-1 md:col-span-2 lg:col-span-3",
+    full: "col-span-full"
+  };
+  return /* @__PURE__ */ React60.createElement(
+    EnhancedCard,
+    {
+      variant: "elevated",
+      className: cn(
+        sizeClasses[size],
+        draggable && "cursor-move",
+        className
+      ),
+      ...draggable && { draggable: true }
+    },
+    /* @__PURE__ */ React60.createElement(EnhancedCardHeader, null, /* @__PURE__ */ React60.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React60.createElement("div", null, /* @__PURE__ */ React60.createElement(EnhancedCardTitle, { className: "text-lg" }, title), description && /* @__PURE__ */ React60.createElement("p", { className: "text-sm text-gray-600 mt-1" }, description)), (onEdit || onRemove) && /* @__PURE__ */ React60.createElement("div", { className: "flex items-center gap-1" }, onEdit && /* @__PURE__ */ React60.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", onClick: onEdit }, /* @__PURE__ */ React60.createElement(MoreHorizontal4, { className: "h-4 w-4" }))))),
+    /* @__PURE__ */ React60.createElement(EnhancedCardContent, null, children)
+  );
+}
+function QuickStats({ stats, className }) {
+  return /* @__PURE__ */ React60.createElement("div", { className: cn("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4", className) }, stats.map((stat, index) => /* @__PURE__ */ React60.createElement("div", { key: index, className: "bg-white/20 backdrop-blur-sm rounded-lg p-4" }, /* @__PURE__ */ React60.createElement("div", { className: "text-2xl font-bold text-white" }, stat.value), /* @__PURE__ */ React60.createElement("div", { className: "text-white/80 text-sm" }, stat.label), stat.subtext && /* @__PURE__ */ React60.createElement("div", { className: "text-white/60 text-xs mt-1" }, stat.subtext))));
+}
+function MetricCard({ metric, className }) {
+  const colorClasses = {
+    blue: "text-blue-600 bg-blue-50",
+    green: "text-green-600 bg-green-50",
+    red: "text-red-600 bg-red-50",
+    yellow: "text-yellow-600 bg-yellow-50",
+    purple: "text-purple-600 bg-purple-50",
+    gray: "text-gray-600 bg-gray-50"
+  };
+  const changeColorClasses = {
+    up: "text-green-600 bg-green-50",
+    down: "text-red-600 bg-red-50",
+    neutral: "text-gray-600 bg-gray-50"
+  };
+  const iconColorClass = colorClasses[metric.color || "blue"];
+  const changeColorClass = metric.change ? changeColorClasses[metric.change.trend] : "";
+  return /* @__PURE__ */ React60.createElement(
+    "div",
+    {
+      className: cn("rounded-xl border bg-white text-gray-900 shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer group transition-all duration-300", className),
+      onClick: metric.onClick
+    },
+    /* @__PURE__ */ React60.createElement("div", { className: "p-6" }, /* @__PURE__ */ React60.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React60.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React60.createElement("div", { className: "flex items-center gap-3 mb-3" }, /* @__PURE__ */ React60.createElement("div", { className: cn("p-2 rounded-lg", iconColorClass) }, metric.icon), /* @__PURE__ */ React60.createElement("div", null, /* @__PURE__ */ React60.createElement("p", { className: "text-sm font-medium text-gray-600" }, metric.label), metric.description && /* @__PURE__ */ React60.createElement("p", { className: "text-xs text-gray-500" }, metric.description))), /* @__PURE__ */ React60.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React60.createElement("p", { className: "text-3xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors" }, typeof metric.value === "number" ? metric.value.toLocaleString() : metric.value), metric.change && /* @__PURE__ */ React60.createElement("div", { className: cn("inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium", changeColorClass) }, metric.change.trend === "up" ? /* @__PURE__ */ React60.createElement(TrendingUp2, { className: "h-3 w-3" }) : metric.change.trend === "down" ? /* @__PURE__ */ React60.createElement(TrendingDown2, { className: "h-3 w-3" }) : null, /* @__PURE__ */ React60.createElement("span", null, metric.change.value), metric.change.period && /* @__PURE__ */ React60.createElement("span", { className: "text-gray-500" }, "\u2022 ", metric.change.period)))), /* @__PURE__ */ React60.createElement("div", { className: "opacity-0 group-hover:opacity-100 transition-opacity" }, /* @__PURE__ */ React60.createElement(Eye4, { className: "h-4 w-4 text-gray-400" }))))
+  );
+}
+
+// src/components/enhanced-forms.tsx
+import React61, { useState as useState16, useCallback as useCallback8, useRef as useRef3 } from "react";
+import {
+  Upload as Upload2,
+  X as X7,
+  Check as Check8,
+  AlertCircle as AlertCircle2,
+  Eye as Eye5,
+  EyeOff as EyeOff2,
+  Search as Search5,
+  ChevronDown as ChevronDown6,
+  FileText as FileText3,
+  Image as ImageIcon,
+  Video as Video2,
+  File as File2
+} from "lucide-react";
+function EnhancedFileUpload({
+  accept = "*/*",
+  multiple = false,
+  maxSize = 10,
+  onFilesSelected,
+  onError,
+  className,
+  disabled = false,
+  preview = true,
+  dragDropText = "Drag and drop files here, or click to browse",
+  browseText = "Browse Files"
+}) {
+  const [isDragging, setIsDragging] = useState16(false);
+  const [uploadedFiles, setUploadedFiles] = useState16([]);
+  const [previews, setPreviews] = useState16([]);
+  const fileInputRef = useRef3(null);
+  const handleDragEnter = useCallback8((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!disabled) setIsDragging(true);
+  }, [disabled]);
+  const handleDragLeave = useCallback8((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  }, []);
+  const handleDragOver = useCallback8((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, []);
+  const validateFile = (file) => {
+    if (maxSize && file.size > maxSize * 1024 * 1024) {
+      return `File size must be less than ${maxSize}MB`;
+    }
+    return null;
+  };
+  const processFiles = useCallback8((files) => {
+    const fileArray = Array.from(files);
+    const validFiles = [];
+    for (const file of fileArray) {
+      const error = validateFile(file);
+      if (error) {
+        onError?.(error);
+        continue;
+      }
+      validFiles.push(file);
+    }
+    if (validFiles.length > 0) {
+      setUploadedFiles((prev) => multiple ? [...prev, ...validFiles] : validFiles);
+      onFilesSelected?.(validFiles);
+      if (preview) {
+        validFiles.forEach((file) => {
+          if (file.type.startsWith("image/")) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              setPreviews((prev) => [...prev, e.target?.result]);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+    }
+  }, [multiple, onFilesSelected, onError, preview, maxSize]);
+  const handleDrop = useCallback8((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    if (disabled) return;
+    const files = e.dataTransfer.files;
+    processFiles(files);
+  }, [disabled, processFiles]);
+  const handleFileSelect = useCallback8((e) => {
+    const files = e.target.files;
+    if (files) {
+      processFiles(files);
+    }
+  }, [processFiles]);
+  const removeFile = useCallback8((index) => {
+    setUploadedFiles((prev) => prev.filter((_, i) => i !== index));
+    setPreviews((prev) => prev.filter((_, i) => i !== index));
+  }, []);
+  const getFileIcon = (file) => {
+    if (file.type.startsWith("image/")) return /* @__PURE__ */ React61.createElement(ImageIcon, { className: "h-4 w-4" });
+    if (file.type.startsWith("video/")) return /* @__PURE__ */ React61.createElement(Video2, { className: "h-4 w-4" });
+    if (file.type.includes("pdf") || file.type.includes("document")) return /* @__PURE__ */ React61.createElement(FileText3, { className: "h-4 w-4" });
+    return /* @__PURE__ */ React61.createElement(File2, { className: "h-4 w-4" });
+  };
+  return /* @__PURE__ */ React61.createElement("div", { className: cn("space-y-4", className) }, /* @__PURE__ */ React61.createElement(
+    "div",
+    {
+      className: cn(
+        "border-2 border-dashed rounded-xl p-8 text-center transition-all duration-200",
+        isDragging ? "border-primary-500 bg-primary-50" : "border-gray-300",
+        disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:border-primary-400 hover:bg-gray-50"
+      ),
+      onDragEnter: handleDragEnter,
+      onDragLeave: handleDragLeave,
+      onDragOver: handleDragOver,
+      onDrop: handleDrop,
+      onClick: () => !disabled && fileInputRef.current?.click()
+    },
+    /* @__PURE__ */ React61.createElement(Upload2, { className: cn(
+      "h-10 w-10 mx-auto mb-4 transition-colors",
+      isDragging ? "text-primary-500" : "text-gray-400"
+    ) }),
+    /* @__PURE__ */ React61.createElement("p", { className: "text-gray-600 mb-2" }, dragDropText),
+    /* @__PURE__ */ React61.createElement(
+      EnhancedButton,
+      {
+        variant: "outline",
+        size: "sm",
+        disabled,
+        onClick: (e) => {
+          e.stopPropagation();
+          fileInputRef.current?.click();
+        }
+      },
+      browseText
+    ),
+    /* @__PURE__ */ React61.createElement("p", { className: "text-xs text-gray-500 mt-2" }, "Maximum file size: ", maxSize, "MB")
+  ), /* @__PURE__ */ React61.createElement(
+    "input",
+    {
+      ref: fileInputRef,
+      type: "file",
+      accept,
+      multiple,
+      onChange: handleFileSelect,
+      className: "hidden",
+      disabled
+    }
+  ), uploadedFiles.length > 0 && /* @__PURE__ */ React61.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React61.createElement("h4", { className: "text-sm font-medium text-gray-900" }, "Uploaded Files"), uploadedFiles.map((file, index) => /* @__PURE__ */ React61.createElement("div", { key: index, className: "flex items-center gap-3 p-3 bg-gray-50 rounded-lg" }, getFileIcon(file), /* @__PURE__ */ React61.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React61.createElement("p", { className: "text-sm font-medium text-gray-900 truncate" }, file.name), /* @__PURE__ */ React61.createElement("p", { className: "text-xs text-gray-500" }, (file.size / 1024 / 1024).toFixed(2), " MB")), /* @__PURE__ */ React61.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: () => removeFile(index),
+      className: "h-6 w-6 text-gray-400 hover:text-red-500"
+    },
+    /* @__PURE__ */ React61.createElement(X7, { className: "h-4 w-4" })
+  )))), preview && previews.length > 0 && /* @__PURE__ */ React61.createElement("div", { className: "grid grid-cols-2 md:grid-cols-4 gap-4" }, previews.map((preview2, index) => /* @__PURE__ */ React61.createElement("div", { key: index, className: "relative group" }, /* @__PURE__ */ React61.createElement(
+    "img",
+    {
+      src: preview2,
+      alt: `Preview ${index + 1}`,
+      className: "w-full h-24 object-cover rounded-lg"
+    }
+  ), /* @__PURE__ */ React61.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: () => {
+        removeFile(index);
+        setPreviews((prev) => prev.filter((_, i) => i !== index));
+      },
+      className: "absolute top-1 right-1 h-6 w-6 bg-red-500 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+    },
+    /* @__PURE__ */ React61.createElement(X7, { className: "h-3 w-3" })
+  )))));
+}
+function EnhancedInput({
+  label,
+  error,
+  success,
+  helper,
+  leftIcon,
+  rightIcon,
+  loading,
+  className,
+  type,
+  ...props
+}) {
+  const [showPassword, setShowPassword] = useState16(false);
+  const [isFocused, setIsFocused] = useState16(false);
+  const isPassword = type === "password";
+  const inputType = isPassword && showPassword ? "text" : type;
+  return /* @__PURE__ */ React61.createElement("div", { className: "space-y-2" }, label && /* @__PURE__ */ React61.createElement("label", { className: "text-sm font-medium text-gray-700" }, label), /* @__PURE__ */ React61.createElement("div", { className: "relative" }, leftIcon && /* @__PURE__ */ React61.createElement("div", { className: "absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" }, leftIcon), /* @__PURE__ */ React61.createElement(
+    "input",
+    {
+      type: inputType,
+      className: cn(
+        "flex h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm transition-all duration-200",
+        "placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        leftIcon && "pl-10",
+        (rightIcon || isPassword || loading) && "pr-10",
+        error && "border-red-500 focus:ring-red-500",
+        success && "border-green-500 focus:ring-green-500",
+        isFocused && "ring-2 ring-primary-500 border-transparent",
+        className
+      ),
+      onFocus: () => setIsFocused(true),
+      onBlur: () => setIsFocused(false),
+      ...props
+    }
+  ), /* @__PURE__ */ React61.createElement("div", { className: "absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-2" }, loading && /* @__PURE__ */ React61.createElement("div", { className: "h-4 w-4 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" }), isPassword && /* @__PURE__ */ React61.createElement(
+    "button",
+    {
+      type: "button",
+      onClick: () => setShowPassword(!showPassword),
+      className: "text-gray-400 hover:text-gray-600 transition-colors"
+    },
+    showPassword ? /* @__PURE__ */ React61.createElement(EyeOff2, { className: "h-4 w-4" }) : /* @__PURE__ */ React61.createElement(Eye5, { className: "h-4 w-4" })
+  ), rightIcon && !isPassword && !loading && /* @__PURE__ */ React61.createElement("div", { className: "text-gray-400" }, rightIcon))), (error || success || helper) && /* @__PURE__ */ React61.createElement("div", { className: "flex items-center gap-2 text-xs" }, error && /* @__PURE__ */ React61.createElement(React61.Fragment, null, /* @__PURE__ */ React61.createElement(AlertCircle2, { className: "h-3 w-3 text-red-500" }), /* @__PURE__ */ React61.createElement("span", { className: "text-red-600" }, error)), success && !error && /* @__PURE__ */ React61.createElement(React61.Fragment, null, /* @__PURE__ */ React61.createElement(Check8, { className: "h-3 w-3 text-green-500" }), /* @__PURE__ */ React61.createElement("span", { className: "text-green-600" }, success)), helper && !error && !success && /* @__PURE__ */ React61.createElement("span", { className: "text-gray-500" }, helper)));
+}
+function AutoSaveForm({
+  children,
+  onSave,
+  saveInterval = 3e4,
+  // 30 seconds
+  className
+}) {
+  const [lastSaved, setLastSaved] = useState16(null);
+  const [isSaving, setIsSaving] = useState16(false);
+  const formRef = useRef3(null);
+  const handleSave = useCallback8(async () => {
+    if (!onSave || !formRef.current || isSaving) return;
+    setIsSaving(true);
+    try {
+      const formData = new FormData(formRef.current);
+      await onSave(formData);
+      setLastSaved(/* @__PURE__ */ new Date());
+    } catch (error) {
+      console.error("Auto-save failed:", error);
+    } finally {
+      setIsSaving(false);
+    }
+  }, [onSave, isSaving]);
+  React61.useEffect(() => {
+    if (!onSave || saveInterval <= 0) return;
+    const interval = setInterval(handleSave, saveInterval);
+    return () => clearInterval(interval);
+  }, [handleSave, saveInterval, onSave]);
+  return /* @__PURE__ */ React61.createElement("form", { ref: formRef, className: cn("space-y-6", className) }, children, onSave && /* @__PURE__ */ React61.createElement("div", { className: "flex items-center gap-2 text-xs text-gray-500" }, isSaving ? /* @__PURE__ */ React61.createElement(React61.Fragment, null, /* @__PURE__ */ React61.createElement("div", { className: "h-3 w-3 animate-spin rounded-full border border-gray-400 border-t-transparent" }), /* @__PURE__ */ React61.createElement("span", null, "Saving...")) : lastSaved ? /* @__PURE__ */ React61.createElement(React61.Fragment, null, /* @__PURE__ */ React61.createElement(Check8, { className: "h-3 w-3 text-green-500" }), /* @__PURE__ */ React61.createElement("span", null, "Last saved: ", lastSaved.toLocaleTimeString())) : /* @__PURE__ */ React61.createElement("span", null, "Auto-save enabled")));
+}
+function RichTextEditor({
+  value = "",
+  onChange,
+  placeholder = "Start typing...",
+  className,
+  disabled = false
+}) {
+  const [content, setContent] = useState16(value);
+  const [isFocused, setIsFocused] = useState16(false);
+  const handleChange = useCallback8((e) => {
+    const newValue = e.target.value;
+    setContent(newValue);
+    onChange?.(newValue);
+  }, [onChange]);
+  return /* @__PURE__ */ React61.createElement("div", { className: cn("space-y-2", className) }, /* @__PURE__ */ React61.createElement("div", { className: "flex items-center gap-1 p-2 border border-gray-300 rounded-t-lg bg-gray-50" }, /* @__PURE__ */ React61.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", disabled }, /* @__PURE__ */ React61.createElement(FileText3, { className: "h-4 w-4" })), /* @__PURE__ */ React61.createElement("div", { className: "w-px h-6 bg-gray-300 mx-1" }), /* @__PURE__ */ React61.createElement("span", { className: "text-xs text-gray-500" }, "Rich text formatting")), /* @__PURE__ */ React61.createElement(
+    "textarea",
+    {
+      value: content,
+      onChange: handleChange,
+      placeholder,
+      disabled,
+      onFocus: () => setIsFocused(true),
+      onBlur: () => setIsFocused(false),
+      className: cn(
+        "w-full min-h-32 p-3 border border-gray-300 rounded-b-lg resize-y transition-all duration-200",
+        "placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent",
+        "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-50",
+        isFocused && "ring-2 ring-primary-500 border-transparent"
+      ),
+      rows: 6
+    }
+  ));
+}
+function AdvancedSearch({
+  onSearch,
+  placeholder = "Search...",
+  filters = [],
+  className
+}) {
+  const [query, setQuery] = useState16("");
+  const [activeFilters, setActiveFilters] = useState16({});
+  const [showFilters, setShowFilters] = useState16(false);
+  const handleSearch = useCallback8(() => {
+    onSearch?.(query, activeFilters);
+  }, [query, activeFilters, onSearch]);
+  const handleFilterChange = useCallback8((key, value) => {
+    setActiveFilters((prev) => ({
+      ...prev,
+      [key]: value
+    }));
+  }, []);
+  return /* @__PURE__ */ React61.createElement("div", { className: cn("space-y-4", className) }, /* @__PURE__ */ React61.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React61.createElement("div", { className: "flex-1 relative" }, /* @__PURE__ */ React61.createElement(Search5, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" }), /* @__PURE__ */ React61.createElement(
+    "input",
+    {
+      type: "text",
+      value: query,
+      onChange: (e) => setQuery(e.target.value),
+      onKeyDown: (e) => e.key === "Enter" && handleSearch(),
+      placeholder,
+      className: "w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
+    }
+  )), /* @__PURE__ */ React61.createElement(EnhancedButton, { onClick: handleSearch }, "Search"), filters.length > 0 && /* @__PURE__ */ React61.createElement(
+    EnhancedButton,
+    {
+      variant: "outline",
+      onClick: () => setShowFilters(!showFilters),
+      rightIcon: /* @__PURE__ */ React61.createElement(ChevronDown6, { className: cn("h-4 w-4 transition-transform", showFilters && "rotate-180") })
+    },
+    "Filters"
+  )), showFilters && filters.length > 0 && /* @__PURE__ */ React61.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg" }, filters.map((filter) => /* @__PURE__ */ React61.createElement("div", { key: filter.key, className: "space-y-2" }, /* @__PURE__ */ React61.createElement("label", { className: "text-sm font-medium text-gray-700" }, filter.label), filter.type === "select" && filter.options && /* @__PURE__ */ React61.createElement(
+    "select",
+    {
+      value: activeFilters[filter.key] || "",
+      onChange: (e) => handleFilterChange(filter.key, e.target.value),
+      className: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+    },
+    /* @__PURE__ */ React61.createElement("option", { value: "" }, "All"),
+    filter.options.map((option) => /* @__PURE__ */ React61.createElement("option", { key: option.value, value: option.value }, option.label))
+  ), filter.type === "date" && /* @__PURE__ */ React61.createElement(
+    "input",
+    {
+      type: "date",
+      value: activeFilters[filter.key] || "",
+      onChange: (e) => handleFilterChange(filter.key, e.target.value),
+      className: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+    }
+  ))), /* @__PURE__ */ React61.createElement("div", { className: "flex items-end" }, /* @__PURE__ */ React61.createElement(
+    EnhancedButton,
+    {
+      variant: "outline",
+      size: "sm",
+      onClick: () => {
+        setActiveFilters({});
+        setQuery("");
+      },
+      className: "w-full"
+    },
+    "Clear All"
+  ))));
+}
+
+// src/components/mobile-navigation.tsx
+import React62, { useState as useState17, useCallback as useCallback9 } from "react";
+import {
+  Menu as Menu4,
+  X as X8,
+  Home as Home2,
+  ChevronRight as ChevronRight9,
+  LogOut as LogOut2
+} from "lucide-react";
+function BottomTabNavigation({
+  items,
+  className
+}) {
+  return /* @__PURE__ */ React62.createElement("div", { className: cn(
+    "fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden",
+    "backdrop-blur-md bg-white/95",
+    className
+  ) }, /* @__PURE__ */ React62.createElement("div", { className: "grid grid-cols-5 h-16" }, items.slice(0, 5).map((item) => /* @__PURE__ */ React62.createElement(
+    "button",
+    {
+      key: item.id,
+      onClick: item.onClick,
+      className: cn(
+        "flex flex-col items-center justify-center gap-1 px-2 py-2 transition-all duration-200",
+        item.active ? "text-primary-600 bg-primary-50" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+      )
+    },
+    /* @__PURE__ */ React62.createElement("div", { className: "relative" }, item.icon, item.badge && /* @__PURE__ */ React62.createElement("span", { className: "absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center" }, item.badge > 9 ? "9+" : item.badge)),
+    /* @__PURE__ */ React62.createElement("span", { className: "text-xs font-medium truncate" }, item.label)
+  ))));
+}
+function DrawerNavigation({
+  items,
+  user,
+  onSignOut,
+  isOpen,
+  onClose,
+  className
+}) {
+  return /* @__PURE__ */ React62.createElement(React62.Fragment, null, isOpen && /* @__PURE__ */ React62.createElement(
+    "div",
+    {
+      className: "fixed inset-0 bg-black/50 z-40 md:hidden animate-fade-in",
+      onClick: onClose
+    }
+  ), /* @__PURE__ */ React62.createElement("div", { className: cn(
+    "fixed top-0 left-0 h-full w-80 bg-white shadow-xl z-50 transform transition-transform duration-300 md:hidden",
+    isOpen ? "translate-x-0" : "-translate-x-full",
+    className
+  ) }, /* @__PURE__ */ React62.createElement("div", { className: "flex items-center justify-between p-4 border-b border-gray-200" }, /* @__PURE__ */ React62.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React62.createElement("div", { className: "h-10 w-10 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl flex items-center justify-center" }, /* @__PURE__ */ React62.createElement("span", { className: "text-white font-bold text-lg" }, "A")), /* @__PURE__ */ React62.createElement("div", null, /* @__PURE__ */ React62.createElement("h2", { className: "font-semibold text-gray-900" }, "AetherNest"), /* @__PURE__ */ React62.createElement("p", { className: "text-xs text-gray-500" }, "Property Management"))), /* @__PURE__ */ React62.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", onClick: onClose }, /* @__PURE__ */ React62.createElement(X8, { className: "h-5 w-5" }))), user && /* @__PURE__ */ React62.createElement("div", { className: "p-4 border-b border-gray-200" }, /* @__PURE__ */ React62.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React62.createElement("div", { className: "h-12 w-12 bg-primary-600 rounded-full flex items-center justify-center" }, /* @__PURE__ */ React62.createElement("span", { className: "text-white font-medium" }, user.initials || user.name?.charAt(0) || "U")), /* @__PURE__ */ React62.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React62.createElement("p", { className: "font-medium text-gray-900 truncate" }, user.name || "User"), /* @__PURE__ */ React62.createElement("p", { className: "text-sm text-gray-500 truncate" }, user.email)))), /* @__PURE__ */ React62.createElement("div", { className: "flex-1 overflow-y-auto py-4" }, items.map((item) => /* @__PURE__ */ React62.createElement(
+    "button",
+    {
+      key: item.id,
+      onClick: () => {
+        item.onClick?.();
+        onClose();
+      },
+      className: cn(
+        "w-full flex items-center gap-3 px-4 py-3 text-left transition-colors duration-200",
+        item.active ? "bg-primary-50 text-primary-700 border-r-2 border-primary-600" : "text-gray-700 hover:bg-gray-50"
+      )
+    },
+    /* @__PURE__ */ React62.createElement("span", { className: "w-5 h-5" }, item.icon),
+    /* @__PURE__ */ React62.createElement("span", { className: "flex-1 font-medium" }, item.label),
+    item.badge && /* @__PURE__ */ React62.createElement("span", { className: "bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" }, item.badge > 9 ? "9+" : item.badge),
+    /* @__PURE__ */ React62.createElement(ChevronRight9, { className: "h-4 w-4 text-gray-400" })
+  ))), onSignOut && /* @__PURE__ */ React62.createElement("div", { className: "p-4 border-t border-gray-200" }, /* @__PURE__ */ React62.createElement(
+    EnhancedButton,
+    {
+      variant: "outline",
+      className: "w-full",
+      onClick: onSignOut,
+      leftIcon: /* @__PURE__ */ React62.createElement(LogOut2, { className: "h-4 w-4" })
+    },
+    "Sign Out"
+  ))));
+}
+function MobileNavToggle({
+  isOpen,
+  onToggle,
+  className
+}) {
+  return /* @__PURE__ */ React62.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon",
+      onClick: onToggle,
+      className: cn("md:hidden", className)
+    },
+    isOpen ? /* @__PURE__ */ React62.createElement(X8, { className: "h-5 w-5" }) : /* @__PURE__ */ React62.createElement(Menu4, { className: "h-5 w-5" })
+  );
+}
+function MobileNavigation({
+  items,
+  user,
+  onSignOut,
+  className,
+  variant = "drawer"
+}) {
+  const [isDrawerOpen, setIsDrawerOpen] = useState17(false);
+  const toggleDrawer = useCallback9(() => {
+    setIsDrawerOpen((prev) => !prev);
+  }, []);
+  const closeDrawer = useCallback9(() => {
+    setIsDrawerOpen(false);
+  }, []);
+  if (variant === "bottom-tabs") {
+    return /* @__PURE__ */ React62.createElement(BottomTabNavigation, { items, className });
+  }
+  return /* @__PURE__ */ React62.createElement(React62.Fragment, null, /* @__PURE__ */ React62.createElement(
+    MobileNavToggle,
+    {
+      isOpen: isDrawerOpen,
+      onToggle: toggleDrawer,
+      className
+    }
+  ), /* @__PURE__ */ React62.createElement(
+    DrawerNavigation,
+    {
+      items,
+      user,
+      onSignOut,
+      isOpen: isDrawerOpen,
+      onClose: closeDrawer
+    }
+  ));
+}
+
+// src/components/notification-system.tsx
+import React63, { useState as useState18, useCallback as useCallback10, useEffect as useEffect7 } from "react";
+import {
+  Bell as Bell4,
+  X as X9,
+  Check as Check9,
+  AlertTriangle,
+  Info,
+  CheckCircle,
+  XCircle,
+  Clock as Clock2,
+  Trash2 as Trash23
+} from "lucide-react";
+function NotificationItem({
+  notification,
+  onMarkRead,
+  onDismiss,
+  className
+}) {
+  const getIcon = () => {
+    switch (notification.type) {
+      case "success":
+        return /* @__PURE__ */ React63.createElement(CheckCircle, { className: "h-5 w-5 text-success-600" });
+      case "warning":
+        return /* @__PURE__ */ React63.createElement(AlertTriangle, { className: "h-5 w-5 text-warning-600" });
+      case "error":
+        return /* @__PURE__ */ React63.createElement(XCircle, { className: "h-5 w-5 text-error-600" });
+      default:
+        return /* @__PURE__ */ React63.createElement(Info, { className: "h-5 w-5 text-info-600" });
+    }
+  };
+  const getBorderColor = () => {
+    switch (notification.type) {
+      case "success":
+        return "border-l-success-500";
+      case "warning":
+        return "border-l-warning-500";
+      case "error":
+        return "border-l-error-500";
+      default:
+        return "border-l-info-500";
+    }
+  };
+  const formatTime = (date) => {
+    const now = /* @__PURE__ */ new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 6e4);
+    const diffHours = Math.floor(diffMins / 60);
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffMins < 1) return "Just now";
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return date.toLocaleDateString();
+  };
+  return /* @__PURE__ */ React63.createElement("div", { className: cn(
+    "p-4 border-l-4 bg-white hover:bg-gray-50 transition-colors duration-200 group",
+    getBorderColor(),
+    !notification.read && "bg-blue-50/50",
+    className
+  ) }, /* @__PURE__ */ React63.createElement("div", { className: "flex items-start gap-3" }, /* @__PURE__ */ React63.createElement("div", { className: "flex-shrink-0 mt-0.5" }, getIcon()), /* @__PURE__ */ React63.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React63.createElement("div", { className: "flex items-start justify-between gap-2" }, /* @__PURE__ */ React63.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React63.createElement("h4", { className: cn(
+    "text-sm font-medium text-gray-900 truncate",
+    !notification.read && "font-semibold"
+  ) }, notification.title), /* @__PURE__ */ React63.createElement("p", { className: "text-sm text-gray-600 mt-1 line-clamp-2" }, notification.message)), /* @__PURE__ */ React63.createElement("div", { className: "flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity" }, !notification.read && onMarkRead && /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: () => onMarkRead(notification.id),
+      className: "h-6 w-6"
+    },
+    /* @__PURE__ */ React63.createElement(Check9, { className: "h-3 w-3" })
+  ), onDismiss && /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: () => onDismiss(notification.id),
+      className: "h-6 w-6"
+    },
+    /* @__PURE__ */ React63.createElement(X9, { className: "h-3 w-3" })
+  ))), /* @__PURE__ */ React63.createElement("div", { className: "flex items-center justify-between mt-2" }, /* @__PURE__ */ React63.createElement("span", { className: "text-xs text-gray-500 flex items-center gap-1" }, /* @__PURE__ */ React63.createElement(Clock2, { className: "h-3 w-3" }), formatTime(notification.timestamp)), !notification.read && /* @__PURE__ */ React63.createElement("div", { className: "h-2 w-2 bg-primary-500 rounded-full" })), notification.actions && notification.actions.length > 0 && /* @__PURE__ */ React63.createElement("div", { className: "flex gap-2 mt-3" }, notification.actions.map((action, index) => /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      key: index,
+      variant: action.variant || "outline",
+      size: "sm",
+      onClick: action.onClick,
+      className: "text-xs"
+    },
+    action.label
+  ))))));
+}
+function NotificationBell({
+  count: count2 = 0,
+  onClick,
+  className,
+  variant = "default"
+}) {
+  return /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      variant: variant === "minimal" ? "ghost" : "outline",
+      size: "icon",
+      onClick,
+      className: cn("relative", className)
+    },
+    /* @__PURE__ */ React63.createElement(Bell4, { className: cn(
+      "h-5 w-5",
+      count2 > 0 && "animate-pulse-soft"
+    ) }),
+    count2 > 0 && /* @__PURE__ */ React63.createElement("span", { className: "absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center animate-scale-in" }, count2 > 99 ? "99+" : count2)
+  );
+}
+function NotificationPanel({
+  notifications,
+  onMarkRead,
+  onMarkAllRead,
+  onDismiss,
+  onClearAll,
+  className,
+  maxHeight = 400
+}) {
+  const unreadCount = notifications.filter((n) => !n.read).length;
+  return /* @__PURE__ */ React63.createElement(EnhancedCard, { variant: "elevated", className: cn("w-full max-w-md", className) }, /* @__PURE__ */ React63.createElement(EnhancedCardHeader, null, /* @__PURE__ */ React63.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React63.createElement(EnhancedCardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React63.createElement(Bell4, { className: "h-5 w-5" }), "Notifications", unreadCount > 0 && /* @__PURE__ */ React63.createElement("span", { className: "bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" }, unreadCount)), /* @__PURE__ */ React63.createElement("div", { className: "flex items-center gap-1" }, unreadCount > 0 && onMarkAllRead && /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "sm",
+      onClick: onMarkAllRead,
+      className: "text-xs"
+    },
+    "Mark all read"
+  ), notifications.length > 0 && onClearAll && /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: onClearAll,
+      className: "h-6 w-6"
+    },
+    /* @__PURE__ */ React63.createElement(Trash23, { className: "h-3 w-3" })
+  )))), /* @__PURE__ */ React63.createElement(EnhancedCardContent, { className: "p-0" }, notifications.length === 0 ? /* @__PURE__ */ React63.createElement("div", { className: "p-8 text-center text-gray-500" }, /* @__PURE__ */ React63.createElement(Bell4, { className: "h-12 w-12 mx-auto mb-3 text-gray-300" }), /* @__PURE__ */ React63.createElement("p", { className: "font-medium" }, "No notifications"), /* @__PURE__ */ React63.createElement("p", { className: "text-sm" }, "You're all caught up!")) : /* @__PURE__ */ React63.createElement(
+    "div",
+    {
+      className: "divide-y divide-gray-200 overflow-y-auto",
+      style: { maxHeight }
+    },
+    notifications.map((notification) => /* @__PURE__ */ React63.createElement(
+      NotificationItem,
+      {
+        key: notification.id,
+        notification,
+        onMarkRead,
+        onDismiss
+      }
+    ))
+  )));
+}
+function ToastNotification({
+  notification,
+  duration = 5e3,
+  onDismiss,
+  position = "top-right",
+  className
+}) {
+  const [isVisible, setIsVisible] = useState18(true);
+  useEffect7(() => {
+    if (duration > 0) {
+      const timer = setTimeout(() => {
+        setIsVisible(false);
+        setTimeout(() => onDismiss?.(), 300);
+      }, duration);
+      return () => clearTimeout(timer);
+    }
+  }, [duration, onDismiss]);
+  const positionClasses = {
+    "top-right": "top-4 right-4",
+    "top-left": "top-4 left-4",
+    "bottom-right": "bottom-4 right-4",
+    "bottom-left": "bottom-4 left-4"
+  };
+  const getBgColor = () => {
+    switch (notification.type) {
+      case "success":
+        return "bg-success-50 border-success-200";
+      case "warning":
+        return "bg-warning-50 border-warning-200";
+      case "error":
+        return "bg-error-50 border-error-200";
+      default:
+        return "bg-info-50 border-info-200";
+    }
+  };
+  if (!isVisible) return null;
+  return /* @__PURE__ */ React63.createElement("div", { className: cn(
+    "fixed z-50 w-80 max-w-sm animate-slide-in-right",
+    positionClasses[position],
+    className
+  ) }, /* @__PURE__ */ React63.createElement("div", { className: cn(
+    "rounded-xl border shadow-lg p-4",
+    getBgColor()
+  ) }, /* @__PURE__ */ React63.createElement("div", { className: "flex items-start gap-3" }, /* @__PURE__ */ React63.createElement("div", { className: "flex-shrink-0 mt-0.5" }, notification.type === "success" && /* @__PURE__ */ React63.createElement(CheckCircle, { className: "h-5 w-5 text-success-600" }), notification.type === "warning" && /* @__PURE__ */ React63.createElement(AlertTriangle, { className: "h-5 w-5 text-warning-600" }), notification.type === "error" && /* @__PURE__ */ React63.createElement(XCircle, { className: "h-5 w-5 text-error-600" }), notification.type === "info" && /* @__PURE__ */ React63.createElement(Info, { className: "h-5 w-5 text-info-600" })), /* @__PURE__ */ React63.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React63.createElement("h4", { className: "text-sm font-semibold text-gray-900" }, notification.title), /* @__PURE__ */ React63.createElement("p", { className: "text-sm text-gray-600 mt-1" }, notification.message), notification.actions && /* @__PURE__ */ React63.createElement("div", { className: "flex gap-2 mt-3" }, notification.actions.map((action, index) => /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      key: index,
+      variant: action.variant || "outline",
+      size: "sm",
+      onClick: action.onClick,
+      className: "text-xs"
+    },
+    action.label
+  )))), /* @__PURE__ */ React63.createElement(
+    EnhancedButton,
+    {
+      variant: "ghost",
+      size: "icon-sm",
+      onClick: () => {
+        setIsVisible(false);
+        setTimeout(() => onDismiss?.(), 300);
+      },
+      className: "h-6 w-6"
+    },
+    /* @__PURE__ */ React63.createElement(X9, { className: "h-3 w-3" })
+  ))));
+}
+var NotificationContext = React63.createContext(void 0);
+function NotificationProvider({ children }) {
+  const [notifications, setNotifications] = useState18([]);
+  const addNotification = useCallback10((notification) => {
+    const newNotification = {
+      ...notification,
+      id: Date.now().toString(),
+      timestamp: /* @__PURE__ */ new Date(),
+      read: false
+    };
+    setNotifications((prev) => [newNotification, ...prev]);
+  }, []);
+  const removeNotification = useCallback10((id) => {
+    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  }, []);
+  const markAsRead = useCallback10((id) => {
+    setNotifications(
+      (prev) => prev.map((n) => n.id === id ? { ...n, read: true } : n)
+    );
+  }, []);
+  const markAllAsRead = useCallback10(() => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  }, []);
+  const clearAll = useCallback10(() => {
+    setNotifications([]);
+  }, []);
+  return /* @__PURE__ */ React63.createElement(NotificationContext.Provider, { value: {
+    notifications,
+    addNotification,
+    removeNotification,
+    markAsRead,
+    markAllAsRead,
+    clearAll
+  } }, children);
+}
+function useNotifications() {
+  const context = React63.useContext(NotificationContext);
+  if (!context) {
+    throw new Error("useNotifications must be used within a NotificationProvider");
+  }
+  return context;
+}
+function NotificationCenter({
+  className,
+  maxNotifications = 5
+}) {
+  const [isOpen, setIsOpen] = useState18(false);
+  const { notifications, markAsRead, markAllAsRead, removeNotification, clearAll } = useNotifications();
+  const unreadCount = notifications.filter((n) => !n.read).length;
+  const displayNotifications = notifications.slice(0, maxNotifications);
+  return /* @__PURE__ */ React63.createElement("div", { className: cn("relative", className) }, /* @__PURE__ */ React63.createElement(
+    NotificationBell,
+    {
+      count: unreadCount,
+      onClick: () => setIsOpen(!isOpen)
+    }
+  ), isOpen && /* @__PURE__ */ React63.createElement(React63.Fragment, null, /* @__PURE__ */ React63.createElement(
+    "div",
+    {
+      className: "fixed inset-0 z-30",
+      onClick: () => setIsOpen(false)
+    }
+  ), /* @__PURE__ */ React63.createElement("div", { className: "absolute top-full right-0 mt-2 z-40 animate-scale-in" }, /* @__PURE__ */ React63.createElement(
+    NotificationPanel,
+    {
+      notifications: displayNotifications,
+      onMarkRead: markAsRead,
+      onMarkAllRead: markAllAsRead,
+      onDismiss: removeNotification,
+      onClearAll: clearAll
+    }
+  ))));
+}
+
+// src/components/scroll-animations.tsx
+import React64, { useEffect as useEffect8, useRef as useRef4, useState as useState19, useCallback as useCallback11 } from "react";
+function ScrollReveal({
+  children,
+  direction = "up",
+  delay = 0,
+  duration = 600,
+  threshold = 0.1,
+  className,
+  once = true
+}) {
+  const [isVisible, setIsVisible] = useState19(false);
+  const [hasBeenVisible, setHasBeenVisible] = useState19(false);
+  const ref = useRef4(null);
+  useEffect8(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!hasBeenVisible || !once) {
+            setTimeout(() => {
+              setIsVisible(true);
+              setHasBeenVisible(true);
+            }, delay);
+          }
+        } else if (!once) {
+          setIsVisible(false);
+        }
+      },
+      { threshold }
+    );
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+    return () => {
+      if (ref.current) {
+        observer.unobserve(ref.current);
+      }
+    };
+  }, [delay, threshold, once, hasBeenVisible]);
+  const getTransformClasses = () => {
+    const baseClasses = "transition-all ease-out";
+    if (!isVisible) {
+      switch (direction) {
+        case "up":
+          return `${baseClasses} opacity-0 translate-y-8`;
+        case "down":
+          return `${baseClasses} opacity-0 -translate-y-8`;
+        case "left":
+          return `${baseClasses} opacity-0 translate-x-8`;
+        case "right":
+          return `${baseClasses} opacity-0 -translate-x-8`;
+        case "fade":
+          return `${baseClasses} opacity-0`;
+        default:
+          return `${baseClasses} opacity-0 translate-y-8`;
+      }
+    }
+    return `${baseClasses} opacity-100 translate-x-0 translate-y-0`;
+  };
+  return /* @__PURE__ */ React64.createElement(
+    "div",
+    {
+      ref,
+      className: cn(getTransformClasses(), className),
+      style: { transitionDuration: `${duration}ms` }
+    },
+    children
+  );
+}
+function StaggeredList({
+  children,
+  staggerDelay = 100,
+  className
+}) {
+  return /* @__PURE__ */ React64.createElement("div", { className: cn("space-y-4", className) }, children.map((child, index) => /* @__PURE__ */ React64.createElement(
+    ScrollReveal,
+    {
+      key: index,
+      delay: index * staggerDelay,
+      direction: "up"
+    },
+    child
+  )));
+}
+function Parallax({
+  children,
+  speed = 0.5,
+  className
+}) {
+  const [offset, setOffset] = useState19(0);
+  const ref = useRef4(null);
+  useEffect8(() => {
+    const handleScroll = () => {
+      if (ref.current) {
+        const rect = ref.current.getBoundingClientRect();
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * speed;
+        setOffset(rate);
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [speed]);
+  return /* @__PURE__ */ React64.createElement(
+    "div",
+    {
+      ref,
+      className: cn("relative overflow-hidden", className),
+      style: {
+        transform: `translateY(${offset}px)`
+      }
+    },
+    children
+  );
+}
+
+// src/hooks/use-responsive.ts
+import { useState as useState20, useEffect as useEffect9 } from "react";
+var breakpoints = {
+  sm: 640,
+  md: 768,
+  lg: 1024,
+  xl: 1280,
+  "2xl": 1536
+};
+function useResponsive() {
+  const [windowSize, setWindowSize] = useState20({
+    width: typeof window !== "undefined" ? window.innerWidth : 0,
+    height: typeof window !== "undefined" ? window.innerHeight : 0
+  });
+  useEffect9(() => {
+    function handleResize() {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight
+      });
+    }
+    window.addEventListener("resize", handleResize);
+    handleResize();
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+  const isMobile = windowSize.width < breakpoints.md;
+  const isTablet = windowSize.width >= breakpoints.md && windowSize.width < breakpoints.lg;
+  const isDesktop = windowSize.width >= breakpoints.lg;
+  const isLargeDesktop = windowSize.width >= breakpoints.xl;
+  const isBreakpoint = (breakpoint) => {
+    return windowSize.width >= breakpoints[breakpoint];
+  };
+  const isBetween = (min, max) => {
+    return windowSize.width >= breakpoints[min] && windowSize.width < breakpoints[max];
+  };
+  return {
+    windowSize,
+    isMobile,
+    isTablet,
+    isDesktop,
+    isLargeDesktop,
+    isBreakpoint,
+    isBetween,
+    breakpoints
+  };
+}
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState20(false);
+  useEffect9(() => {
+    const media = window.matchMedia(query);
+    if (media.matches !== matches) {
+      setMatches(media.matches);
+    }
+    const listener = () => setMatches(media.matches);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }, [matches, query]);
+  return matches;
+}
+function useTouchDevice() {
+  const [isTouch, setIsTouch] = useState20(false);
+  useEffect9(() => {
+    const checkTouch = () => {
+      setIsTouch(
+        "ontouchstart" in window || navigator.maxTouchPoints > 0 || // @ts-ignore
+        navigator.msMaxTouchPoints > 0
+      );
+    };
+    checkTouch();
+    window.addEventListener("resize", checkTouch);
+    return () => window.removeEventListener("resize", checkTouch);
+  }, []);
+  return isTouch;
+}
+function useOrientation() {
+  const [orientation, setOrientation] = useState20("portrait");
+  useEffect9(() => {
+    const updateOrientation = () => {
+      setOrientation(window.innerHeight > window.innerWidth ? "portrait" : "landscape");
+    };
+    updateOrientation();
+    window.addEventListener("resize", updateOrientation);
+    window.addEventListener("orientationchange", updateOrientation);
+    return () => {
+      window.removeEventListener("resize", updateOrientation);
+      window.removeEventListener("orientationchange", updateOrientation);
+    };
+  }, []);
+  return orientation;
+}
+function useSafeArea() {
+  const [safeArea, setSafeArea] = useState20({
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0
+  });
+  useEffect9(() => {
+    const updateSafeArea = () => {
+      const style = getComputedStyle(document.documentElement);
+      setSafeArea({
+        top: parseInt(style.getPropertyValue("env(safe-area-inset-top)") || "0"),
+        right: parseInt(style.getPropertyValue("env(safe-area-inset-right)") || "0"),
+        bottom: parseInt(style.getPropertyValue("env(safe-area-inset-bottom)") || "0"),
+        left: parseInt(style.getPropertyValue("env(safe-area-inset-left)") || "0")
+      });
+    };
+    updateSafeArea();
+    window.addEventListener("resize", updateSafeArea);
+    window.addEventListener("orientationchange", updateSafeArea);
+    return () => {
+      window.removeEventListener("resize", updateSafeArea);
+      window.removeEventListener("orientationchange", updateSafeArea);
+    };
+  }, []);
+  return safeArea;
+}
+function useReducedMotion() {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState20(false);
+  useEffect9(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handleChange = (e) => {
+      setPrefersReducedMotion(e.matches);
+    };
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+  return prefersReducedMotion;
+}
+
+// src/components/core/command-center.tsx
+import React65, { useState as useState21 } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search as Search7, Command as Command3, TrendingUp as TrendingUp3, AlertCircle as AlertCircle4, CheckCircle as CheckCircle2, Clock as Clock3, Zap } from "lucide-react";
+function CommandCenter({ className }) {
+  const [searchQuery, setSearchQuery] = useState21("");
+  const [isSearchOpen, setIsSearchOpen] = useState21(false);
+  const [quickActions] = useState21([
+    {
+      id: "1",
+      title: "Process Payments",
+      description: "Handle pending rent payments",
+      icon: /* @__PURE__ */ React65.createElement(TrendingUp3, { className: "h-4 w-4" }),
+      action: () => console.log("Process payments"),
+      priority: "high"
+    },
+    {
+      id: "2",
+      title: "Review Applications",
+      description: "New tenant applications pending",
+      icon: /* @__PURE__ */ React65.createElement(CheckCircle2, { className: "h-4 w-4" }),
+      action: () => console.log("Review applications"),
+      priority: "medium"
+    },
+    {
+      id: "3",
+      title: "Maintenance Alerts",
+      description: "3 urgent work orders",
+      icon: /* @__PURE__ */ React65.createElement(AlertCircle4, { className: "h-4 w-4" }),
+      action: () => console.log("View maintenance"),
+      priority: "high"
+    },
+    {
+      id: "4",
+      title: "Quick Reports",
+      description: "Generate daily summary",
+      icon: /* @__PURE__ */ React65.createElement(Zap, { className: "h-4 w-4" }),
+      action: () => console.log("Generate reports"),
+      priority: "low"
+    }
+  ]);
+  const [activities] = useState21([
+    {
+      id: "1",
+      type: "success",
+      message: "Rent payment processed for Unit 2A",
+      timestamp: new Date(Date.now() - 5 * 60 * 1e3),
+      priority: "medium"
+    },
+    {
+      id: "2",
+      type: "warning",
+      message: "Maintenance request escalated",
+      timestamp: new Date(Date.now() - 15 * 60 * 1e3),
+      priority: "high"
+    },
+    {
+      id: "3",
+      type: "info",
+      message: "New tenant application received",
+      timestamp: new Date(Date.now() - 30 * 60 * 1e3),
+      priority: "medium"
+    }
+  ]);
+  const getPriorityColor = (priority) => {
+    switch (priority) {
+      case "high":
+        return "bg-red-100 text-red-800 border-red-200";
+      case "medium":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "low":
+        return "bg-green-100 text-green-800 border-green-200";
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200";
+    }
+  };
+  const getTypeIcon = (type) => {
+    switch (type) {
+      case "success":
+        return /* @__PURE__ */ React65.createElement(CheckCircle2, { className: "h-4 w-4 text-green-500" });
+      case "warning":
+        return /* @__PURE__ */ React65.createElement(AlertCircle4, { className: "h-4 w-4 text-yellow-500" });
+      case "error":
+        return /* @__PURE__ */ React65.createElement(AlertCircle4, { className: "h-4 w-4 text-red-500" });
+      case "info":
+        return /* @__PURE__ */ React65.createElement(Clock3, { className: "h-4 w-4 text-blue-500" });
+      default:
+        return /* @__PURE__ */ React65.createElement(Clock3, { className: "h-4 w-4 text-gray-500" });
+    }
+  };
+  const formatTimeAgo = (date) => {
+    const now = /* @__PURE__ */ new Date();
+    const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1e3 * 60));
+    if (diffInMinutes < 1) return "Just now";
+    if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
+    if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)}h ago`;
+    return `${Math.floor(diffInMinutes / 1440)}d ago`;
+  };
+  return /* @__PURE__ */ React65.createElement("div", { className: `space-y-6 ${className}` }, /* @__PURE__ */ React65.createElement("div", { className: "relative" }, /* @__PURE__ */ React65.createElement("div", { className: "flex items-center space-x-4" }, /* @__PURE__ */ React65.createElement("div", { className: "relative flex-1" }, /* @__PURE__ */ React65.createElement(Search7, { className: "absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ React65.createElement(
+    Input,
+    {
+      placeholder: "Search properties, tenants, reports...",
+      value: searchQuery,
+      onChange: (e) => setSearchQuery(e.target.value),
+      className: "pl-10 h-12 text-lg"
+    }
+  )), /* @__PURE__ */ React65.createElement(
+    Button,
+    {
+      onClick: () => setIsSearchOpen(!isSearchOpen),
+      variant: "outline",
+      size: "lg",
+      className: "h-12 px-6"
+    },
+    /* @__PURE__ */ React65.createElement(Command3, { className: "h-4 w-4 mr-2" }),
+    "Quick Actions"
+  ))), /* @__PURE__ */ React65.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" }, /* @__PURE__ */ React65.createElement(AnimatePresence, null, quickActions.map((action, index) => /* @__PURE__ */ React65.createElement(
+    motion.div,
+    {
+      key: action.id,
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { delay: index * 0.1 }
+    },
+    /* @__PURE__ */ React65.createElement(Card, { className: "hover:shadow-lg transition-all duration-300 cursor-pointer group border-l-4 border-l-primary/20 hover:border-l-primary/60" }, /* @__PURE__ */ React65.createElement(CardHeader, { className: "pb-3" }, /* @__PURE__ */ React65.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React65.createElement("div", { className: "p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors" }, action.icon), /* @__PURE__ */ React65.createElement(
+      Badge,
+      {
+        variant: "secondary",
+        className: `${getPriorityColor(action.priority)} text-xs`
+      },
+      action.priority
+    )), /* @__PURE__ */ React65.createElement(CardTitle, { className: "text-lg group-hover:text-primary transition-colors" }, action.title)), /* @__PURE__ */ React65.createElement(CardContent, null, /* @__PURE__ */ React65.createElement("p", { className: "text-sm text-muted-foreground mb-4" }, action.description), /* @__PURE__ */ React65.createElement(
+      Button,
+      {
+        onClick: action.action,
+        className: "w-full group-hover:bg-primary group-hover:text-white transition-all",
+        variant: "outline"
+      },
+      "Take Action"
+    )))
+  )))), /* @__PURE__ */ React65.createElement(Card, null, /* @__PURE__ */ React65.createElement(CardHeader, null, /* @__PURE__ */ React65.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React65.createElement(Clock3, { className: "h-5 w-5" }), "Real-time Activity Feed")), /* @__PURE__ */ React65.createElement(CardContent, null, /* @__PURE__ */ React65.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React65.createElement(AnimatePresence, null, activities.map((activity, index) => /* @__PURE__ */ React65.createElement(
+    motion.div,
+    {
+      key: activity.id,
+      initial: { opacity: 0, x: -20 },
+      animate: { opacity: 1, x: 0 },
+      transition: { delay: index * 0.1 },
+      className: "flex items-start space-x-3 p-3 rounded-lg hover:bg-muted/50 transition-colors"
+    },
+    /* @__PURE__ */ React65.createElement("div", { className: "flex-shrink-0 mt-1" }, getTypeIcon(activity.type)),
+    /* @__PURE__ */ React65.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React65.createElement("p", { className: "text-sm font-medium text-foreground" }, activity.message), /* @__PURE__ */ React65.createElement("div", { className: "flex items-center space-x-2 mt-1" }, /* @__PURE__ */ React65.createElement("span", { className: "text-xs text-muted-foreground" }, formatTimeAgo(activity.timestamp)), /* @__PURE__ */ React65.createElement(
+      Badge,
+      {
+        variant: "secondary",
+        className: `${getPriorityColor(activity.priority)} text-xs`
+      },
+      activity.priority
+    )))
+  )))))));
+}
+
+// src/components/core/investment-dashboard.tsx
+import React66, { useState as useState22 } from "react";
+import { motion as motion2, AnimatePresence as AnimatePresence2 } from "framer-motion";
+import {
+  TrendingUp as TrendingUp4,
+  DollarSign as DollarSign3,
+  Building,
+  Users as Users3,
+  BarChart3 as BarChart33,
+  PieChart as PieChart2,
+  ArrowUpRight as ArrowUpRight2,
+  ArrowDownRight as ArrowDownRight2,
+  Eye as Eye6,
+  Download as Download3,
+  Share2
+} from "lucide-react";
+function InvestmentDashboard({ className }) {
+  const [selectedTimeframe, setSelectedTimeframe] = useState22("3M");
+  const [selectedProperty, setSelectedProperty] = useState22(null);
+  const properties = [
+    {
+      id: "1",
+      name: "Sunset Apartments",
+      address: "123 Main St, Downtown",
+      type: "residential",
+      occupancy: 95,
+      monthlyRevenue: 45e3,
+      monthlyExpenses: 18e3,
+      roi: 12.5,
+      status: "performing",
+      image: "/api/placeholder/300/200"
+    },
+    {
+      id: "2",
+      name: "Business Plaza",
+      address: "456 Oak Ave, Midtown",
+      type: "commercial",
+      occupancy: 88,
+      monthlyRevenue: 75e3,
+      monthlyExpenses: 25e3,
+      roi: 15.2,
+      status: "performing",
+      image: "/api/placeholder/300/200"
+    },
+    {
+      id: "3",
+      name: "Riverside Complex",
+      address: "789 River Rd, Suburbs",
+      type: "mixed",
+      occupancy: 72,
+      monthlyRevenue: 38e3,
+      monthlyExpenses: 22e3,
+      roi: 8.9,
+      status: "underperforming",
+      image: "/api/placeholder/300/200"
+    }
+  ];
+  const financialMetrics = [
+    {
+      label: "Total Portfolio Value",
+      value: "$2,450,000",
+      change: 8.5,
+      trend: "up",
+      format: "currency"
+    },
+    {
+      label: "Monthly Cash Flow",
+      value: "$158,000",
+      change: 12.3,
+      trend: "up",
+      format: "currency"
+    },
+    {
+      label: "Average ROI",
+      value: "12.2%",
+      change: -1.8,
+      trend: "down",
+      format: "percentage"
+    },
+    {
+      label: "Occupancy Rate",
+      value: "85%",
+      change: 2.1,
+      trend: "up",
+      format: "percentage"
+    }
+  ];
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "performing":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "underperforming":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "vacant":
+        return "bg-red-100 text-red-800 border-red-200";
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200";
+    }
+  };
+  const getPropertyTypeIcon = (type) => {
+    switch (type) {
+      case "residential":
+        return /* @__PURE__ */ React66.createElement(Users3, { className: "h-4 w-4" });
+      case "commercial":
+        return /* @__PURE__ */ React66.createElement(Building, { className: "h-4 w-4" });
+      case "mixed":
+        return /* @__PURE__ */ React66.createElement(BarChart33, { className: "h-4 w-4" });
+      default:
+        return /* @__PURE__ */ React66.createElement(Building, { className: "h-4 w-4" });
+    }
+  };
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(amount);
+  };
+  return /* @__PURE__ */ React66.createElement("div", { className: `space-y-6 ${className}` }, /* @__PURE__ */ React66.createElement("div", { className: "flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0" }, /* @__PURE__ */ React66.createElement("div", null, /* @__PURE__ */ React66.createElement("h1", { className: "text-3xl font-bold font-display text-foreground" }, "Investment Portfolio"), /* @__PURE__ */ React66.createElement("p", { className: "text-muted-foreground" }, "Track your property investments and financial performance")), /* @__PURE__ */ React66.createElement("div", { className: "flex space-x-2" }, ["1M", "3M", "6M", "1Y"].map((timeframe) => /* @__PURE__ */ React66.createElement(
+    Button,
+    {
+      key: timeframe,
+      variant: selectedTimeframe === timeframe ? "default" : "outline",
+      size: "sm",
+      onClick: () => setSelectedTimeframe(timeframe),
+      className: "min-w-[60px]"
+    },
+    timeframe
+  )))), /* @__PURE__ */ React66.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" }, /* @__PURE__ */ React66.createElement(AnimatePresence2, null, financialMetrics.map((metric, index) => /* @__PURE__ */ React66.createElement(
+    motion2.div,
+    {
+      key: metric.label,
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { delay: index * 0.1 }
+    },
+    /* @__PURE__ */ React66.createElement(Card, { className: "hover:shadow-lg transition-all duration-300" }, /* @__PURE__ */ React66.createElement(CardHeader, { className: "pb-3" }, /* @__PURE__ */ React66.createElement(CardTitle, { className: "text-sm font-medium text-muted-foreground" }, metric.label)), /* @__PURE__ */ React66.createElement(CardContent, null, /* @__PURE__ */ React66.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React66.createElement("div", { className: "text-2xl font-bold text-foreground" }, metric.value), /* @__PURE__ */ React66.createElement("div", { className: `flex items-center space-x-1 ${metric.trend === "up" ? "text-green-600" : "text-red-600"}` }, metric.trend === "up" ? /* @__PURE__ */ React66.createElement(ArrowUpRight2, { className: "h-4 w-4" }) : /* @__PURE__ */ React66.createElement(ArrowDownRight2, { className: "h-4 w-4" }), /* @__PURE__ */ React66.createElement("span", { className: "text-sm font-medium" }, metric.change > 0 ? "+" : "", metric.change, "%")))))
+  )))), /* @__PURE__ */ React66.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-6" }, /* @__PURE__ */ React66.createElement("div", { className: "lg:col-span-2" }, /* @__PURE__ */ React66.createElement(Card, null, /* @__PURE__ */ React66.createElement(CardHeader, null, /* @__PURE__ */ React66.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React66.createElement(Building, { className: "h-5 w-5" }), "Portfolio Properties")), /* @__PURE__ */ React66.createElement(CardContent, null, /* @__PURE__ */ React66.createElement("div", { className: "space-y-4" }, properties.map((property, index) => /* @__PURE__ */ React66.createElement(
+    motion2.div,
+    {
+      key: property.id,
+      initial: { opacity: 0, x: -20 },
+      animate: { opacity: 1, x: 0 },
+      transition: { delay: index * 0.1 },
+      className: `p-4 rounded-lg border-2 transition-all duration-300 cursor-pointer hover:shadow-md ${selectedProperty === property.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/30"}`,
+      onClick: () => setSelectedProperty(property.id)
+    },
+    /* @__PURE__ */ React66.createElement("div", { className: "flex items-start space-x-4" }, /* @__PURE__ */ React66.createElement("div", { className: "w-20 h-20 rounded-lg bg-muted flex items-center justify-center" }, getPropertyTypeIcon(property.type)), /* @__PURE__ */ React66.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React66.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ React66.createElement("div", null, /* @__PURE__ */ React66.createElement("h3", { className: "font-semibold text-foreground" }, property.name), /* @__PURE__ */ React66.createElement("p", { className: "text-sm text-muted-foreground" }, property.address)), /* @__PURE__ */ React66.createElement(
+      Badge,
+      {
+        variant: "secondary",
+        className: getStatusColor(property.status)
+      },
+      property.status
+    )), /* @__PURE__ */ React66.createElement("div", { className: "grid grid-cols-2 gap-4 mt-3" }, /* @__PURE__ */ React66.createElement("div", null, /* @__PURE__ */ React66.createElement("p", { className: "text-xs text-muted-foreground" }, "Monthly Revenue"), /* @__PURE__ */ React66.createElement("p", { className: "font-medium text-foreground" }, formatCurrency(property.monthlyRevenue))), /* @__PURE__ */ React66.createElement("div", null, /* @__PURE__ */ React66.createElement("p", { className: "text-xs text-muted-foreground" }, "ROI"), /* @__PURE__ */ React66.createElement("p", { className: "font-medium text-foreground" }, property.roi, "%"))), /* @__PURE__ */ React66.createElement("div", { className: "mt-3" }, /* @__PURE__ */ React66.createElement("div", { className: "flex items-center justify-between text-sm mb-1" }, /* @__PURE__ */ React66.createElement("span", { className: "text-muted-foreground" }, "Occupancy"), /* @__PURE__ */ React66.createElement("span", { className: "font-medium" }, property.occupancy, "%")), /* @__PURE__ */ React66.createElement("div", { className: "w-full bg-gray-200 rounded-full h-2" }, /* @__PURE__ */ React66.createElement(
+      "div",
+      {
+        className: "bg-blue-500 h-2 rounded-full transition-all duration-300",
+        style: { width: `${property.occupancy}%` }
+      }
+    )))))
+  )))))), /* @__PURE__ */ React66.createElement("div", { className: "space-y-6" }, /* @__PURE__ */ React66.createElement(Card, null, /* @__PURE__ */ React66.createElement(CardHeader, null, /* @__PURE__ */ React66.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React66.createElement(TrendingUp4, { className: "h-5 w-5" }), "Market Insights")), /* @__PURE__ */ React66.createElement(CardContent, null, /* @__PURE__ */ React66.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React66.createElement("div", { className: "p-3 rounded-lg bg-green-50 border border-green-200" }, /* @__PURE__ */ React66.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React66.createElement(TrendingUp4, { className: "h-4 w-4 text-green-600" }), /* @__PURE__ */ React66.createElement("span", { className: "text-sm font-medium text-green-800" }, "Market is up 5.2% this quarter"))), /* @__PURE__ */ React66.createElement("div", { className: "p-3 rounded-lg bg-blue-50 border border-blue-200" }, /* @__PURE__ */ React66.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React66.createElement(BarChart33, { className: "h-4 w-4 text-blue-600" }), /* @__PURE__ */ React66.createElement("span", { className: "text-sm font-medium text-blue-800" }, "Rental demand increased 12%"))), /* @__PURE__ */ React66.createElement("div", { className: "p-3 rounded-lg bg-purple-50 border border-purple-200" }, /* @__PURE__ */ React66.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React66.createElement(PieChart2, { className: "h-4 w-4 text-purple-600" }), /* @__PURE__ */ React66.createElement("span", { className: "text-sm font-medium text-purple-800" }, "Your portfolio outperforms market by 3.1%")))))), /* @__PURE__ */ React66.createElement(Card, null, /* @__PURE__ */ React66.createElement(CardHeader, null, /* @__PURE__ */ React66.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React66.createElement(DollarSign3, { className: "h-5 w-5" }), "Quick Actions")), /* @__PURE__ */ React66.createElement(CardContent, null, /* @__PURE__ */ React66.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ React66.createElement(Button, { className: "w-full justify-start", variant: "outline" }, /* @__PURE__ */ React66.createElement(Eye6, { className: "h-4 w-4 mr-2" }), "View Detailed Reports"), /* @__PURE__ */ React66.createElement(Button, { className: "w-full justify-start", variant: "outline" }, /* @__PURE__ */ React66.createElement(Download3, { className: "h-4 w-4 mr-2" }), "Export Portfolio Data"), /* @__PURE__ */ React66.createElement(Button, { className: "w-full justify-start", variant: "outline" }, /* @__PURE__ */ React66.createElement(Share2, { className: "h-4 w-4 mr-2" }), "Share with Investors")))))));
+}
+
+// src/components/core/resident-dashboard.tsx
+import React67, { useState as useState23 } from "react";
+import { motion as motion3, AnimatePresence as AnimatePresence3 } from "framer-motion";
+import {
+  Home as Home3,
+  CreditCard,
+  Wrench as Wrench2,
+  FileText as FileText4,
+  MessageSquare,
+  Bell as Bell5,
+  Calendar as Calendar4,
+  Phone,
+  Mail as Mail2,
+  MapPin,
+  CheckCircle as CheckCircle3,
+  AlertCircle as AlertCircle5,
+  Info as Info2
+} from "lucide-react";
+function ResidentDashboard({ className }) {
+  const [selectedTab, setSelectedTab] = useState23("overview");
+  const serviceRequests = [
+    {
+      id: "1",
+      title: "Kitchen Sink Clogged",
+      description: "Water is backing up in the kitchen sink",
+      status: "in-progress",
+      priority: "medium",
+      createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1e3),
+      estimatedCompletion: new Date(Date.now() + 1 * 24 * 60 * 60 * 1e3),
+      category: "plumbing"
+    },
+    {
+      id: "2",
+      title: "AC Not Cooling",
+      description: "Air conditioning unit not providing cool air",
+      status: "pending",
+      priority: "high",
+      createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1e3),
+      category: "hvac"
+    },
+    {
+      id: "3",
+      title: "Light Bulb Replacement",
+      description: "Need new light bulbs in living room",
+      status: "completed",
+      priority: "low",
+      createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1e3),
+      category: "general"
+    }
+  ];
+  const announcements = [
+    {
+      id: "1",
+      title: "Pool Maintenance Tomorrow",
+      content: "The pool will be closed for maintenance from 9 AM to 2 PM tomorrow.",
+      type: "maintenance",
+      postedAt: new Date(Date.now() - 2 * 60 * 60 * 1e3),
+      author: "Property Manager",
+      isPinned: true
+    },
+    {
+      id: "2",
+      title: "Community BBQ This Weekend",
+      content: "Join us for our monthly community BBQ this Saturday at 4 PM!",
+      type: "event",
+      postedAt: new Date(Date.now() - 6 * 60 * 60 * 1e3),
+      author: "Community Events",
+      isPinned: false
+    },
+    {
+      id: "3",
+      title: "New Package Delivery System",
+      content: "We've installed a new secure package delivery system in the lobby.",
+      type: "info",
+      postedAt: new Date(Date.now() - 12 * 60 * 60 * 1e3),
+      author: "Property Manager",
+      isPinned: false
+    }
+  ];
+  const paymentInfo = {
+    amount: 1250,
+    dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1e3),
+    status: "pending",
+    method: "credit-card"
+  };
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "completed":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "in-progress":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "pending":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "cancelled":
+        return "bg-gray-100 text-gray-800 border-gray-200";
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200";
+    }
+  };
+  const getPriorityColor = (priority) => {
+    switch (priority) {
+      case "urgent":
+        return "bg-red-100 text-red-800 border-red-200";
+      case "high":
+        return "bg-orange-100 text-orange-800 border-orange-200";
+      case "medium":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "low":
+        return "bg-green-100 text-green-800 border-green-200";
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200";
+    }
+  };
+  const getCategoryIcon = (category) => {
+    switch (category) {
+      case "plumbing":
+        return /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4" });
+      case "electrical":
+        return /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4" });
+      case "hvac":
+        return /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4" });
+      case "emergency":
+        return /* @__PURE__ */ React67.createElement(AlertCircle5, { className: "h-4 w-4" });
+      default:
+        return /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4" });
+    }
+  };
+  const getAnnouncementIcon = (type) => {
+    switch (type) {
+      case "event":
+        return /* @__PURE__ */ React67.createElement(Calendar4, { className: "h-4 w-4" });
+      case "maintenance":
+        return /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4" });
+      case "emergency":
+        return /* @__PURE__ */ React67.createElement(AlertCircle5, { className: "h-4 w-4" });
+      case "info":
+        return /* @__PURE__ */ React67.createElement(Info2, { className: "h-4 w-4" });
+      default:
+        return /* @__PURE__ */ React67.createElement(Info2, { className: "h-4 w-4" });
+    }
+  };
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(amount);
+  };
+  const formatDate = (date) => {
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    }).format(date);
+  };
+  const daysUntilDue = Math.ceil((paymentInfo.dueDate.getTime() - Date.now()) / (1e3 * 60 * 60 * 24));
+  return /* @__PURE__ */ React67.createElement("div", { className: `space-y-6 ${className}` }, /* @__PURE__ */ React67.createElement("div", { className: "bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-6 text-white" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-4" }, /* @__PURE__ */ React67.createElement(Avatar, { className: "h-16 w-16 border-4 border-white/20" }, /* @__PURE__ */ React67.createElement(AvatarImage, { src: "/api/placeholder/64/64" }), /* @__PURE__ */ React67.createElement(AvatarFallback, { className: "text-lg font-semibold" }, "JD")), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("h1", { className: "text-2xl font-bold font-display" }, "Welcome back, John!"), /* @__PURE__ */ React67.createElement("p", { className: "text-primary-100" }, "Your home at Sunset Apartments - Unit 2A"), /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-2 mt-2" }, /* @__PURE__ */ React67.createElement(MapPin, { className: "h-4 w-4" }), /* @__PURE__ */ React67.createElement("span", { className: "text-sm text-primary-100" }, "123 Main St, Downtown"))))), /* @__PURE__ */ React67.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ React67.createElement(Card, { className: "hover:shadow-lg transition-all duration-300" }, /* @__PURE__ */ React67.createElement(CardContent, { className: "p-4" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-3" }, /* @__PURE__ */ React67.createElement("div", { className: "p-2 rounded-lg bg-green-100" }, /* @__PURE__ */ React67.createElement(CheckCircle3, { className: "h-5 w-5 text-green-600" })), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground" }, "Rent Status"), /* @__PURE__ */ React67.createElement("p", { className: "text-lg font-semibold text-foreground" }, paymentInfo.status === "paid" ? "Paid" : `${daysUntilDue} days left`))))), /* @__PURE__ */ React67.createElement(Card, { className: "hover:shadow-lg transition-all duration-300" }, /* @__PURE__ */ React67.createElement(CardContent, { className: "p-4" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-3" }, /* @__PURE__ */ React67.createElement("div", { className: "p-2 rounded-lg bg-blue-100" }, /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-5 w-5 text-blue-600" })), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground" }, "Active Requests"), /* @__PURE__ */ React67.createElement("p", { className: "text-lg font-semibold text-foreground" }, serviceRequests.filter((r) => r.status !== "completed").length))))), /* @__PURE__ */ React67.createElement(Card, { className: "hover:shadow-lg transition-all duration-300" }, /* @__PURE__ */ React67.createElement(CardContent, { className: "p-4" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-3" }, /* @__PURE__ */ React67.createElement("div", { className: "p-2 rounded-lg bg-purple-100" }, /* @__PURE__ */ React67.createElement(Bell5, { className: "h-5 w-5 text-purple-600" })), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground" }, "New Updates"), /* @__PURE__ */ React67.createElement("p", { className: "text-lg font-semibold text-foreground" }, announcements.filter((a) => a.postedAt > new Date(Date.now() - 24 * 60 * 60 * 1e3)).length)))))), /* @__PURE__ */ React67.createElement("div", { className: "flex space-x-1 bg-muted p-1 rounded-lg" }, ["overview", "services", "community", "payments"].map((tab) => /* @__PURE__ */ React67.createElement(
+    Button,
+    {
+      key: tab,
+      variant: selectedTab === tab ? "default" : "ghost",
+      size: "sm",
+      onClick: () => setSelectedTab(tab),
+      className: "flex-1 capitalize"
+    },
+    tab === "overview" && /* @__PURE__ */ React67.createElement(Home3, { className: "h-4 w-4 mr-2" }),
+    tab === "services" && /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4 mr-2" }),
+    tab === "community" && /* @__PURE__ */ React67.createElement(MessageSquare, { className: "h-4 w-4 mr-2" }),
+    tab === "payments" && /* @__PURE__ */ React67.createElement(CreditCard, { className: "h-4 w-4 mr-2" }),
+    tab
+  ))), /* @__PURE__ */ React67.createElement(AnimatePresence3, { mode: "wait" }, selectedTab === "overview" && /* @__PURE__ */ React67.createElement(
+    motion3.div,
+    {
+      key: "overview",
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: -20 },
+      className: "space-y-6"
+    },
+    /* @__PURE__ */ React67.createElement(Card, null, /* @__PURE__ */ React67.createElement(CardHeader, null, /* @__PURE__ */ React67.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React67.createElement(CreditCard, { className: "h-5 w-5" }), "Rent Payment")), /* @__PURE__ */ React67.createElement(CardContent, null, /* @__PURE__ */ React67.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React67.createElement("span", { className: "text-2xl font-bold text-foreground" }, formatCurrency(paymentInfo.amount)), /* @__PURE__ */ React67.createElement(
+      Badge,
+      {
+        variant: "secondary",
+        className: paymentInfo.status === "paid" ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800"
+      },
+      paymentInfo.status === "paid" ? "Paid" : "Due Soon"
+    )), /* @__PURE__ */ React67.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between text-sm" }, /* @__PURE__ */ React67.createElement("span", { className: "text-muted-foreground" }, "Due Date"), /* @__PURE__ */ React67.createElement("span", { className: "font-medium" }, paymentInfo.dueDate.toLocaleDateString())), /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between text-sm" }, /* @__PURE__ */ React67.createElement("span", { className: "text-muted-foreground" }, "Days Remaining"), /* @__PURE__ */ React67.createElement("span", { className: "font-medium" }, daysUntilDue))), paymentInfo.status !== "paid" && /* @__PURE__ */ React67.createElement(Button, { className: "w-full" }, "Pay Rent Now")))),
+    /* @__PURE__ */ React67.createElement(Card, null, /* @__PURE__ */ React67.createElement(CardHeader, null, /* @__PURE__ */ React67.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-5 w-5" }), "Recent Service Requests")), /* @__PURE__ */ React67.createElement(CardContent, null, /* @__PURE__ */ React67.createElement("div", { className: "space-y-3" }, serviceRequests.slice(0, 2).map((request) => /* @__PURE__ */ React67.createElement("div", { key: request.id, className: "flex items-center space-x-3 p-3 rounded-lg hover:bg-muted/50 transition-colors" }, /* @__PURE__ */ React67.createElement("div", { className: "p-2 rounded-lg bg-muted" }, getCategoryIcon(request.category)), /* @__PURE__ */ React67.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React67.createElement("p", { className: "font-medium text-foreground" }, request.title), /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground" }, formatDate(request.createdAt))), /* @__PURE__ */ React67.createElement(Badge, { variant: "secondary", className: getStatusColor(request.status) }, request.status))), /* @__PURE__ */ React67.createElement(Button, { variant: "outline", className: "w-full" }, "View All Requests"))))
+  ), selectedTab === "services" && /* @__PURE__ */ React67.createElement(
+    motion3.div,
+    {
+      key: "services",
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: -20 },
+      className: "space-y-6"
+    },
+    /* @__PURE__ */ React67.createElement("div", { className: "flex justify-between items-center" }, /* @__PURE__ */ React67.createElement("h2", { className: "text-xl font-semibold" }, "Service Requests"), /* @__PURE__ */ React67.createElement(Button, null, /* @__PURE__ */ React67.createElement(Wrench2, { className: "h-4 w-4 mr-2" }), "New Request")),
+    /* @__PURE__ */ React67.createElement("div", { className: "space-y-4" }, serviceRequests.map((request, index) => /* @__PURE__ */ React67.createElement(
+      motion3.div,
+      {
+        key: request.id,
+        initial: { opacity: 0, x: -20 },
+        animate: { opacity: 1, x: 0 },
+        transition: { delay: index * 0.1 }
+      },
+      /* @__PURE__ */ React67.createElement(Card, { className: "hover:shadow-md transition-all duration-300" }, /* @__PURE__ */ React67.createElement(CardContent, { className: "p-4" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-start space-x-4" }, /* @__PURE__ */ React67.createElement("div", { className: "p-3 rounded-lg bg-muted" }, getCategoryIcon(request.category)), /* @__PURE__ */ React67.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("h3", { className: "font-semibold text-foreground" }, request.title), /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground mt-1" }, request.description)), /* @__PURE__ */ React67.createElement("div", { className: "flex flex-col items-end space-y-2" }, /* @__PURE__ */ React67.createElement(Badge, { variant: "secondary", className: getStatusColor(request.status) }, request.status), /* @__PURE__ */ React67.createElement(Badge, { variant: "secondary", className: getPriorityColor(request.priority) }, request.priority))), /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between mt-3 text-sm text-muted-foreground" }, /* @__PURE__ */ React67.createElement("span", null, "Submitted ", formatDate(request.createdAt)), request.estimatedCompletion && /* @__PURE__ */ React67.createElement("span", null, "Estimated completion: ", formatDate(request.estimatedCompletion)))))))
+    )))
+  ), selectedTab === "community" && /* @__PURE__ */ React67.createElement(
+    motion3.div,
+    {
+      key: "community",
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: -20 },
+      className: "space-y-6"
+    },
+    /* @__PURE__ */ React67.createElement("div", { className: "space-y-4" }, announcements.map((announcement, index) => /* @__PURE__ */ React67.createElement(
+      motion3.div,
+      {
+        key: announcement.id,
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay: index * 0.1 }
+      },
+      /* @__PURE__ */ React67.createElement(Card, { className: `hover:shadow-md transition-all duration-300 ${announcement.isPinned ? "border-l-4 border-l-primary" : ""}` }, /* @__PURE__ */ React67.createElement(CardContent, { className: "p-4" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-start space-x-3" }, /* @__PURE__ */ React67.createElement("div", { className: "p-2 rounded-lg bg-muted" }, getAnnouncementIcon(announcement.type)), /* @__PURE__ */ React67.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("h3", { className: "font-semibold text-foreground flex items-center gap-2" }, announcement.title, announcement.isPinned && /* @__PURE__ */ React67.createElement(Badge, { variant: "secondary", className: "bg-primary/10 text-primary border-primary/20" }, "Pinned")), /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground mt-1" }, announcement.content)), /* @__PURE__ */ React67.createElement(Badge, { variant: "secondary", className: "text-xs" }, announcement.type)), /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between mt-3 text-sm text-muted-foreground" }, /* @__PURE__ */ React67.createElement("span", null, "Posted by ", announcement.author), /* @__PURE__ */ React67.createElement("span", null, formatDate(announcement.postedAt)))))))
+    )))
+  ), selectedTab === "payments" && /* @__PURE__ */ React67.createElement(
+    motion3.div,
+    {
+      key: "payments",
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: -20 },
+      className: "space-y-6"
+    },
+    /* @__PURE__ */ React67.createElement(Card, null, /* @__PURE__ */ React67.createElement(CardHeader, null, /* @__PURE__ */ React67.createElement(CardTitle, { className: "flex items-center gap-2" }, /* @__PURE__ */ React67.createElement(CreditCard, { className: "h-5 w-5" }), "Payment Center")), /* @__PURE__ */ React67.createElement(CardContent, { className: "space-y-6" }, /* @__PURE__ */ React67.createElement("div", { className: "text-center p-6 bg-muted rounded-lg" }, /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground mb-2" }, "Current Balance"), /* @__PURE__ */ React67.createElement("p", { className: "text-3xl font-bold text-foreground" }, formatCurrency(paymentInfo.amount)), /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-muted-foreground mt-2" }, "Due ", paymentInfo.dueDate.toLocaleDateString())), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("h3", { className: "font-medium mb-3" }, "Payment Methods"), /* @__PURE__ */ React67.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ React67.createElement(Button, { variant: "outline", className: "w-full justify-start" }, /* @__PURE__ */ React67.createElement(CreditCard, { className: "h-4 w-4 mr-2" }), "Credit/Debit Card"), /* @__PURE__ */ React67.createElement(Button, { variant: "outline", className: "w-full justify-start" }, /* @__PURE__ */ React67.createElement(Mail2, { className: "h-4 w-4 mr-2" }), "Bank Transfer"), /* @__PURE__ */ React67.createElement(Button, { variant: "outline", className: "w-full justify-start" }, /* @__PURE__ */ React67.createElement(FileText4, { className: "h-4 w-4 mr-2" }), "Check"))), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("h3", { className: "font-medium mb-3" }, "Recent Payments"), /* @__PURE__ */ React67.createElement("div", { className: "space-y-2 text-sm" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between p-2 rounded bg-muted/50" }, /* @__PURE__ */ React67.createElement("span", null, "March 2024"), /* @__PURE__ */ React67.createElement("span", { className: "text-green-600 font-medium" }, "$1,250.00")), /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between p-2 rounded bg-muted/50" }, /* @__PURE__ */ React67.createElement("span", null, "February 2024"), /* @__PURE__ */ React67.createElement("span", { className: "text-green-600 font-medium" }, "$1,250.00")), /* @__PURE__ */ React67.createElement("div", { className: "flex items-center justify-between p-2 rounded bg-muted/50" }, /* @__PURE__ */ React67.createElement("span", null, "January 2024"), /* @__PURE__ */ React67.createElement("span", { className: "text-green-600 font-medium" }, "$1,250.00"))))))
+  )), /* @__PURE__ */ React67.createElement(Card, { className: "border-l-4 border-l-red-500" }, /* @__PURE__ */ React67.createElement(CardHeader, null, /* @__PURE__ */ React67.createElement(CardTitle, { className: "flex items-center gap-2 text-red-600" }, /* @__PURE__ */ React67.createElement(Phone, { className: "h-5 w-5" }), "Emergency Contacts")), /* @__PURE__ */ React67.createElement(CardContent, null, /* @__PURE__ */ React67.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ React67.createElement("div", { className: "p-3 rounded-lg bg-red-50 border border-red-200" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React67.createElement(Phone, { className: "h-4 w-4 text-red-600" }), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("p", { className: "font-medium text-red-800" }, "Emergency Maintenance"), /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-red-600" }, "(555) 123-4567")))), /* @__PURE__ */ React67.createElement("div", { className: "p-3 rounded-lg bg-blue-50 border border-blue-200" }, /* @__PURE__ */ React67.createElement("div", { className: "flex items-center space-x-2" }, /* @__PURE__ */ React67.createElement(Mail2, { className: "h-4 w-4 text-blue-600" }), /* @__PURE__ */ React67.createElement("div", null, /* @__PURE__ */ React67.createElement("p", { className: "font-medium text-blue-800" }, "Property Manager"), /* @__PURE__ */ React67.createElement("p", { className: "text-sm text-blue-600" }, "manager@aetherproperties.com"))))))));
+}
+
+// src/components/loading-states.tsx
+import React68 from "react";
+function Skeleton2({
+  className,
+  variant = "default",
+  width,
+  height,
+  lines = 1
+}) {
+  const baseClasses = "animate-skeleton bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-200 bg-[length:200%_100%]";
+  const variantClasses = {
+    default: "rounded-lg",
+    circular: "rounded-full",
+    rectangular: "rounded-none",
+    text: "rounded h-4"
+  };
+  if (variant === "text" && lines > 1) {
+    return /* @__PURE__ */ React68.createElement("div", { className: cn("space-y-2", className) }, Array.from({ length: lines }).map((_, i) => /* @__PURE__ */ React68.createElement(
+      "div",
+      {
+        key: i,
+        className: cn(baseClasses, variantClasses.text),
+        style: {
+          width: i === lines - 1 ? "75%" : "100%",
+          height: height || "1rem"
+        }
+      }
+    )));
+  }
+  return /* @__PURE__ */ React68.createElement(
+    "div",
+    {
+      className: cn(baseClasses, variantClasses[variant], className),
+      style: {
+        width: width || (variant === "circular" ? "40px" : "100%"),
+        height: height || (variant === "circular" ? "40px" : "20px")
+      }
+    }
+  );
+}
+function CardSkeleton({ className }) {
+  return /* @__PURE__ */ React68.createElement("div", { className: cn("p-6 bg-white rounded-xl border border-neutral-200 shadow-sm", className) }, /* @__PURE__ */ React68.createElement("div", { className: "flex items-center gap-3 mb-4" }, /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "circular", width: 40, height: 40 }), /* @__PURE__ */ React68.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "text", width: "60%" }), /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "text", width: "40%", className: "mt-2" }))), /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "text", lines: 3 }), /* @__PURE__ */ React68.createElement("div", { className: "flex gap-2 mt-4" }, /* @__PURE__ */ React68.createElement(Skeleton2, { width: 80, height: 32 }), /* @__PURE__ */ React68.createElement(Skeleton2, { width: 100, height: 32 })));
+}
+function TableSkeleton({
+  rows = 5,
+  columns = 4,
+  className
+}) {
+  return /* @__PURE__ */ React68.createElement("div", { className: cn("space-y-4", className) }, /* @__PURE__ */ React68.createElement("div", { className: "grid gap-4", style: { gridTemplateColumns: `repeat(${columns}, 1fr)` } }, Array.from({ length: columns }).map((_, i) => /* @__PURE__ */ React68.createElement(Skeleton2, { key: i, height: 20 }))), Array.from({ length: rows }).map((_, rowIndex) => /* @__PURE__ */ React68.createElement("div", { key: rowIndex, className: "grid gap-4", style: { gridTemplateColumns: `repeat(${columns}, 1fr)` } }, Array.from({ length: columns }).map((_2, colIndex) => /* @__PURE__ */ React68.createElement(Skeleton2, { key: colIndex, height: 16 })))));
+}
+function DashboardSkeleton({ className }) {
+  return /* @__PURE__ */ React68.createElement("div", { className: cn("space-y-8", className) }, /* @__PURE__ */ React68.createElement("div", { className: "h-32 bg-gradient-to-r from-neutral-200 to-neutral-300 rounded-2xl animate-skeleton" }), /* @__PURE__ */ React68.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" }, Array.from({ length: 4 }).map((_, i) => /* @__PURE__ */ React68.createElement(CardSkeleton, { key: i }))), /* @__PURE__ */ React68.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-6" }, /* @__PURE__ */ React68.createElement("div", { className: "lg:col-span-2" }, /* @__PURE__ */ React68.createElement(CardSkeleton, { className: "h-96" })), /* @__PURE__ */ React68.createElement("div", null, /* @__PURE__ */ React68.createElement(CardSkeleton, { className: "h-96" }))));
+}
+function LoadingSpinner({
+  size = "md",
+  variant = "default",
+  color = "rgb(59 130 246)",
+  className
+}) {
+  const sizeClasses = {
+    sm: "h-4 w-4",
+    md: "h-8 w-8",
+    lg: "h-12 w-12",
+    xl: "h-16 w-16"
+  };
+  if (variant === "dots") {
+    return /* @__PURE__ */ React68.createElement("div", { className: cn("flex items-center gap-1", className) }, Array.from({ length: 3 }).map((_, i) => /* @__PURE__ */ React68.createElement(
+      "div",
+      {
+        key: i,
+        className: cn("rounded-full animate-dots", sizeClasses.sm),
+        style: {
+          backgroundColor: color,
+          animationDelay: `${i * 0.1}s`
+        }
+      }
+    )));
+  }
+  if (variant === "pulse") {
+    return /* @__PURE__ */ React68.createElement(
+      "div",
+      {
+        className: cn("rounded-full animate-pulse-soft", sizeClasses[size], className),
+        style: { backgroundColor: color }
+      }
+    );
+  }
+  if (variant === "bars") {
+    return /* @__PURE__ */ React68.createElement("div", { className: cn("flex items-center gap-1", className) }, Array.from({ length: 4 }).map((_, i) => /* @__PURE__ */ React68.createElement(
+      "div",
+      {
+        key: i,
+        className: "w-1 animate-bounce-soft",
+        style: {
+          height: `${16 + i * 4}px`,
+          backgroundColor: color,
+          animationDelay: `${i * 0.1}s`
+        }
+      }
+    )));
+  }
+  return /* @__PURE__ */ React68.createElement(
+    "div",
+    {
+      className: cn(
+        "animate-spinner rounded-full border-2 border-transparent",
+        sizeClasses[size],
+        className
+      ),
+      style: {
+        borderTopColor: color,
+        borderRightColor: color
+      }
+    }
+  );
+}
+function PageLoading({
+  title = "Loading...",
+  subtitle,
+  className
+}) {
+  return /* @__PURE__ */ React68.createElement("div", { className: cn(
+    "min-h-screen bg-neutral-50 flex items-center justify-center p-4",
+    className
+  ) }, /* @__PURE__ */ React68.createElement("div", { className: "text-center space-y-6 animate-fade-in" }, /* @__PURE__ */ React68.createElement(LoadingSpinner, { size: "lg" }), /* @__PURE__ */ React68.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React68.createElement("h2", { className: "text-xl font-semibold text-gray-900" }, title), subtitle && /* @__PURE__ */ React68.createElement("p", { className: "text-gray-600" }, subtitle))));
+}
+function ContentLoading({
+  lines = 3,
+  showAvatar = false,
+  showImage = false,
+  className
+}) {
+  return /* @__PURE__ */ React68.createElement("div", { className: cn("space-y-4", className) }, showAvatar && /* @__PURE__ */ React68.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "circular", width: 48, height: 48 }), /* @__PURE__ */ React68.createElement("div", { className: "flex-1" }, /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "text", width: "40%" }), /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "text", width: "30%", className: "mt-2" }))), showImage && /* @__PURE__ */ React68.createElement(Skeleton2, { height: 200, className: "rounded-xl" }), /* @__PURE__ */ React68.createElement(Skeleton2, { variant: "text", lines }), /* @__PURE__ */ React68.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React68.createElement(Skeleton2, { width: 80, height: 32 }), /* @__PURE__ */ React68.createElement(Skeleton2, { width: 100, height: 32 })));
+}
+function LoadingButton({
+  loading = false,
+  children,
+  loadingText,
+  className,
+  disabled,
+  ...props
+}) {
+  return /* @__PURE__ */ React68.createElement(
+    "button",
+    {
+      className: cn(
+        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200",
+        "disabled:opacity-50 disabled:cursor-not-allowed",
+        "bg-primary-500 text-white hover:bg-primary-600 px-4 py-2",
+        className
+      ),
+      disabled: disabled || loading,
+      ...props
+    },
+    loading && /* @__PURE__ */ React68.createElement(LoadingSpinner, { size: "sm", color: "currentColor" }),
+    loading ? loadingText || "Loading..." : children
+  );
+}
+function LoadingOverlay({
+  isLoading,
+  children,
+  loadingText = "Loading...",
+  className,
+  variant = "overlay"
+}) {
+  if (variant === "replace" && isLoading) {
+    return /* @__PURE__ */ React68.createElement("div", { className: cn("flex flex-col items-center justify-center p-8 space-y-4", className) }, /* @__PURE__ */ React68.createElement(LoadingSpinner, { size: "lg" }), /* @__PURE__ */ React68.createElement("p", { className: "text-gray-600 font-medium" }, loadingText));
+  }
+  if (variant === "inline" && isLoading) {
+    return /* @__PURE__ */ React68.createElement("div", { className: cn("flex items-center gap-3 p-4", className) }, /* @__PURE__ */ React68.createElement(LoadingSpinner, { size: "sm" }), /* @__PURE__ */ React68.createElement("p", { className: "text-gray-600" }, loadingText));
+  }
+  return /* @__PURE__ */ React68.createElement("div", { className: cn("relative", className) }, children, isLoading && /* @__PURE__ */ React68.createElement("div", { className: "absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center z-50 rounded-lg" }, /* @__PURE__ */ React68.createElement("div", { className: "flex flex-col items-center space-y-3" }, /* @__PURE__ */ React68.createElement(LoadingSpinner, { size: "lg" }), /* @__PURE__ */ React68.createElement("p", { className: "text-gray-600 font-medium" }, loadingText))));
+}
+export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  AdvancedDataTable,
+  AdvancedSearch,
+  Alert,
+  AlertDescription,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  AlertTitle,
+  AnimatedStat,
+  AutoSaveForm,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Badge,
+  BottomTabNavigation,
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Button,
+  Calendar,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardSkeleton,
+  CardTitle,
+  ChartContainer,
+  Checkbox,
+  Collapsible,
+  CollapsibleContent2 as CollapsibleContent,
+  CollapsibleTrigger2 as CollapsibleTrigger,
+  Combobox,
+  Command,
+  CommandCenter,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+  ComponentShowcase,
+  ContentLoading,
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuPortal,
+  ContextMenuRadioGroup,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
+  ContextualFAB,
+  DashboardSkeleton,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerNavigation,
+  DrawerOverlay,
+  DrawerPortal,
+  DrawerTitle,
+  DrawerTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  EnhancedButton,
+  EnhancedCard,
+  EnhancedCardContent,
+  EnhancedCardDescription,
+  EnhancedCardFooter,
+  EnhancedCardHeader,
+  EnhancedCardTitle,
+  EnhancedFileUpload,
+  EnhancedInput,
+  FileUpload,
+  FloatingActionButton,
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Input,
+  InteractiveBarChart,
+  InteractiveLineChart,
+  InvestmentDashboard,
+  Label,
+  LoadingButton,
+  LoadingOverlay,
+  Skeleton2 as LoadingSkeleton,
+  LoadingSpinner,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+  MetricCard,
+  MobileNavToggle,
+  MobileNavigation,
+  MobileSidebarToggle,
+  ModernAuthForm,
+  DashboardWidget as ModernDashboardWidget,
+  ModernLayout,
+  ModernNavigation,
+  MultiStepWizard,
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuIndicator,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+  NotificationBell,
+  NotificationCenter,
+  NotificationItem,
+  NotificationPanel,
+  NotificationProvider,
+  PageLoading,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+  Parallax,
+  PerformanceMetrics,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Progress,
+  QuickActionFAB,
+  QuickStats,
+  RadioGroup2 as RadioGroup,
+  RadioGroupItem,
+  ResidentDashboard,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  ResponsiveSidebar,
+  RichTextEditor,
+  ScrollArea,
+  ScrollBar,
+  ScrollReveal,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Separator3 as Separator,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  Sidebar,
+  Skeleton,
+  Slider,
+  SmartSidebar,
+  Toaster2 as SonnerToaster,
+  StaggeredList,
+  StatsGrid,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableSkeleton,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastNotification,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
+  Toaster,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  TypographyBlockquote,
+  TypographyH1,
+  TypographyH2,
+  TypographyH3,
+  TypographyH4,
+  TypographyInlineCode,
+  TypographyLarge,
+  TypographyLead,
+  TypographyList,
+  TypographyMuted,
+  TypographyP,
+  TypographySmall,
+  badgeVariants,
+  buttonVariants,
+  cardVariants,
+  cn,
+  inputVariants,
+  navigationMenuTriggerStyle,
+  toast,
+  toggleGroupVariants,
+  toggleVariants,
+  useAccessibility,
+  useMediaQuery,
+  useNotifications,
+  useOrientation,
+  useReducedMotion,
+  useResponsive,
+  useSafeArea,
+  useToast,
+  useTouchDevice
+};

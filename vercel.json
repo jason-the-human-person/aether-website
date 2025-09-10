@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd ../.. && npx turbo run build --filter=aethernest-web",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && yarn install",
+  "devCommand": "cd ../.. && npx turbo run dev --filter=aethernest-web"
+} 
