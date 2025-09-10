@@ -3,8 +3,15 @@
 # dependencies
 /node_modules
 /packages/auth/node_modules
+/packages/ui/node_modules
+/packages/config/node_modules
+/packages/db/node_modules
+/packages/api/node_modules
+/packages/hooks/node_modules
 /.pnp
 .pnp.js
+
+/.turbo
 
 # testing
 /coverage
@@ -35,3 +42,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+packages/auth/node_modules/.bin/tsup
+packages/auth/node_modules/.bin/tsup-node
+packages/auth/node_modules/.bin/tsup-node.cmd
+packages/auth/node_modules/.bin/tsup.cmd
+packages/config/node_modules/.bin/tsc
+packages/config/node_modules/.bin/tsc.cmd
+packages/config/node_modules/.bin/tsserver
+packages/config/node_modules/.bin/tsserver.cmd
+packages/ui/node_modules/.bin/tsc
+packages/ui/node_modules/.bin/tsc.cmd
+packages/ui/node_modules/.bin/tsserver
+packages/ui/node_modules/.bin/tsserver.cmd
+packages/ui/node_modules/.bin/tsup
+packages/ui/node_modules/.bin/tsup-node
+packages/ui/node_modules/.bin/tsup-node.cmd
+packages/ui/node_modules/.bin/tsup.cmd
