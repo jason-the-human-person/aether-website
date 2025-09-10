@@ -2,6 +2,7 @@
 
 import { z } from 'zod';
 import { Resend } from 'resend';
+import { db } from '@/lib/db';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -21,10 +22,10 @@ export async function saveInquiry(inquiry: InquiryFormData) {
 
     // Save to database
     try {
-        // Note: The inquiry model doesn't exist in the Prisma schema yet
-        // This is a placeholder for when the model is added
-        // For now, we'll just log the inquiry data
-        console.log('Inquiry data:', validatedInquiry);
+        await db.inquiry.create({
+            data: validatedInquiry,
+        });
+        console.log('Inquiry saved successfully:', validatedInquiry);
     } catch (dbError: any) {
         console.error('Database Error:', dbError);
         return { success: false, message: `Database error: Could not save your inquiry. Details: ${dbError.message}` };
@@ -63,9 +64,10 @@ export async function saveInquiry(inquiry: InquiryFormData) {
   } catch (error: any) {
     console.error('Action Error:', error);
     if (error instanceof z.ZodError) {
-         return { success: false, message: error.errors.map(e => e.message).join(', ') };
+         return { success: false, message: error.issues.map(e => e.message).join(', ') };
     }
 
     return { success: false, message: 'An unexpected error occurred. Please check the server logs for more details.' };
   }
 }
+ 

@@ -1,10 +1,14 @@
 
 import { getContent } from "@/lib/content";
-import { parse } from 'marked';
 
-// This is a basic markdown parser. For a production app, you might want a more robust one.
+// Use a simple markdown-to-HTML converter for demonstration purposes.
+// For production, consider using a more robust library like 'marked' or 'remark'.
 function Markdown({ content }: { content: string }) {
-    const html = parse(content, { gfm: true, breaks: true });
+    // Very basic markdown to HTML conversion (supports only paragraphs and line breaks)
+    const html = content
+        .split('\n\n')
+        .map(paragraph => `<p>${paragraph.replace(/\n/g, '<br />')}</p>`)
+        .join('');
     return (
         <div 
             className="prose prose-lg dark:prose-invert max-w-none" 

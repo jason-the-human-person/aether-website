@@ -20,15 +20,19 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"],
-      "@/components/*": ["./components/*"],
-      "@/lib/*": ["./lib/*"],
-      "@/app/*": ["./app/*"],
-      "@/components/ui/*": ["./packages/ui/src/components/ui/*"],
-      "@/lib/utils": ["./packages/ui/src/lib/utils"],
-      "@aethernest/ui": ["./packages/ui/src"],
-      "@aethernest/config": ["./packages/config/src"],
-      "@aethernest/auth": ["./packages/auth/src"]
+      "@/*": [
+        "./src/*",
+        "./*"
+      ],
+      "@/components/ui/*": [
+        "./packages/ui/src/components/ui/*"
+      ],
+      "@/lib/utils": [
+        "./packages/ui/src/lib/utils"
+      ],
+      "@/lib/*": [
+        "./lib/*"
+      ]
     }
   },
   "include": [
@@ -38,9 +42,11 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "**/*.tsbuildinfo",
-    ".next",
-    "dist"
+    " node_modules",
+    "**/.next",
+    "**/dist",
+    "**/.turbo",
+    "**/coverage",
+    "**/.cache"
   ]
 }

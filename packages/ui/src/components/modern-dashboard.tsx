@@ -241,7 +241,7 @@ export function QuickStats({ stats, className }: QuickStatsProps) {
 }
 
 // Loading skeleton for dashboard
-export function DashboardSkeleton({ columns = 4 }: { columns?: number }) {
+export function DashboardSkeleton({ columns = 4 }: { columns?: 1 | 2 | 3 | 4 | 6 }) {
   const gridClasses = {
     1: 'grid-cols-1',
     2: 'grid-cols-1 md:grid-cols-2',

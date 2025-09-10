@@ -34,13 +34,12 @@ const DashboardCard = React.forwardRef<HTMLDivElement, DashboardCardProps>(
       <EnhancedCard
         ref={ref}
         variant={config.card as "default" | "elevated" | "glass" | "gradient" | "interactive"}
-        glowColor={config.glow}
         className="group"
         {...props}
       >
-        <EnhancedCardHeader icon={icon} badge={badge}>
+        <EnhancedCardHeader>
           <div>
-            <EnhancedCardTitle gradient={variant === 'premium'}>
+            <EnhancedCardTitle>
               {title}
             </EnhancedCardTitle>
             <EnhancedCardDescription>

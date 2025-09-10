@@ -1,10 +1,39 @@
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
 var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+var __objRest = (source, exclude) => {
+  var target = {};
+  for (var prop in source)
+    if (__hasOwnProp.call(source, prop) && exclude.indexOf(prop) < 0)
+      target[prop] = source[prop];
+  if (source != null && __getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(source)) {
+      if (exclude.indexOf(prop) < 0 && __propIsEnum.call(source, prop))
+        target[prop] = source[prop];
+    }
+  return target;
+};
 var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
@@ -217,7 +246,12 @@ __export(index_exports, {
   ScrollReveal: () => ScrollReveal,
   Select: () => Select,
   SelectContent: () => SelectContent,
+  SelectGroup: () => SelectGroup,
   SelectItem: () => SelectItem,
+  SelectLabel: () => SelectLabel,
+  SelectScrollDownButton: () => SelectScrollDownButton,
+  SelectScrollUpButton: () => SelectScrollUpButton,
+  SelectSeparator: () => SelectSeparator,
   SelectTrigger: () => SelectTrigger,
   SelectValue: () => SelectValue,
   Separator: () => Separator3,
@@ -369,15 +403,15 @@ var buttonVariants = (0, import_class_variance_authority.cva)(
   }
 );
 var Button = React.forwardRef(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { className, variant, size, asChild = false } = _b, props = __objRest(_b, ["className", "variant", "size", "asChild"]);
     const Comp = asChild ? import_react_slot.Slot : "button";
     return /* @__PURE__ */ React.createElement(
       Comp,
-      {
+      __spreadValues({
         className: cn(buttonVariants({ variant, size, className })),
-        ref,
-        ...props
-      }
+        ref
+      }, props)
     );
   }
 );
@@ -385,58 +419,71 @@ Button.displayName = "Button";
 
 // src/components/ui/card.tsx
 var React2 = __toESM(require("react"));
-var Card = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
-  "div",
-  {
-    ref,
-    className: cn(
-      "rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow duration-200",
-      className
-    ),
-    ...props
-  }
-));
+var Card = React2.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React2.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn(
+        "rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow duration-200",
+        className
+      )
+    }, props)
+  );
+});
 Card.displayName = "Card";
-var CardHeader = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
-  "div",
-  {
-    ref,
-    className: cn("flex flex-col space-y-1.5 p-6", className),
-    ...props
-  }
-));
+var CardHeader = React2.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React2.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn("flex flex-col space-y-1.5 p-6", className)
+    }, props)
+  );
+});
 CardHeader.displayName = "CardHeader";
-var CardTitle = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
-  "h3",
-  {
-    ref,
-    className: cn(
-      "text-2xl font-semibold leading-none tracking-tight",
-      className
-    ),
-    ...props
-  }
-));
+var CardTitle = React2.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React2.createElement(
+    "h3",
+    __spreadValues({
+      ref,
+      className: cn(
+        "text-2xl font-semibold leading-none tracking-tight",
+        className
+      )
+    }, props)
+  );
+});
 CardTitle.displayName = "CardTitle";
-var CardDescription = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
-  "p",
-  {
-    ref,
-    className: cn("text-sm text-muted-foreground", className),
-    ...props
-  }
-));
+var CardDescription = React2.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React2.createElement(
+    "p",
+    __spreadValues({
+      ref,
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
+  );
+});
 CardDescription.displayName = "CardDescription";
-var CardContent = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement("div", { ref, className: cn("p-6 pt-0", className), ...props }));
+var CardContent = React2.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React2.createElement("div", __spreadValues({ ref, className: cn("p-6 pt-0", className) }, props));
+});
 CardContent.displayName = "CardContent";
-var CardFooter = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React2.createElement(
-  "div",
-  {
-    ref,
-    className: cn("flex items-center p-6 pt-0", className),
-    ...props
-  }
-));
+var CardFooter = React2.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React2.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn("flex items-center p-6 pt-0", className)
+    }, props)
+  );
+});
 CardFooter.displayName = "CardFooter";
 
 // src/components/ui/input.tsx
@@ -465,15 +512,15 @@ var inputVariants = (0, import_class_variance_authority2.cva)(
   }
 );
 var Input = React3.forwardRef(
-  ({ className, type, variant, size, ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { className, type, variant, size } = _b, props = __objRest(_b, ["className", "type", "variant", "size"]);
     return /* @__PURE__ */ React3.createElement(
       "input",
-      {
+      __spreadValues({
         type,
         className: cn(inputVariants({ variant, size, className })),
-        ref,
-        ...props
-      }
+        ref
+      }, props)
     );
   }
 );
@@ -486,15 +533,18 @@ var import_class_variance_authority3 = require("class-variance-authority");
 var labelVariants = (0, import_class_variance_authority3.cva)(
   "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 );
-var Label = React4.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React4.createElement(
-  LabelPrimitive.Root,
-  {
-    ref,
-    className: cn(labelVariants(), className),
-    ...props
-  }
-));
-Label.displayName = LabelPrimitive.Root?.displayName || "Label";
+var Label = React4.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React4.createElement(
+    LabelPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(labelVariants(), className)
+    }, props)
+  );
+});
+var _a;
+Label.displayName = ((_a = LabelPrimitive.Root) == null ? void 0 : _a.displayName) || "Label";
 
 // src/components/ui/badge.tsx
 var React5 = __toESM(require("react"));
@@ -515,46 +565,56 @@ var badgeVariants = (0, import_class_variance_authority4.cva)(
     }
   }
 );
-function Badge({ className, variant, ...props }) {
-  return /* @__PURE__ */ React5.createElement("div", { className: cn(badgeVariants({ variant }), className), ...props });
+function Badge(_a88) {
+  var _b = _a88, { className, variant } = _b, props = __objRest(_b, ["className", "variant"]);
+  return /* @__PURE__ */ React5.createElement("div", __spreadValues({ className: cn(badgeVariants({ variant }), className) }, props));
 }
 
 // src/components/ui/avatar.tsx
 var React6 = __toESM(require("react"));
 var AvatarPrimitive = __toESM(require("@radix-ui/react-avatar"));
-var Avatar = React6.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React6.createElement(
-  AvatarPrimitive.Root,
-  {
-    ref,
-    className: cn(
-      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
-      className
-    ),
-    ...props
-  }
-));
-Avatar.displayName = AvatarPrimitive.Root?.displayName || "Avatar";
-var AvatarImage = React6.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React6.createElement(
-  AvatarPrimitive.Image,
-  {
-    ref,
-    className: cn("aspect-square h-full w-full", className),
-    ...props
-  }
-));
-AvatarImage.displayName = AvatarPrimitive.Image?.displayName || "AvatarImage";
-var AvatarFallback = React6.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React6.createElement(
-  AvatarPrimitive.Fallback,
-  {
-    ref,
-    className: cn(
-      "flex h-full w-full items-center justify-center rounded-full bg-muted",
-      className
-    ),
-    ...props
-  }
-));
-AvatarFallback.displayName = AvatarPrimitive.Fallback?.displayName || "AvatarFallback";
+var Avatar = React6.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React6.createElement(
+    AvatarPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+        className
+      )
+    }, props)
+  );
+});
+var _a2;
+Avatar.displayName = ((_a2 = AvatarPrimitive.Root) == null ? void 0 : _a2.displayName) || "Avatar";
+var AvatarImage = React6.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React6.createElement(
+    AvatarPrimitive.Image,
+    __spreadValues({
+      ref,
+      className: cn("aspect-square h-full w-full", className)
+    }, props)
+  );
+});
+var _a3;
+AvatarImage.displayName = ((_a3 = AvatarPrimitive.Image) == null ? void 0 : _a3.displayName) || "AvatarImage";
+var AvatarFallback = React6.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React6.createElement(
+    AvatarPrimitive.Fallback,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex h-full w-full items-center justify-center rounded-full bg-muted",
+        className
+      )
+    }, props)
+  );
+});
+var _a4;
+AvatarFallback.displayName = ((_a4 = AvatarPrimitive.Fallback) == null ? void 0 : _a4.displayName) || "AvatarFallback";
 
 // src/components/ui/alert.tsx
 var React7 = __toESM(require("react"));
@@ -573,33 +633,39 @@ var alertVariants = (0, import_class_variance_authority5.cva)(
     }
   }
 );
-var Alert = React7.forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ React7.createElement(
-  "div",
-  {
-    ref,
-    role: "alert",
-    className: cn(alertVariants({ variant }), className),
-    ...props
-  }
-));
+var Alert = React7.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, variant } = _b, props = __objRest(_b, ["className", "variant"]);
+  return /* @__PURE__ */ React7.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      role: "alert",
+      className: cn(alertVariants({ variant }), className)
+    }, props)
+  );
+});
 Alert.displayName = "Alert";
-var AlertTitle = React7.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React7.createElement(
-  "h5",
-  {
-    ref,
-    className: cn("mb-1 font-medium leading-none tracking-tight", className),
-    ...props
-  }
-));
+var AlertTitle = React7.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React7.createElement(
+    "h5",
+    __spreadValues({
+      ref,
+      className: cn("mb-1 font-medium leading-none tracking-tight", className)
+    }, props)
+  );
+});
 AlertTitle.displayName = "AlertTitle";
-var AlertDescription = React7.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React7.createElement(
-  "div",
-  {
-    ref,
-    className: cn("text-sm [&_p]:leading-relaxed", className),
-    ...props
-  }
-));
+var AlertDescription = React7.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React7.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn("text-sm [&_p]:leading-relaxed", className)
+    }, props)
+  );
+});
 AlertDescription.displayName = "AlertDescription";
 
 // src/components/ui/alert-dialog.tsx
@@ -608,98 +674,122 @@ var AlertDialogPrimitive = __toESM(require("@radix-ui/react-alert-dialog"));
 var AlertDialog = AlertDialogPrimitive.Root;
 var AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 var AlertDialogPortal = AlertDialogPrimitive.Portal;
-var AlertDialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
-  AlertDialogPrimitive.Overlay,
-  {
-    className: cn(
-      "fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-      className
-    ),
-    ...props,
-    ref
-  }
-));
-AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay?.displayName || "AlertDialogOverlay";
-var AlertDialogContent = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(AlertDialogPortal, null, /* @__PURE__ */ React8.createElement(AlertDialogOverlay, null), /* @__PURE__ */ React8.createElement(
-  AlertDialogPrimitive.Content,
-  {
-    ref,
-    className: cn(
-      "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
-      className
-    ),
-    ...props
-  }
-)));
-AlertDialogContent.displayName = AlertDialogPrimitive.Content?.displayName || "AlertDialogContent";
-var AlertDialogHeader = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React8.createElement(
-  "div",
-  {
-    className: cn(
-      "flex flex-col space-y-2 text-center sm:text-left",
-      className
-    ),
-    ...props
-  }
-);
+var AlertDialogOverlay = React8.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React8.createElement(
+    AlertDialogPrimitive.Overlay,
+    __spreadProps(__spreadValues({
+      className: cn(
+        "fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        className
+      )
+    }, props), {
+      ref
+    })
+  );
+});
+var _a5;
+AlertDialogOverlay.displayName = ((_a5 = AlertDialogPrimitive.Overlay) == null ? void 0 : _a5.displayName) || "AlertDialogOverlay";
+var AlertDialogContent = React8.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React8.createElement(AlertDialogPortal, null, /* @__PURE__ */ React8.createElement(AlertDialogOverlay, null), /* @__PURE__ */ React8.createElement(
+    AlertDialogPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        className
+      )
+    }, props)
+  ));
+});
+var _a6;
+AlertDialogContent.displayName = ((_a6 = AlertDialogPrimitive.Content) == null ? void 0 : _a6.displayName) || "AlertDialogContent";
+var AlertDialogHeader = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React8.createElement(
+    "div",
+    __spreadValues({
+      className: cn(
+        "flex flex-col space-y-2 text-center sm:text-left",
+        className
+      )
+    }, props)
+  );
+};
 AlertDialogHeader.displayName = "AlertDialogHeader";
-var AlertDialogFooter = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React8.createElement(
-  "div",
-  {
-    className: cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
-      className
-    ),
-    ...props
-  }
-);
+var AlertDialogFooter = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React8.createElement(
+    "div",
+    __spreadValues({
+      className: cn(
+        "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+        className
+      )
+    }, props)
+  );
+};
 AlertDialogFooter.displayName = "AlertDialogFooter";
-var AlertDialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
-  AlertDialogPrimitive.Title,
-  {
-    ref,
-    className: cn("text-lg font-semibold", className),
-    ...props
-  }
-));
-AlertDialogTitle.displayName = AlertDialogPrimitive.Title?.displayName || "AlertDialogTitle";
-var AlertDialogDescription = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
-  AlertDialogPrimitive.Description,
-  {
-    ref,
-    className: cn("text-sm text-muted-foreground", className),
-    ...props
-  }
-));
+var AlertDialogTitle = React8.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React8.createElement(
+    AlertDialogPrimitive.Title,
+    __spreadValues({
+      ref,
+      className: cn("text-lg font-semibold", className)
+    }, props)
+  );
+});
+var _a7;
+AlertDialogTitle.displayName = ((_a7 = AlertDialogPrimitive.Title) == null ? void 0 : _a7.displayName) || "AlertDialogTitle";
+var AlertDialogDescription = React8.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React8.createElement(
+    AlertDialogPrimitive.Description,
+    __spreadValues({
+      ref,
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
+  );
+});
 AlertDialogDescription.displayName = AlertDialogPrimitive.Description.displayName;
-var AlertDialogAction = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
-  AlertDialogPrimitive.Action,
-  {
-    ref,
-    className: cn(buttonVariants(), className),
-    ...props
-  }
-));
-AlertDialogAction.displayName = AlertDialogPrimitive.Action?.displayName || "AlertDialogAction";
-var AlertDialogCancel = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React8.createElement(
-  AlertDialogPrimitive.Cancel,
-  {
-    ref,
-    className: cn(
-      buttonVariants({ variant: "outline" }),
-      "mt-2 sm:mt-0",
-      className
-    ),
-    ...props
-  }
-));
-AlertDialogCancel.displayName = AlertDialogPrimitive.Cancel?.displayName || "AlertDialogCancel";
+var AlertDialogAction = React8.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React8.createElement(
+    AlertDialogPrimitive.Action,
+    __spreadValues({
+      ref,
+      className: cn(buttonVariants(), className)
+    }, props)
+  );
+});
+var _a8;
+AlertDialogAction.displayName = ((_a8 = AlertDialogPrimitive.Action) == null ? void 0 : _a8.displayName) || "AlertDialogAction";
+var AlertDialogCancel = React8.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React8.createElement(
+    AlertDialogPrimitive.Cancel,
+    __spreadValues({
+      ref,
+      className: cn(
+        buttonVariants({ variant: "outline" }),
+        "mt-2 sm:mt-0",
+        className
+      )
+    }, props)
+  );
+});
+var _a9;
+AlertDialogCancel.displayName = ((_a9 = AlertDialogPrimitive.Cancel) == null ? void 0 : _a9.displayName) || "AlertDialogCancel";
 
 // src/components/ui/dialog.tsx
 var React9 = __toESM(require("react"));
@@ -708,81 +798,99 @@ var import_lucide_react = require("lucide-react");
 var Dialog = DialogPrimitive.Root;
 var DialogTrigger = DialogPrimitive.Trigger;
 var DialogPortal = DialogPrimitive.Portal;
-var DialogOverlay = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React9.createElement(
-  DialogPrimitive.Overlay,
-  {
-    ref,
-    className: cn(
-      "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-      className
-    ),
-    ...props
-  }
-));
-DialogOverlay.displayName = DialogPrimitive.Overlay?.displayName || "DialogOverlay";
-var DialogContent = React9.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React9.createElement(DialogPortal, null, /* @__PURE__ */ React9.createElement(DialogOverlay, null), /* @__PURE__ */ React9.createElement(
-  DialogPrimitive.Content,
-  {
-    ref,
-    className: cn(
-      "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React9.createElement(DialogPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground" }, /* @__PURE__ */ React9.createElement(import_lucide_react.X, { className: "h-4 w-4" }), /* @__PURE__ */ React9.createElement("span", { className: "sr-only" }, "Close"))
-)));
-DialogContent.displayName = DialogPrimitive.Content?.displayName || "DialogContent";
-var DialogHeader = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React9.createElement(
-  "div",
-  {
-    className: cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left",
-      className
-    ),
-    ...props
-  }
-);
+var DialogOverlay = React9.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React9.createElement(
+    DialogPrimitive.Overlay,
+    __spreadValues({
+      ref,
+      className: cn(
+        "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        className
+      )
+    }, props)
+  );
+});
+var _a10;
+DialogOverlay.displayName = ((_a10 = DialogPrimitive.Overlay) == null ? void 0 : _a10.displayName) || "DialogOverlay";
+var DialogContent = React9.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React9.createElement(DialogPortal, null, /* @__PURE__ */ React9.createElement(DialogOverlay, null), /* @__PURE__ */ React9.createElement(
+    DialogPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        className
+      )
+    }, props),
+    children,
+    /* @__PURE__ */ React9.createElement(DialogPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground" }, /* @__PURE__ */ React9.createElement(import_lucide_react.X, { className: "h-4 w-4" }), /* @__PURE__ */ React9.createElement("span", { className: "sr-only" }, "Close"))
+  ));
+});
+var _a11;
+DialogContent.displayName = ((_a11 = DialogPrimitive.Content) == null ? void 0 : _a11.displayName) || "DialogContent";
+var DialogHeader = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React9.createElement(
+    "div",
+    __spreadValues({
+      className: cn(
+        "flex flex-col space-y-1.5 text-center sm:text-left",
+        className
+      )
+    }, props)
+  );
+};
 DialogHeader.displayName = "DialogHeader";
-var DialogFooter = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React9.createElement(
-  "div",
-  {
-    className: cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
-      className
-    ),
-    ...props
-  }
-);
+var DialogFooter = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React9.createElement(
+    "div",
+    __spreadValues({
+      className: cn(
+        "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+        className
+      )
+    }, props)
+  );
+};
 DialogFooter.displayName = "DialogFooter";
-var DialogTitle = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React9.createElement(
-  DialogPrimitive.Title,
-  {
-    ref,
-    className: cn(
-      "text-lg font-semibold leading-none tracking-tight",
-      className
-    ),
-    ...props
-  }
-));
-DialogTitle.displayName = DialogPrimitive.Title?.displayName || "DialogTitle";
-var DialogDescription = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React9.createElement(
-  DialogPrimitive.Description,
-  {
-    ref,
-    className: cn("text-sm text-muted-foreground", className),
-    ...props
-  }
-));
-DialogDescription.displayName = DialogPrimitive.Description?.displayName || "DialogDescription";
+var DialogTitle = React9.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React9.createElement(
+    DialogPrimitive.Title,
+    __spreadValues({
+      ref,
+      className: cn(
+        "text-lg font-semibold leading-none tracking-tight",
+        className
+      )
+    }, props)
+  );
+});
+var _a12;
+DialogTitle.displayName = ((_a12 = DialogPrimitive.Title) == null ? void 0 : _a12.displayName) || "DialogTitle";
+var DialogDescription = React9.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React9.createElement(
+    DialogPrimitive.Description,
+    __spreadValues({
+      ref,
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
+  );
+});
+var _a13;
+DialogDescription.displayName = ((_a13 = DialogPrimitive.Description) == null ? void 0 : _a13.displayName) || "DialogDescription";
 
 // src/components/ui/dropdown-menu.tsx
 var React10 = __toESM(require("react"));
@@ -790,120 +898,142 @@ var DropdownMenuPrimitive = __toESM(require("@radix-ui/react-dropdown-menu"));
 var import_lucide_react2 = require("lucide-react");
 var DropdownMenu = DropdownMenuPrimitive.Root;
 var DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-var DropdownMenuSubTrigger = React10.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.SubTrigger,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React10.createElement(import_lucide_react2.ChevronRight, { className: "ml-auto h-4 w-4" })
-));
+var DropdownMenuSubTrigger = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset, children } = _b, props = __objRest(_b, ["className", "inset", "children"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.SubTrigger,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent",
+        inset && "pl-8",
+        className
+      )
+    }, props),
+    children,
+    /* @__PURE__ */ React10.createElement(import_lucide_react2.ChevronRight, { className: "ml-auto h-4 w-4" })
+  );
+});
 DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
-var DropdownMenuSubContent = React10.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.SubContent,
-  {
-    ref,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-));
+var DropdownMenuSubContent = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.SubContent,
+    __spreadValues({
+      ref,
+      className: cn(
+        "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  );
+});
 DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
-var DropdownMenuContent = React10.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.Portal, null, /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.Content,
-  {
-    ref,
-    sideOffset,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-)));
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content?.displayName || "DropdownMenuContent";
-var DropdownMenuItem = React10.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.Item,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item?.displayName || "DropdownMenuItem";
-var DropdownMenuCheckboxItem = React10.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.CheckboxItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    checked,
-    ...props
-  },
-  /* @__PURE__ */ React10.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React10.createElement(import_lucide_react2.Check, { className: "h-4 w-4" }))),
-  children
-));
+var DropdownMenuContent = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, sideOffset = 4 } = _b, props = __objRest(_b, ["className", "sideOffset"]);
+  return /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.Portal, null, /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.Content,
+    __spreadValues({
+      ref,
+      sideOffset,
+      className: cn(
+        "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  ));
+});
+var _a14;
+DropdownMenuContent.displayName = ((_a14 = DropdownMenuPrimitive.Content) == null ? void 0 : _a14.displayName) || "DropdownMenuContent";
+var DropdownMenuItem = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset } = _b, props = __objRest(_b, ["className", "inset"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.Item,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        inset && "pl-8",
+        className
+      )
+    }, props)
+  );
+});
+var _a15;
+DropdownMenuItem.displayName = ((_a15 = DropdownMenuPrimitive.Item) == null ? void 0 : _a15.displayName) || "DropdownMenuItem";
+var DropdownMenuCheckboxItem = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children, checked } = _b, props = __objRest(_b, ["className", "children", "checked"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.CheckboxItem,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      ),
+      checked
+    }, props),
+    /* @__PURE__ */ React10.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React10.createElement(import_lucide_react2.Check, { className: "h-4 w-4" }))),
+    children
+  );
+});
 DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
-var DropdownMenuRadioItem = React10.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.RadioItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React10.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React10.createElement(import_lucide_react2.Circle, { className: "h-2 w-2 fill-current" }))),
-  children
-));
-DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem?.displayName || "DropdownMenuRadioItem";
-var DropdownMenuLabel = React10.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.Label,
-  {
-    ref,
-    className: cn(
-      "px-2 py-1.5 text-sm font-semibold",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label?.displayName || "DropdownMenuLabel";
-var DropdownMenuSeparator = React10.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React10.createElement(
-  DropdownMenuPrimitive.Separator,
-  {
-    ref,
-    className: cn("-mx-1 my-1 h-px bg-muted", className),
-    ...props
-  }
-));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator?.displayName || "DropdownMenuSeparator";
-var DropdownMenuShortcut = ({
-  className,
-  ...props
-}) => {
+var DropdownMenuRadioItem = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.RadioItem,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React10.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React10.createElement(DropdownMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React10.createElement(import_lucide_react2.Circle, { className: "h-2 w-2 fill-current" }))),
+    children
+  );
+});
+var _a16;
+DropdownMenuRadioItem.displayName = ((_a16 = DropdownMenuPrimitive.RadioItem) == null ? void 0 : _a16.displayName) || "DropdownMenuRadioItem";
+var DropdownMenuLabel = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset } = _b, props = __objRest(_b, ["className", "inset"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.Label,
+    __spreadValues({
+      ref,
+      className: cn(
+        "px-2 py-1.5 text-sm font-semibold",
+        inset && "pl-8",
+        className
+      )
+    }, props)
+  );
+});
+var _a17;
+DropdownMenuLabel.displayName = ((_a17 = DropdownMenuPrimitive.Label) == null ? void 0 : _a17.displayName) || "DropdownMenuLabel";
+var DropdownMenuSeparator = React10.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React10.createElement(
+    DropdownMenuPrimitive.Separator,
+    __spreadValues({
+      ref,
+      className: cn("-mx-1 my-1 h-px bg-muted", className)
+    }, props)
+  );
+});
+var _a18;
+DropdownMenuSeparator.displayName = ((_a18 = DropdownMenuPrimitive.Separator) == null ? void 0 : _a18.displayName) || "DropdownMenuSeparator";
+var DropdownMenuShortcut = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
   return /* @__PURE__ */ React10.createElement(
     "span",
-    {
-      className: cn("ml-auto text-xs tracking-widest opacity-60", className),
-      ...props
-    }
+    __spreadValues({
+      className: cn("ml-auto text-xs tracking-widest opacity-60", className)
+    }, props)
   );
 };
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
@@ -916,10 +1046,9 @@ var Form = import_react_hook_form.FormProvider;
 var FormFieldContext = React11.createContext(
   {}
 );
-var FormField = ({
-  ...props
-}) => {
-  return /* @__PURE__ */ React11.createElement(FormFieldContext.Provider, { value: { name: props.name } }, /* @__PURE__ */ React11.createElement(import_react_hook_form.Controller, { ...props }));
+var FormField = (_a88) => {
+  var props = __objRest(_a88, []);
+  return /* @__PURE__ */ React11.createElement(FormFieldContext.Provider, { value: { name: props.name } }, /* @__PURE__ */ React11.createElement(import_react_hook_form.Controller, __spreadValues({}, props)));
 };
 var useFormField = () => {
   const fieldContext = React11.useContext(FormFieldContext);
@@ -930,77 +1059,78 @@ var useFormField = () => {
     throw new Error("useFormField should be used within <FormField>");
   }
   const { id } = itemContext;
-  return {
+  return __spreadValues({
     id,
     name: fieldContext.name,
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
-    formMessageId: `${id}-form-item-message`,
-    ...fieldState
-  };
+    formMessageId: `${id}-form-item-message`
+  }, fieldState);
 };
 var FormItemContext = React11.createContext(
   {}
 );
-var FormItem = React11.forwardRef(({ className, ...props }, ref) => {
+var FormItem = React11.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   const id = React11.useId();
-  return /* @__PURE__ */ React11.createElement(FormItemContext.Provider, { value: { id } }, /* @__PURE__ */ React11.createElement("div", { ref, className: cn("space-y-2", className), ...props }));
+  return /* @__PURE__ */ React11.createElement(FormItemContext.Provider, { value: { id } }, /* @__PURE__ */ React11.createElement("div", __spreadValues({ ref, className: cn("space-y-2", className) }, props)));
 });
 FormItem.displayName = "FormItem";
-var FormLabel = React11.forwardRef(({ className, ...props }, ref) => {
+var FormLabel = React11.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   const { error, formItemId } = useFormField();
   return /* @__PURE__ */ React11.createElement(
     Label,
-    {
+    __spreadValues({
       ref,
       className: cn(error && "text-destructive", className),
-      htmlFor: formItemId,
-      ...props
-    }
+      htmlFor: formItemId
+    }, props)
   );
 });
 FormLabel.displayName = "FormLabel";
-var FormControl = React11.forwardRef(({ ...props }, ref) => {
+var FormControl = React11.forwardRef((_a88, ref) => {
+  var props = __objRest(_a88, []);
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
   return /* @__PURE__ */ React11.createElement(
     import_react_slot2.Slot,
-    {
+    __spreadValues({
       ref,
       id: formItemId,
       "aria-describedby": !error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`,
-      "aria-invalid": !!error,
-      ...props
-    }
+      "aria-invalid": !!error
+    }, props)
   );
 });
 FormControl.displayName = "FormControl";
-var FormDescription = React11.forwardRef(({ className, ...props }, ref) => {
+var FormDescription = React11.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   const { formDescriptionId } = useFormField();
   return /* @__PURE__ */ React11.createElement(
     "p",
-    {
+    __spreadValues({
       ref,
       id: formDescriptionId,
-      className: cn("text-sm text-muted-foreground", className),
-      ...props
-    }
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
   );
 });
 FormDescription.displayName = "FormDescription";
-var FormMessage = React11.forwardRef(({ className, children, ...props }, ref) => {
+var FormMessage = React11.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  var _a89;
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error?.message ?? "") : children;
+  const body = error ? String((_a89 = error == null ? void 0 : error.message) != null ? _a89 : "") : children;
   if (!body) {
     return null;
   }
   return /* @__PURE__ */ React11.createElement(
     "p",
-    {
+    __spreadValues({
       ref,
       id: formMessageId,
-      className: cn("text-sm font-medium text-destructive", className),
-      ...props
-    },
+      className: cn("text-sm font-medium text-destructive", className)
+    }, props),
     body
   );
 });
@@ -1011,146 +1141,177 @@ var React12 = __toESM(require("react"));
 var SelectPrimitive = __toESM(require("@radix-ui/react-select"));
 var import_lucide_react3 = require("lucide-react");
 var Select = SelectPrimitive.Root;
+var SelectGroup = SelectPrimitive.Group;
 var SelectValue = SelectPrimitive.Value;
-var SelectTrigger = React12.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.Trigger,
-  {
-    ref,
-    className: cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React12.createElement(SelectPrimitive.Icon, { asChild: true }, /* @__PURE__ */ React12.createElement(import_lucide_react3.ChevronDown, { className: "h-4 w-4 opacity-50" }))
-));
-SelectTrigger.displayName = SelectPrimitive.Trigger?.displayName || "SelectTrigger";
-var SelectScrollUpButton = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.ScrollUpButton,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default items-center justify-center py-1",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React12.createElement(import_lucide_react3.ChevronUp, { className: "h-4 w-4" })
-));
-SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton?.displayName || "SelectScrollUpButton";
-var SelectScrollDownButton = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.ScrollDownButton,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default items-center justify-center py-1",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React12.createElement(import_lucide_react3.ChevronDown, { className: "h-4 w-4" })
-));
-SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton?.displayName || "SelectScrollDownButton";
-var SelectContent = React12.forwardRef(({ className, children, position = "popper", ...props }, ref) => /* @__PURE__ */ React12.createElement(SelectPrimitive.Portal, null, /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.Content,
-  {
-    ref,
-    className: cn(
-      "relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
-      className
-    ),
-    position,
-    ...props
-  },
-  /* @__PURE__ */ React12.createElement(SelectScrollUpButton, null),
-  /* @__PURE__ */ React12.createElement(
-    SelectPrimitive.Viewport,
-    {
+var SelectTrigger = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.Trigger,
+    __spreadValues({
+      ref,
       className: cn(
-        "p-1",
-        position === "popper" && "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+        "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+        className
       )
-    },
-    children
-  ),
-  /* @__PURE__ */ React12.createElement(SelectScrollDownButton, null)
-)));
-SelectContent.displayName = SelectPrimitive.Content?.displayName || "SelectContent";
-var SelectLabel = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.Label,
-  {
-    ref,
-    className: cn("py-1.5 pl-8 pr-2 text-sm font-semibold", className),
-    ...props
-  }
-));
-SelectLabel.displayName = SelectPrimitive.Label?.displayName || "SelectLabel";
-var SelectItem = React12.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.Item,
-  {
-    ref,
-    className: cn(
-      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
+    }, props),
+    children,
+    /* @__PURE__ */ React12.createElement(SelectPrimitive.Icon, { asChild: true }, /* @__PURE__ */ React12.createElement(import_lucide_react3.ChevronDown, { className: "h-4 w-4 opacity-50" }))
+  );
+});
+var _a19;
+SelectTrigger.displayName = ((_a19 = SelectPrimitive.Trigger) == null ? void 0 : _a19.displayName) || "SelectTrigger";
+var SelectScrollUpButton = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.ScrollUpButton,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex cursor-default items-center justify-center py-1",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React12.createElement(import_lucide_react3.ChevronUp, { className: "h-4 w-4" })
+  );
+});
+var _a20;
+SelectScrollUpButton.displayName = ((_a20 = SelectPrimitive.ScrollUpButton) == null ? void 0 : _a20.displayName) || "SelectScrollUpButton";
+var SelectScrollDownButton = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.ScrollDownButton,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex cursor-default items-center justify-center py-1",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React12.createElement(import_lucide_react3.ChevronDown, { className: "h-4 w-4" })
+  );
+});
+var _a21;
+SelectScrollDownButton.displayName = ((_a21 = SelectPrimitive.ScrollDownButton) == null ? void 0 : _a21.displayName) || "SelectScrollDownButton";
+var SelectContent = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children, position = "popper" } = _b, props = __objRest(_b, ["className", "children", "position"]);
+  return /* @__PURE__ */ React12.createElement(SelectPrimitive.Portal, null, /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+        className
+      ),
+      position
+    }, props),
+    /* @__PURE__ */ React12.createElement(SelectScrollUpButton, null),
+    /* @__PURE__ */ React12.createElement(
+      SelectPrimitive.Viewport,
+      {
+        className: cn(
+          "p-1",
+          position === "popper" && "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+        )
+      },
+      children
     ),
-    ...props
-  },
-  /* @__PURE__ */ React12.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React12.createElement(SelectPrimitive.ItemIndicator, null, /* @__PURE__ */ React12.createElement(import_lucide_react3.Check, { className: "h-4 w-4" }))),
-  /* @__PURE__ */ React12.createElement(SelectPrimitive.ItemText, null, children)
-));
-SelectItem.displayName = SelectPrimitive.Item?.displayName || "SelectItem";
-var SelectSeparator = React12.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React12.createElement(
-  SelectPrimitive.Separator,
-  {
-    ref,
-    className: cn("-mx-1 my-1 h-px bg-muted", className),
-    ...props
-  }
-));
-SelectSeparator.displayName = SelectPrimitive.Separator?.displayName || "SelectSeparator";
+    /* @__PURE__ */ React12.createElement(SelectScrollDownButton, null)
+  ));
+});
+var _a22;
+SelectContent.displayName = ((_a22 = SelectPrimitive.Content) == null ? void 0 : _a22.displayName) || "SelectContent";
+var SelectLabel = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.Label,
+    __spreadValues({
+      ref,
+      className: cn("py-1.5 pl-8 pr-2 text-sm font-semibold", className)
+    }, props)
+  );
+});
+var _a23;
+SelectLabel.displayName = ((_a23 = SelectPrimitive.Label) == null ? void 0 : _a23.displayName) || "SelectLabel";
+var SelectItem = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.Item,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React12.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React12.createElement(SelectPrimitive.ItemIndicator, null, /* @__PURE__ */ React12.createElement(import_lucide_react3.Check, { className: "h-4 w-4" }))),
+    /* @__PURE__ */ React12.createElement(SelectPrimitive.ItemText, null, children)
+  );
+});
+var _a24;
+SelectItem.displayName = ((_a24 = SelectPrimitive.Item) == null ? void 0 : _a24.displayName) || "SelectItem";
+var SelectSeparator = React12.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React12.createElement(
+    SelectPrimitive.Separator,
+    __spreadValues({
+      ref,
+      className: cn("-mx-1 my-1 h-px bg-muted", className)
+    }, props)
+  );
+});
+var _a25;
+SelectSeparator.displayName = ((_a25 = SelectPrimitive.Separator) == null ? void 0 : _a25.displayName) || "SelectSeparator";
 
 // src/components/ui/tabs.tsx
 var React13 = __toESM(require("react"));
 var TabsPrimitive = __toESM(require("@radix-ui/react-tabs"));
 var Tabs = TabsPrimitive.Root;
-var TabsList = React13.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React13.createElement(
-  TabsPrimitive.List,
-  {
-    ref,
-    className: cn(
-      "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
-      className
-    ),
-    ...props
-  }
-));
-TabsList.displayName = TabsPrimitive.List?.displayName || "TabsList";
-var TabsTrigger = React13.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React13.createElement(
-  TabsPrimitive.Trigger,
-  {
-    ref,
-    className: cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
-      className
-    ),
-    ...props
-  }
-));
-TabsTrigger.displayName = TabsPrimitive.Trigger?.displayName || "TabsTrigger";
-var TabsContent = React13.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React13.createElement(
-  TabsPrimitive.Content,
-  {
-    ref,
-    className: cn(
-      "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-      className
-    ),
-    ...props
-  }
-));
-TabsContent.displayName = TabsPrimitive.Content?.displayName || "TabsContent";
+var TabsList = React13.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React13.createElement(
+    TabsPrimitive.List,
+    __spreadValues({
+      ref,
+      className: cn(
+        "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+        className
+      )
+    }, props)
+  );
+});
+var _a26;
+TabsList.displayName = ((_a26 = TabsPrimitive.List) == null ? void 0 : _a26.displayName) || "TabsList";
+var TabsTrigger = React13.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React13.createElement(
+    TabsPrimitive.Trigger,
+    __spreadValues({
+      ref,
+      className: cn(
+        "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+        className
+      )
+    }, props)
+  );
+});
+var _a27;
+TabsTrigger.displayName = ((_a27 = TabsPrimitive.Trigger) == null ? void 0 : _a27.displayName) || "TabsTrigger";
+var TabsContent = React13.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React13.createElement(
+    TabsPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        className
+      )
+    }, props)
+  );
+});
+var _a28;
+TabsContent.displayName = ((_a28 = TabsPrimitive.Content) == null ? void 0 : _a28.displayName) || "TabsContent";
 
 // src/components/ui/toast.tsx
 var React14 = __toESM(require("react"));
@@ -1158,18 +1319,21 @@ var ToastPrimitives = __toESM(require("@radix-ui/react-toast"));
 var import_class_variance_authority6 = require("class-variance-authority");
 var import_lucide_react4 = require("lucide-react");
 var ToastProvider = ToastPrimitives.Provider;
-var ToastViewport = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
-  ToastPrimitives.Viewport,
-  {
-    ref,
-    className: cn(
-      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
-      className
-    ),
-    ...props
-  }
-));
-ToastViewport.displayName = ToastPrimitives.Viewport?.displayName || "ToastViewport";
+var ToastViewport = React14.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React14.createElement(
+    ToastPrimitives.Viewport,
+    __spreadValues({
+      ref,
+      className: cn(
+        "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+        className
+      )
+    }, props)
+  );
+});
+var _a29;
+ToastViewport.displayName = ((_a29 = ToastPrimitives.Viewport) == null ? void 0 : _a29.displayName) || "ToastViewport";
 var toastVariants = (0, import_class_variance_authority6.cva)(
   "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
   {
@@ -1184,61 +1348,74 @@ var toastVariants = (0, import_class_variance_authority6.cva)(
     }
   }
 );
-var Toast = React14.forwardRef(({ className, variant, ...props }, ref) => {
+var Toast = React14.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, variant } = _b, props = __objRest(_b, ["className", "variant"]);
   return /* @__PURE__ */ React14.createElement(
     ToastPrimitives.Root,
-    {
+    __spreadValues({
       ref,
-      className: cn(toastVariants({ variant }), className),
-      ...props
-    }
+      className: cn(toastVariants({ variant }), className)
+    }, props)
   );
 });
-Toast.displayName = ToastPrimitives.Root?.displayName || "Toast";
-var ToastAction = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
-  ToastPrimitives.Action,
-  {
-    ref,
-    className: cn(
-      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
-      className
-    ),
-    ...props
-  }
-));
-ToastAction.displayName = ToastPrimitives.Action?.displayName || "ToastAction";
-var ToastClose = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
-  ToastPrimitives.Close,
-  {
-    ref,
-    className: cn(
-      "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
-      className
-    ),
-    "toast-close": "",
-    ...props
-  },
-  /* @__PURE__ */ React14.createElement(import_lucide_react4.X, { className: "h-4 w-4" })
-));
-ToastClose.displayName = ToastPrimitives.Close?.displayName || "ToastClose";
-var ToastTitle = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
-  ToastPrimitives.Title,
-  {
-    ref,
-    className: cn("text-sm font-semibold", className),
-    ...props
-  }
-));
-ToastTitle.displayName = ToastPrimitives.Title?.displayName || "ToastTitle";
-var ToastDescription = React14.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React14.createElement(
-  ToastPrimitives.Description,
-  {
-    ref,
-    className: cn("text-sm opacity-90", className),
-    ...props
-  }
-));
-ToastDescription.displayName = ToastPrimitives.Description?.displayName || "ToastDescription";
+var _a30;
+Toast.displayName = ((_a30 = ToastPrimitives.Root) == null ? void 0 : _a30.displayName) || "Toast";
+var ToastAction = React14.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React14.createElement(
+    ToastPrimitives.Action,
+    __spreadValues({
+      ref,
+      className: cn(
+        "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+        className
+      )
+    }, props)
+  );
+});
+var _a31;
+ToastAction.displayName = ((_a31 = ToastPrimitives.Action) == null ? void 0 : _a31.displayName) || "ToastAction";
+var ToastClose = React14.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React14.createElement(
+    ToastPrimitives.Close,
+    __spreadValues({
+      ref,
+      className: cn(
+        "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+        className
+      ),
+      "toast-close": ""
+    }, props),
+    /* @__PURE__ */ React14.createElement(import_lucide_react4.X, { className: "h-4 w-4" })
+  );
+});
+var _a32;
+ToastClose.displayName = ((_a32 = ToastPrimitives.Close) == null ? void 0 : _a32.displayName) || "ToastClose";
+var ToastTitle = React14.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React14.createElement(
+    ToastPrimitives.Title,
+    __spreadValues({
+      ref,
+      className: cn("text-sm font-semibold", className)
+    }, props)
+  );
+});
+var _a33;
+ToastTitle.displayName = ((_a33 = ToastPrimitives.Title) == null ? void 0 : _a33.displayName) || "ToastTitle";
+var ToastDescription = React14.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React14.createElement(
+    ToastPrimitives.Description,
+    __spreadValues({
+      ref,
+      className: cn("text-sm opacity-90", className)
+    }, props)
+  );
+});
+var _a34;
+ToastDescription.displayName = ((_a34 = ToastPrimitives.Description) == null ? void 0 : _a34.displayName) || "ToastDescription";
 
 // src/components/ui/toaster.tsx
 var React16 = __toESM(require("react"));
@@ -1269,17 +1446,15 @@ var addToRemoveQueue = (toastId) => {
 var reducer = (state, action) => {
   switch (action.type) {
     case "ADD_TOAST":
-      return {
-        ...state,
+      return __spreadProps(__spreadValues({}, state), {
         toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT)
-      };
+      });
     case "UPDATE_TOAST":
-      return {
-        ...state,
+      return __spreadProps(__spreadValues({}, state), {
         toasts: state.toasts.map(
-          (t) => t.id === action.toast.id ? { ...t, ...action.toast } : t
+          (t) => t.id === action.toast.id ? __spreadValues(__spreadValues({}, t), action.toast) : t
         )
-      };
+      });
     case "DISMISS_TOAST": {
       const { toastId } = action;
       if (toastId) {
@@ -1289,27 +1464,23 @@ var reducer = (state, action) => {
           addToRemoveQueue(toast2.id);
         });
       }
-      return {
-        ...state,
+      return __spreadProps(__spreadValues({}, state), {
         toasts: state.toasts.map(
-          (t) => t.id === toastId || toastId === void 0 ? {
-            ...t,
+          (t) => t.id === toastId || toastId === void 0 ? __spreadProps(__spreadValues({}, t), {
             open: false
-          } : t
+          }) : t
         )
-      };
+      });
     }
     case "REMOVE_TOAST":
       if (action.toastId === void 0) {
-        return {
-          ...state,
+        return __spreadProps(__spreadValues({}, state), {
           toasts: []
-        };
+        });
       }
-      return {
-        ...state,
+      return __spreadProps(__spreadValues({}, state), {
         toasts: state.toasts.filter((t) => t.id !== action.toastId)
-      };
+      });
   }
 };
 var listeners = [];
@@ -1320,23 +1491,23 @@ function dispatch(action) {
     listener(memoryState);
   });
 }
-function toast({ ...props }) {
+function toast(_a88) {
+  var props = __objRest(_a88, []);
   const id = genId();
   const update = (props2) => dispatch({
     type: "UPDATE_TOAST",
-    toast: { ...props2, id }
+    toast: __spreadProps(__spreadValues({}, props2), { id })
   });
   const dismiss = () => dispatch({ type: "DISMISS_TOAST", toastId: id });
   dispatch({
     type: "ADD_TOAST",
-    toast: {
-      ...props,
+    toast: __spreadProps(__spreadValues({}, props), {
       id,
       open: true,
       onOpenChange: (open) => {
         if (!open) dismiss();
       }
-    }
+    })
   });
   return {
     id,
@@ -1355,18 +1526,18 @@ function useToast() {
       }
     };
   }, [state]);
-  return {
-    ...state,
+  return __spreadProps(__spreadValues({}, state), {
     toast,
     dismiss: (toastId) => dispatch({ type: "DISMISS_TOAST", toastId })
-  };
+  });
 }
 
 // src/components/ui/toaster.tsx
 function Toaster() {
   const { toasts } = useToast();
-  return /* @__PURE__ */ React16.createElement(ToastProvider, null, toasts.map(function({ id, title, description, action, ...props }) {
-    return /* @__PURE__ */ React16.createElement(Toast, { key: id, ...props }, /* @__PURE__ */ React16.createElement("div", { className: "grid gap-1" }, title && /* @__PURE__ */ React16.createElement(ToastTitle, null, title), description && /* @__PURE__ */ React16.createElement(ToastDescription, null, description)), action, /* @__PURE__ */ React16.createElement(ToastClose, null));
+  return /* @__PURE__ */ React16.createElement(ToastProvider, null, toasts.map(function(_a88) {
+    var _b = _a88, { id, title, description, action } = _b, props = __objRest(_b, ["id", "title", "description", "action"]);
+    return /* @__PURE__ */ React16.createElement(Toast, __spreadValues({ key: id }, props), /* @__PURE__ */ React16.createElement("div", { className: "grid gap-1" }, title && /* @__PURE__ */ React16.createElement(ToastTitle, null, title), description && /* @__PURE__ */ React16.createElement(ToastDescription, null, description)), action, /* @__PURE__ */ React16.createElement(ToastClose, null));
   }), /* @__PURE__ */ React16.createElement(ToastViewport, null));
 }
 
@@ -1376,113 +1547,126 @@ var TooltipPrimitive = __toESM(require("@radix-ui/react-tooltip"));
 var TooltipProvider = TooltipPrimitive.Provider;
 var Tooltip = TooltipPrimitive.Root;
 var TooltipTrigger = TooltipPrimitive.Trigger;
-var TooltipContent = React17.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React17.createElement(
-  TooltipPrimitive.Content,
-  {
-    ref,
-    sideOffset,
-    className: cn(
-      "z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-));
-TooltipContent.displayName = TooltipPrimitive.Content?.displayName || "TooltipContent";
+var TooltipContent = React17.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, sideOffset = 4 } = _b, props = __objRest(_b, ["className", "sideOffset"]);
+  return /* @__PURE__ */ React17.createElement(
+    TooltipPrimitive.Content,
+    __spreadValues({
+      ref,
+      sideOffset,
+      className: cn(
+        "z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  );
+});
+var _a35;
+TooltipContent.displayName = ((_a35 = TooltipPrimitive.Content) == null ? void 0 : _a35.displayName) || "TooltipContent";
 
 // src/components/ui/checkbox.tsx
 var React18 = __toESM(require("react"));
 var CheckboxPrimitive = __toESM(require("@radix-ui/react-checkbox"));
 var import_lucide_react5 = require("lucide-react");
-var Checkbox = React18.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React18.createElement(
-  CheckboxPrimitive.Root,
-  {
-    ref,
-    className: cn(
-      "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React18.createElement(
-    CheckboxPrimitive.Indicator,
-    {
-      className: cn("flex items-center justify-center text-current")
-    },
-    /* @__PURE__ */ React18.createElement(import_lucide_react5.Check, { className: "h-4 w-4" })
-  )
-));
-Checkbox.displayName = CheckboxPrimitive.Root?.displayName || "Checkbox";
+var Checkbox = React18.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React18.createElement(
+    CheckboxPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(
+        "peer h-4 w-4 shrink-0 rounded-sm border border-primary ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React18.createElement(
+      CheckboxPrimitive.Indicator,
+      {
+        className: cn("flex items-center justify-center text-current")
+      },
+      /* @__PURE__ */ React18.createElement(import_lucide_react5.Check, { className: "h-4 w-4" })
+    )
+  );
+});
+var _a36;
+Checkbox.displayName = ((_a36 = CheckboxPrimitive.Root) == null ? void 0 : _a36.displayName) || "Checkbox";
 
 // src/components/ui/radio-group.tsx
 var React19 = __toESM(require("react"));
 var RadioGroupPrimitive = __toESM(require("@radix-ui/react-radio-group"));
 var import_lucide_react6 = require("lucide-react");
-var RadioGroup2 = React19.forwardRef(({ className, ...props }, ref) => {
+var RadioGroup2 = React19.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React19.createElement(
     RadioGroupPrimitive.Root,
-    {
-      className: cn("grid gap-2", className),
-      ...props,
+    __spreadProps(__spreadValues({
+      className: cn("grid gap-2", className)
+    }, props), {
       ref
-    }
+    })
   );
 });
-RadioGroup2.displayName = RadioGroupPrimitive.Root?.displayName || "RadioGroup";
-var RadioGroupItem = React19.forwardRef(({ className, ...props }, ref) => {
+var _a37;
+RadioGroup2.displayName = ((_a37 = RadioGroupPrimitive.Root) == null ? void 0 : _a37.displayName) || "RadioGroup";
+var RadioGroupItem = React19.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React19.createElement(
     RadioGroupPrimitive.Item,
-    {
+    __spreadValues({
       ref,
       className: cn(
         "aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
         className
-      ),
-      ...props
-    },
+      )
+    }, props),
     /* @__PURE__ */ React19.createElement(RadioGroupPrimitive.Indicator, { className: "flex items-center justify-center" }, /* @__PURE__ */ React19.createElement(import_lucide_react6.Circle, { className: "h-2.5 w-2.5 fill-current text-current" }))
   );
 });
-RadioGroupItem.displayName = RadioGroupPrimitive.Item?.displayName || "RadioGroupItem";
+var _a38;
+RadioGroupItem.displayName = ((_a38 = RadioGroupPrimitive.Item) == null ? void 0 : _a38.displayName) || "RadioGroupItem";
 
 // src/components/ui/switch.tsx
 var React20 = __toESM(require("react"));
 var SwitchPrimitives = __toESM(require("@radix-ui/react-switch"));
-var Switch = React20.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React20.createElement(
-  SwitchPrimitives.Root,
-  {
-    className: cn(
-      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
-      className
-    ),
-    ...props,
-    ref
-  },
-  /* @__PURE__ */ React20.createElement(
-    SwitchPrimitives.Thumb,
-    {
+var Switch = React20.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React20.createElement(
+    SwitchPrimitives.Root,
+    __spreadProps(__spreadValues({
       className: cn(
-        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+        "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+        className
       )
-    }
-  )
-));
-Switch.displayName = SwitchPrimitives.Root?.displayName || "Switch";
+    }, props), {
+      ref
+    }),
+    /* @__PURE__ */ React20.createElement(
+      SwitchPrimitives.Thumb,
+      {
+        className: cn(
+          "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+        )
+      }
+    )
+  );
+});
+var _a39;
+Switch.displayName = ((_a39 = SwitchPrimitives.Root) == null ? void 0 : _a39.displayName) || "Switch";
 
 // src/components/ui/textarea.tsx
 var React21 = __toESM(require("react"));
 var Textarea = React21.forwardRef(
-  ({ className, ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
     return /* @__PURE__ */ React21.createElement(
       "textarea",
-      {
+      __spreadValues({
         className: cn(
           "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
           className
         ),
-        ref,
-        ...props
-      }
+        ref
+      }, props)
     );
   }
 );
@@ -1490,114 +1674,135 @@ Textarea.displayName = "Textarea";
 
 // src/components/ui/table.tsx
 var React22 = __toESM(require("react"));
-var Table = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement("div", { className: "relative w-full overflow-auto" }, /* @__PURE__ */ React22.createElement(
-  "table",
-  {
-    ref,
-    className: cn("w-full caption-bottom text-sm", className),
-    ...props
-  }
-)));
+var Table = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement("div", { className: "relative w-full overflow-auto" }, /* @__PURE__ */ React22.createElement(
+    "table",
+    __spreadValues({
+      ref,
+      className: cn("w-full caption-bottom text-sm", className)
+    }, props)
+  ));
+});
 Table.displayName = "Table";
-var TableHeader = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement("thead", { ref, className: cn("[&_tr]:border-b", className), ...props }));
+var TableHeader = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement("thead", __spreadValues({ ref, className: cn("[&_tr]:border-b", className) }, props));
+});
 TableHeader.displayName = "TableHeader";
-var TableBody = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
-  "tbody",
-  {
-    ref,
-    className: cn("[&_tr:last-child]:border-0", className),
-    ...props
-  }
-));
+var TableBody = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement(
+    "tbody",
+    __spreadValues({
+      ref,
+      className: cn("[&_tr:last-child]:border-0", className)
+    }, props)
+  );
+});
 TableBody.displayName = "TableBody";
-var TableFooter = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
-  "tfoot",
-  {
-    ref,
-    className: cn(
-      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
-      className
-    ),
-    ...props
-  }
-));
+var TableFooter = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement(
+    "tfoot",
+    __spreadValues({
+      ref,
+      className: cn(
+        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+        className
+      )
+    }, props)
+  );
+});
 TableFooter.displayName = "TableFooter";
-var TableRow = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
-  "tr",
-  {
-    ref,
-    className: cn(
-      "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
-      className
-    ),
-    ...props
-  }
-));
+var TableRow = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement(
+    "tr",
+    __spreadValues({
+      ref,
+      className: cn(
+        "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+        className
+      )
+    }, props)
+  );
+});
 TableRow.displayName = "TableRow";
-var TableHead = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
-  "th",
-  {
-    ref,
-    className: cn(
-      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
-      className
-    ),
-    ...props
-  }
-));
+var TableHead = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement(
+    "th",
+    __spreadValues({
+      ref,
+      className: cn(
+        "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+        className
+      )
+    }, props)
+  );
+});
 TableHead.displayName = "TableHead";
-var TableCell = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
-  "td",
-  {
-    ref,
-    className: cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className),
-    ...props
-  }
-));
+var TableCell = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement(
+    "td",
+    __spreadValues({
+      ref,
+      className: cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className)
+    }, props)
+  );
+});
 TableCell.displayName = "TableCell";
-var TableCaption = React22.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React22.createElement(
-  "caption",
-  {
-    ref,
-    className: cn("mt-4 text-sm text-muted-foreground", className),
-    ...props
-  }
-));
+var TableCaption = React22.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React22.createElement(
+    "caption",
+    __spreadValues({
+      ref,
+      className: cn("mt-4 text-sm text-muted-foreground", className)
+    }, props)
+  );
+});
 TableCaption.displayName = "TableCaption";
 
 // src/components/ui/separator.tsx
 var React23 = __toESM(require("react"));
 var SeparatorPrimitive = __toESM(require("@radix-ui/react-separator"));
 var Separator3 = React23.forwardRef(
-  ({ className, orientation = "horizontal", decorative = true, ...props }, ref) => /* @__PURE__ */ React23.createElement(
-    SeparatorPrimitive.Root,
-    {
-      ref,
-      decorative,
-      orientation,
-      className: cn(
-        "shrink-0 bg-border",
-        orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
-        className
-      ),
-      ...props
-    }
-  )
+  (_a88, ref) => {
+    var _b = _a88, { className, orientation = "horizontal", decorative = true } = _b, props = __objRest(_b, ["className", "orientation", "decorative"]);
+    return /* @__PURE__ */ React23.createElement(
+      SeparatorPrimitive.Root,
+      __spreadValues({
+        ref,
+        decorative,
+        orientation,
+        className: cn(
+          "shrink-0 bg-border",
+          orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
+          className
+        )
+      }, props)
+    );
+  }
 );
-Separator3.displayName = SeparatorPrimitive.Root?.displayName || "Separator";
+var _a40;
+Separator3.displayName = ((_a40 = SeparatorPrimitive.Root) == null ? void 0 : _a40.displayName) || "Separator";
 
 // src/components/ui/skeleton.tsx
 var React24 = __toESM(require("react"));
-function Skeleton({
-  className,
-  ...props
-}) {
+function Skeleton(_a88) {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
   return /* @__PURE__ */ React24.createElement(
     "div",
-    {
-      className: cn("animate-pulse rounded-md bg-muted", className),
-      ...props
-    }
+    __spreadValues({
+      className: cn("animate-pulse rounded-md bg-muted", className)
+    }, props)
   );
 }
 
@@ -1609,18 +1814,22 @@ var import_lucide_react7 = require("lucide-react");
 var Sheet = SheetPrimitive.Root;
 var SheetTrigger = SheetPrimitive.Trigger;
 var SheetPortal = SheetPrimitive.Portal;
-var SheetOverlay = React25.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React25.createElement(
-  SheetPrimitive.Overlay,
-  {
-    className: cn(
-      "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-      className
-    ),
-    ...props,
-    ref
-  }
-));
-SheetOverlay.displayName = SheetPrimitive.Overlay?.displayName || "SheetOverlay";
+var SheetOverlay = React25.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React25.createElement(
+    SheetPrimitive.Overlay,
+    __spreadProps(__spreadValues({
+      className: cn(
+        "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        className
+      )
+    }, props), {
+      ref
+    })
+  );
+});
+var _a41;
+SheetOverlay.displayName = ((_a41 = SheetPrimitive.Overlay) == null ? void 0 : _a41.displayName) || "SheetOverlay";
 var sheetVariants = (0, import_class_variance_authority7.cva)(
   "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
   {
@@ -1637,112 +1846,137 @@ var sheetVariants = (0, import_class_variance_authority7.cva)(
     }
   }
 );
-var SheetContent = React25.forwardRef(({ side = "right", className, children, ...props }, ref) => /* @__PURE__ */ React25.createElement(SheetPortal, null, /* @__PURE__ */ React25.createElement(SheetOverlay, null), /* @__PURE__ */ React25.createElement(
-  SheetPrimitive.Content,
-  {
-    ref,
-    className: cn(sheetVariants({ side }), className),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React25.createElement(SheetPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary" }, /* @__PURE__ */ React25.createElement(import_lucide_react7.X, { className: "h-4 w-4" }), /* @__PURE__ */ React25.createElement("span", { className: "sr-only" }, "Close"))
-)));
-SheetContent.displayName = SheetPrimitive.Content?.displayName || "SheetContent";
-var SheetHeader = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React25.createElement(
-  "div",
-  {
-    className: cn(
-      "flex flex-col space-y-2 text-center sm:text-left",
-      className
-    ),
-    ...props
-  }
-);
+var SheetContent = React25.forwardRef((_a88, ref) => {
+  var _b = _a88, { side = "right", className, children } = _b, props = __objRest(_b, ["side", "className", "children"]);
+  return /* @__PURE__ */ React25.createElement(SheetPortal, null, /* @__PURE__ */ React25.createElement(SheetOverlay, null), /* @__PURE__ */ React25.createElement(
+    SheetPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(sheetVariants({ side }), className)
+    }, props),
+    children,
+    /* @__PURE__ */ React25.createElement(SheetPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary" }, /* @__PURE__ */ React25.createElement(import_lucide_react7.X, { className: "h-4 w-4" }), /* @__PURE__ */ React25.createElement("span", { className: "sr-only" }, "Close"))
+  ));
+});
+var _a42;
+SheetContent.displayName = ((_a42 = SheetPrimitive.Content) == null ? void 0 : _a42.displayName) || "SheetContent";
+var SheetHeader = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React25.createElement(
+    "div",
+    __spreadValues({
+      className: cn(
+        "flex flex-col space-y-2 text-center sm:text-left",
+        className
+      )
+    }, props)
+  );
+};
 SheetHeader.displayName = "SheetHeader";
-var SheetFooter = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React25.createElement(
-  "div",
-  {
-    className: cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
-      className
-    ),
-    ...props
-  }
-);
+var SheetFooter = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React25.createElement(
+    "div",
+    __spreadValues({
+      className: cn(
+        "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+        className
+      )
+    }, props)
+  );
+};
 SheetFooter.displayName = "SheetFooter";
-var SheetTitle = React25.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React25.createElement(
-  SheetPrimitive.Title,
-  {
-    ref,
-    className: cn("text-lg font-semibold text-foreground", className),
-    ...props
-  }
-));
-SheetTitle.displayName = SheetPrimitive.Title?.displayName || "SheetTitle";
-var SheetDescription = React25.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React25.createElement(
-  SheetPrimitive.Description,
-  {
-    ref,
-    className: cn("text-sm text-muted-foreground", className),
-    ...props
-  }
-));
-SheetDescription.displayName = SheetPrimitive.Description?.displayName || "SheetDescription";
+var SheetTitle = React25.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React25.createElement(
+    SheetPrimitive.Title,
+    __spreadValues({
+      ref,
+      className: cn("text-lg font-semibold text-foreground", className)
+    }, props)
+  );
+});
+var _a43;
+SheetTitle.displayName = ((_a43 = SheetPrimitive.Title) == null ? void 0 : _a43.displayName) || "SheetTitle";
+var SheetDescription = React25.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React25.createElement(
+    SheetPrimitive.Description,
+    __spreadValues({
+      ref,
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
+  );
+});
+var _a44;
+SheetDescription.displayName = ((_a44 = SheetPrimitive.Description) == null ? void 0 : _a44.displayName) || "SheetDescription";
 
 // src/components/ui/scroll-area.tsx
 var React26 = __toESM(require("react"));
 var ScrollAreaPrimitive = __toESM(require("@radix-ui/react-scroll-area"));
-var ScrollArea = React26.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React26.createElement(
-  ScrollAreaPrimitive.Root,
-  {
-    ref,
-    className: cn("relative overflow-hidden", className),
-    ...props
-  },
-  /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.Viewport, { className: "h-full w-full rounded-[inherit]" }, children),
-  /* @__PURE__ */ React26.createElement(ScrollBar, null),
-  /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.Corner, null)
-));
-ScrollArea.displayName = ScrollAreaPrimitive.Root?.displayName || "ScrollArea";
-var ScrollBar = React26.forwardRef(({ className, orientation = "vertical", ...props }, ref) => /* @__PURE__ */ React26.createElement(
-  ScrollAreaPrimitive.ScrollAreaScrollbar,
-  {
-    ref,
-    orientation,
-    className: cn(
-      "flex touch-none select-none transition-colors",
-      orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent p-[1px]",
-      orientation === "horizontal" && "h-2.5 flex-col border-t border-t-transparent p-[1px]",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.ScrollAreaThumb, { className: "relative flex-1 rounded-full bg-border" })
-));
-ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar?.displayName || "ScrollBar";
+var ScrollArea = React26.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React26.createElement(
+    ScrollAreaPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn("relative overflow-hidden", className)
+    }, props),
+    /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.Viewport, { className: "h-full w-full rounded-[inherit]" }, children),
+    /* @__PURE__ */ React26.createElement(ScrollBar, null),
+    /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.Corner, null)
+  );
+});
+var _a45;
+ScrollArea.displayName = ((_a45 = ScrollAreaPrimitive.Root) == null ? void 0 : _a45.displayName) || "ScrollArea";
+var ScrollBar = React26.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, orientation = "vertical" } = _b, props = __objRest(_b, ["className", "orientation"]);
+  return /* @__PURE__ */ React26.createElement(
+    ScrollAreaPrimitive.ScrollAreaScrollbar,
+    __spreadValues({
+      ref,
+      orientation,
+      className: cn(
+        "flex touch-none select-none transition-colors",
+        orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent p-[1px]",
+        orientation === "horizontal" && "h-2.5 flex-col border-t border-t-transparent p-[1px]",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React26.createElement(ScrollAreaPrimitive.ScrollAreaThumb, { className: "relative flex-1 rounded-full bg-border" })
+  );
+});
+var _a46;
+ScrollBar.displayName = ((_a46 = ScrollAreaPrimitive.ScrollAreaScrollbar) == null ? void 0 : _a46.displayName) || "ScrollBar";
 
 // src/components/calendar.tsx
 var React27 = __toESM(require("react"));
 var import_lucide_react8 = require("lucide-react");
 var import_react_day_picker = require("react-day-picker");
-function Calendar({
-  className,
-  classNames,
-  showOutsideDays = true,
-  ...props
-}) {
+function Calendar(_a88) {
+  var _b = _a88, {
+    className,
+    classNames,
+    showOutsideDays = true
+  } = _b, props = __objRest(_b, [
+    "className",
+    "classNames",
+    "showOutsideDays"
+  ]);
   return /* @__PURE__ */ React27.createElement(
     import_react_day_picker.DayPicker,
-    {
+    __spreadValues({
       showOutsideDays,
       className: cn("p-3", className),
-      classNames: {
+      classNames: __spreadValues({
         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
         month: "space-y-4",
         caption: "flex justify-center pt-1 relative items-center",
@@ -1769,17 +2003,16 @@ function Calendar({
         day_outside: "day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground",
         day_disabled: "text-muted-foreground opacity-50",
         day_range_middle: "aria-selected:bg-accent aria-selected:text-accent-foreground",
-        day_hidden: "invisible",
-        ...classNames
-      },
+        day_hidden: "invisible"
+      }, classNames),
       components: {
-        Chevron: ({ orientation, ...props2 }) => {
+        Chevron: (_a89) => {
+          var _b2 = _a89, { orientation } = _b2, props2 = __objRest(_b2, ["orientation"]);
           const Icon2 = orientation === "left" ? import_lucide_react8.ChevronLeft : import_lucide_react8.ChevronRight;
-          return /* @__PURE__ */ React27.createElement(Icon2, { className: "h-4 w-4", ...props2 });
+          return /* @__PURE__ */ React27.createElement(Icon2, __spreadValues({ className: "h-4 w-4" }, props2));
         }
-      },
-      ...props
-    }
+      }
+    }, props)
   );
 }
 Calendar.displayName = "Calendar";
@@ -1789,40 +2022,48 @@ var React28 = __toESM(require("react"));
 var AccordionPrimitive = __toESM(require("@radix-ui/react-accordion"));
 var import_lucide_react9 = require("lucide-react");
 var Accordion = AccordionPrimitive.Root;
-var AccordionItem = React28.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React28.createElement(
-  AccordionPrimitive.Item,
-  {
-    ref,
-    className: cn("border-b", className),
-    value: "",
-    ...props
-  }
-));
+var AccordionItem = React28.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React28.createElement(
+    AccordionPrimitive.Item,
+    __spreadValues({
+      ref,
+      className: cn("border-b", className),
+      value: ""
+    }, props)
+  );
+});
 AccordionItem.displayName = "AccordionItem";
-var AccordionTrigger = React28.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React28.createElement(AccordionPrimitive.Header, { className: "flex" }, /* @__PURE__ */ React28.createElement(
-  AccordionPrimitive.Trigger,
-  {
-    ref,
-    className: cn(
-      "flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React28.createElement(import_lucide_react9.ChevronDown, { className: "h-4 w-4 shrink-0 transition-transform duration-200" })
-)));
-AccordionTrigger.displayName = AccordionPrimitive.Trigger?.displayName || "AccordionTrigger";
-var AccordionContent = React28.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React28.createElement(
-  AccordionPrimitive.Content,
-  {
-    ref,
-    className: "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
-    ...props
-  },
-  /* @__PURE__ */ React28.createElement("div", { className: cn("pb-4 pt-0", className) }, children)
-));
-AccordionContent.displayName = AccordionPrimitive.Content?.displayName || "AccordionContent";
+var AccordionTrigger = React28.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React28.createElement(AccordionPrimitive.Header, { className: "flex" }, /* @__PURE__ */ React28.createElement(
+    AccordionPrimitive.Trigger,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180",
+        className
+      )
+    }, props),
+    children,
+    /* @__PURE__ */ React28.createElement(import_lucide_react9.ChevronDown, { className: "h-4 w-4 shrink-0 transition-transform duration-200" })
+  ));
+});
+var _a47;
+AccordionTrigger.displayName = ((_a47 = AccordionPrimitive.Trigger) == null ? void 0 : _a47.displayName) || "AccordionTrigger";
+var AccordionContent = React28.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React28.createElement(
+    AccordionPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    }, props),
+    /* @__PURE__ */ React28.createElement("div", { className: cn("pb-4 pt-0", className) }, children)
+  );
+});
+var _a48;
+AccordionContent.displayName = ((_a48 = AccordionPrimitive.Content) == null ? void 0 : _a48.displayName) || "AccordionContent";
 
 // src/components/sidebar.tsx
 var React30 = __toESM(require("react"));
@@ -1864,19 +2105,26 @@ function useSidebar() {
   return context;
 }
 var SidebarProvider = React30.forwardRef(
-  ({
-    defaultOpen = true,
-    open: openProp,
-    onOpenChange: setOpenProp,
-    className,
-    style,
-    children,
-    ...props
-  }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, {
+      defaultOpen = true,
+      open: openProp,
+      onOpenChange: setOpenProp,
+      className,
+      style,
+      children
+    } = _b, props = __objRest(_b, [
+      "defaultOpen",
+      "open",
+      "onOpenChange",
+      "className",
+      "style",
+      "children"
+    ]);
     const isMobile = useIsMobile();
     const [openMobile, setOpenMobile] = React30.useState(false);
     const [_open, _setOpen] = React30.useState(defaultOpen);
-    const open = openProp ?? _open;
+    const open = openProp != null ? openProp : _open;
     const setOpen = React30.useCallback(
       (value) => {
         const openState = typeof value === "function" ? value(open) : value;
@@ -1918,33 +2166,37 @@ var SidebarProvider = React30.forwardRef(
     );
     return /* @__PURE__ */ React30.createElement(SidebarContext.Provider, { value: contextValue }, /* @__PURE__ */ React30.createElement(TooltipProvider, { delayDuration: 0 }, /* @__PURE__ */ React30.createElement(
       "div",
-      {
-        style: {
+      __spreadValues({
+        style: __spreadValues({
           "--sidebar-width": SIDEBAR_WIDTH,
-          "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-          ...style
-        },
+          "--sidebar-width-icon": SIDEBAR_WIDTH_ICON
+        }, style),
         className: cn(
           "group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-background",
           className
         ),
-        ref,
-        ...props
-      },
+        ref
+      }, props),
       children
     )));
   }
 );
 SidebarProvider.displayName = "SidebarProvider";
 var Sidebar = React30.forwardRef(
-  ({
-    side = "left",
-    variant = "sidebar",
-    collapsible = "offcanvas",
-    className,
-    children,
-    ...props
-  }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, {
+      side = "left",
+      variant = "sidebar",
+      collapsible = "offcanvas",
+      className,
+      children
+    } = _b, props = __objRest(_b, [
+      "side",
+      "variant",
+      "collapsible",
+      "className",
+      "children"
+    ]);
     const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
     if (isMobile === void 0) {
       return /* @__PURE__ */ React30.createElement(
@@ -1967,19 +2219,18 @@ var Sidebar = React30.forwardRef(
     if (collapsible === "none") {
       return /* @__PURE__ */ React30.createElement(
         "div",
-        {
+        __spreadValues({
           className: cn(
             "flex h-full w-[--sidebar-width] flex-col bg-background text-foreground",
             className
           ),
-          ref,
-          ...props
-        },
+          ref
+        }, props),
         children
       );
     }
     if (isMobile) {
-      return /* @__PURE__ */ React30.createElement(Sheet, { open: openMobile, onOpenChange: setOpenMobile, ...props }, /* @__PURE__ */ React30.createElement(
+      return /* @__PURE__ */ React30.createElement(Sheet, __spreadValues({ open: openMobile, onOpenChange: setOpenMobile }, props), /* @__PURE__ */ React30.createElement(
         SheetContent,
         {
           "data-sidebar": "sidebar",
@@ -2018,16 +2269,15 @@ var Sidebar = React30.forwardRef(
       ),
       /* @__PURE__ */ React30.createElement(
         "div",
-        {
+        __spreadValues({
           className: cn(
             "duration-200 fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] ease-linear md:flex",
             side === "left" ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]" : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
             // Adjust the padding for floating and inset variants.
             variant === "floating" || variant === "inset" ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l",
             className
-          ),
-          ...props
-        },
+          )
+        }, props),
         /* @__PURE__ */ React30.createElement(
           "div",
           {
@@ -2041,32 +2291,33 @@ var Sidebar = React30.forwardRef(
   }
 );
 Sidebar.displayName = "Sidebar";
-var SidebarTrigger = React30.forwardRef(({ className, onClick, children, ...props }, ref) => {
+var SidebarTrigger = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, onClick, children } = _b, props = __objRest(_b, ["className", "onClick", "children"]);
   const { toggleSidebar } = useSidebar();
   return /* @__PURE__ */ React30.createElement(
     Button,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "trigger",
       variant: "ghost",
       size: "icon",
       className: cn("h-7 w-7", className),
       onClick: (event) => {
-        onClick?.(event);
+        onClick == null ? void 0 : onClick(event);
         toggleSidebar();
-      },
-      ...props
-    },
-    children ?? /* @__PURE__ */ React30.createElement(import_lucide_react10.PanelLeft, null),
+      }
+    }, props),
+    children != null ? children : /* @__PURE__ */ React30.createElement(import_lucide_react10.PanelLeft, null),
     /* @__PURE__ */ React30.createElement("span", { className: "sr-only" }, "Toggle Sidebar")
   );
 });
 SidebarTrigger.displayName = "SidebarTrigger";
-var SidebarRail = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarRail = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   const { toggleSidebar } = useSidebar();
   return /* @__PURE__ */ React30.createElement(
     "button",
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "rail",
       "aria-label": "Toggle Sidebar",
@@ -2081,127 +2332,127 @@ var SidebarRail = React30.forwardRef(({ className, ...props }, ref) => {
         "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
         "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarRail.displayName = "SidebarRail";
-var SidebarInset = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarInset = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     "main",
-    {
+    __spreadValues({
       ref,
       className: cn(
         "relative flex min-h-svh flex-1 flex-col bg-background",
         "peer-data-[variant=inset]:min-h-[calc(100svh-theme(spacing.4))] md:peer-data-[variant=inset]:m-2 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ml-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarInset.displayName = "SidebarInset";
-var SidebarInput = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarInput = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     Input,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "input",
       className: cn(
         "h-8 w-full bg-background shadow-none focus-visible:ring-2 focus-visible:ring-ring",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarInput.displayName = "SidebarInput";
-var SidebarHeader = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarHeader = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     "div",
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "header",
-      className: cn("flex flex-col gap-2 p-2", className),
-      ...props
-    }
+      className: cn("flex flex-col gap-2 p-2", className)
+    }, props)
   );
 });
 SidebarHeader.displayName = "SidebarHeader";
-var SidebarFooter = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarFooter = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     "div",
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "footer",
-      className: cn("flex flex-col gap-2 p-2", className),
-      ...props
-    }
+      className: cn("flex flex-col gap-2 p-2", className)
+    }, props)
   );
 });
 SidebarFooter.displayName = "SidebarFooter";
-var SidebarSeparator = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarSeparator = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     Separator3,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "separator",
-      className: cn("mx-2 w-auto bg-border", className),
-      ...props
-    }
+      className: cn("mx-2 w-auto bg-border", className)
+    }, props)
   );
 });
 SidebarSeparator.displayName = "SidebarSeparator";
-var SidebarContent = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarContent = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     "div",
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "content",
       className: cn(
         "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarContent.displayName = "SidebarContent";
-var SidebarGroup = React30.forwardRef(({ className, ...props }, ref) => {
+var SidebarGroup = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
   return /* @__PURE__ */ React30.createElement(
     "div",
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "group",
-      className: cn("relative flex w-full min-w-0 flex-col p-2", className),
-      ...props
-    }
+      className: cn("relative flex w-full min-w-0 flex-col p-2", className)
+    }, props)
   );
 });
 SidebarGroup.displayName = "SidebarGroup";
-var SidebarGroupLabel = React30.forwardRef(({ className, asChild = false, ...props }, ref) => {
+var SidebarGroupLabel = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, asChild = false } = _b, props = __objRest(_b, ["className", "asChild"]);
   const Comp = asChild ? import_react_slot3.Slot : "div";
   return /* @__PURE__ */ React30.createElement(
     Comp,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "group-label",
       className: cn(
         "duration-200 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-foreground/70 outline-none ring-ring focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarGroupLabel.displayName = "SidebarGroupLabel";
-var SidebarGroupAction = React30.forwardRef(({ className, asChild = false, ...props }, ref) => {
+var SidebarGroupAction = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, asChild = false } = _b, props = __objRest(_b, ["className", "asChild"]);
   const Comp = asChild ? import_react_slot3.Slot : "button";
   return /* @__PURE__ */ React30.createElement(
     Comp,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "group-action",
       className: cn(
@@ -2210,41 +2461,46 @@ var SidebarGroupAction = React30.forwardRef(({ className, asChild = false, ...pr
         "after:absolute after:-inset-2 after:md:hidden",
         "group-data-[collapsible=icon]:hidden",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarGroupAction.displayName = "SidebarGroupAction";
-var SidebarGroupContent = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
-  "div",
-  {
-    ref,
-    "data-sidebar": "group-content",
-    className: cn("w-full text-sm", className),
-    ...props
-  }
-));
+var SidebarGroupContent = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      "data-sidebar": "group-content",
+      className: cn("w-full text-sm", className)
+    }, props)
+  );
+});
 SidebarGroupContent.displayName = "SidebarGroupContent";
-var SidebarMenu = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
-  "ul",
-  {
-    ref,
-    "data-sidebar": "menu",
-    className: cn("flex w-full min-w-0 flex-col gap-1", className),
-    ...props
-  }
-));
+var SidebarMenu = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React30.createElement(
+    "ul",
+    __spreadValues({
+      ref,
+      "data-sidebar": "menu",
+      className: cn("flex w-full min-w-0 flex-col gap-1", className)
+    }, props)
+  );
+});
 SidebarMenu.displayName = "SidebarMenu";
-var SidebarMenuItem = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
-  "li",
-  {
-    ref,
-    "data-sidebar": "menu-item",
-    className: cn("group/menu-item relative", className),
-    ...props
-  }
-));
+var SidebarMenuItem = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React30.createElement(
+    "li",
+    __spreadValues({
+      ref,
+      "data-sidebar": "menu-item",
+      className: cn("group/menu-item relative", className)
+    }, props)
+  );
+});
 SidebarMenuItem.displayName = "SidebarMenuItem";
 var sidebarMenuButtonVariants = (0, import_class_variance_authority8.cva)(
   "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-ring transition-[width,height,padding] hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 active:bg-accent active:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[state=open]:hover:bg-accent data-[state=open]:hover:text-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
@@ -2267,27 +2523,33 @@ var sidebarMenuButtonVariants = (0, import_class_variance_authority8.cva)(
   }
 );
 var SidebarMenuButton = React30.forwardRef(
-  ({
-    asChild = false,
-    isActive = false,
-    variant = "default",
-    size = "default",
-    tooltip,
-    className,
-    ...props
-  }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, {
+      asChild = false,
+      isActive = false,
+      variant = "default",
+      size = "default",
+      tooltip,
+      className
+    } = _b, props = __objRest(_b, [
+      "asChild",
+      "isActive",
+      "variant",
+      "size",
+      "tooltip",
+      "className"
+    ]);
     const Comp = asChild ? import_react_slot3.Slot : "button";
     const { isMobile, state } = useSidebar();
     const button = /* @__PURE__ */ React30.createElement(
       Comp,
-      {
+      __spreadValues({
         ref,
         "data-sidebar": "menu-button",
         "data-size": size,
         "data-active": isActive,
-        className: cn(sidebarMenuButtonVariants({ variant, size, className })),
-        ...props
-      }
+        className: cn(sidebarMenuButtonVariants({ variant, size, className }))
+      }, props)
     );
     if (!tooltip) {
       return button;
@@ -2299,21 +2561,21 @@ var SidebarMenuButton = React30.forwardRef(
     }
     return /* @__PURE__ */ React30.createElement(Tooltip, null, /* @__PURE__ */ React30.createElement(TooltipTrigger, { asChild: true }, button), /* @__PURE__ */ React30.createElement(
       TooltipContent,
-      {
+      __spreadValues({
         side: "right",
         align: "center",
-        hidden: state !== "collapsed" || !!isMobile,
-        ...tooltip
-      }
+        hidden: state !== "collapsed" || !!isMobile
+      }, tooltip)
     ));
   }
 );
 SidebarMenuButton.displayName = "SidebarMenuButton";
-var SidebarMenuAction = React30.forwardRef(({ className, asChild = false, showOnHover = false, ...props }, ref) => {
+var SidebarMenuAction = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, asChild = false, showOnHover = false } = _b, props = __objRest(_b, ["className", "asChild", "showOnHover"]);
   const Comp = asChild ? import_react_slot3.Slot : "button";
   return /* @__PURE__ */ React30.createElement(
     Comp,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "menu-action",
       className: cn(
@@ -2326,42 +2588,43 @@ var SidebarMenuAction = React30.forwardRef(({ className, asChild = false, showOn
         "group-data-[collapsible=icon]:hidden",
         showOnHover && "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-accent-foreground md:opacity-0",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarMenuAction.displayName = "SidebarMenuAction";
-var SidebarMenuBadge = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
-  "div",
-  {
-    ref,
-    "data-sidebar": "menu-badge",
-    className: cn(
-      "absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-foreground select-none pointer-events-none",
-      "peer-hover/menu-button:text-accent-foreground peer-data-[active=true]/menu-button:text-accent-foreground",
-      "peer-data-[size=sm]/menu-button:top-1",
-      "peer-data-[size=default]/menu-button:top-1.5",
-      "peer-data-[size=lg]/menu-button:top-2.5",
-      "group-data-[collapsible=icon]:hidden",
-      className
-    ),
-    ...props
-  }
-));
+var SidebarMenuBadge = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React30.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      "data-sidebar": "menu-badge",
+      className: cn(
+        "absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-foreground select-none pointer-events-none",
+        "peer-hover/menu-button:text-accent-foreground peer-data-[active=true]/menu-button:text-accent-foreground",
+        "peer-data-[size=sm]/menu-button:top-1",
+        "peer-data-[size=default]/menu-button:top-1.5",
+        "peer-data-[size=lg]/menu-button:top-2.5",
+        "group-data-[collapsible=icon]:hidden",
+        className
+      )
+    }, props)
+  );
+});
 SidebarMenuBadge.displayName = "SidebarMenuBadge";
-var SidebarMenuSkeleton = React30.forwardRef(({ className, showIcon = false, ...props }, ref) => {
+var SidebarMenuSkeleton = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, showIcon = false } = _b, props = __objRest(_b, ["className", "showIcon"]);
   const width = React30.useMemo(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`;
   }, []);
   return /* @__PURE__ */ React30.createElement(
     "div",
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "menu-skeleton",
-      className: cn("rounded-md h-8 flex gap-2 px-2 items-center", className),
-      ...props
-    },
+      className: cn("rounded-md h-8 flex gap-2 px-2 items-center", className)
+    }, props),
     showIcon && /* @__PURE__ */ React30.createElement(
       Skeleton,
       {
@@ -2382,27 +2645,33 @@ var SidebarMenuSkeleton = React30.forwardRef(({ className, showIcon = false, ...
   );
 });
 SidebarMenuSkeleton.displayName = "SidebarMenuSkeleton";
-var SidebarMenuSub = React30.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React30.createElement(
-  "ul",
-  {
-    ref,
-    "data-sidebar": "menu-sub",
-    className: cn(
-      "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-border px-2.5 py-0.5",
-      "group-data-[collapsible=icon]:hidden",
-      className
-    ),
-    ...props
-  }
-));
+var SidebarMenuSub = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React30.createElement(
+    "ul",
+    __spreadValues({
+      ref,
+      "data-sidebar": "menu-sub",
+      className: cn(
+        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-border px-2.5 py-0.5",
+        "group-data-[collapsible=icon]:hidden",
+        className
+      )
+    }, props)
+  );
+});
 SidebarMenuSub.displayName = "SidebarMenuSub";
-var SidebarMenuSubItem = React30.forwardRef(({ ...props }, ref) => /* @__PURE__ */ React30.createElement("li", { ref, ...props }));
+var SidebarMenuSubItem = React30.forwardRef((_a88, ref) => {
+  var props = __objRest(_a88, []);
+  return /* @__PURE__ */ React30.createElement("li", __spreadValues({ ref }, props));
+});
 SidebarMenuSubItem.displayName = "SidebarMenuSubItem";
-var SidebarMenuSubButton = React30.forwardRef(({ asChild = false, size = "md", isActive, className, ...props }, ref) => {
+var SidebarMenuSubButton = React30.forwardRef((_a88, ref) => {
+  var _b = _a88, { asChild = false, size = "md", isActive, className } = _b, props = __objRest(_b, ["asChild", "size", "isActive", "className"]);
   const Comp = asChild ? import_react_slot3.Slot : "a";
   return /* @__PURE__ */ React30.createElement(
     Comp,
-    {
+    __spreadValues({
       ref,
       "data-sidebar": "menu-sub-button",
       "data-size": size,
@@ -2414,9 +2683,8 @@ var SidebarMenuSubButton = React30.forwardRef(({ asChild = false, size = "md", i
         size === "md" && "text-sm",
         "group-data-[collapsible=icon]:hidden",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 });
 SidebarMenuSubButton.displayName = "SidebarMenuSubButton";
@@ -2424,201 +2692,237 @@ SidebarMenuSubButton.displayName = "SidebarMenuSubButton";
 // src/components/ui/progress.tsx
 var React31 = __toESM(require("react"));
 var ProgressPrimitive = __toESM(require("@radix-ui/react-progress"));
-var Progress = React31.forwardRef(({ className, value, ...props }, ref) => /* @__PURE__ */ React31.createElement(
-  ProgressPrimitive.Root,
-  {
-    ref,
-    className: cn(
-      "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React31.createElement(
-    ProgressPrimitive.Indicator,
-    {
-      className: "h-full w-full flex-1 bg-primary transition-all",
-      style: { transform: `translateX(-${100 - (value || 0)}%)` }
-    }
-  )
-));
-Progress.displayName = ProgressPrimitive.Root?.displayName || "Progress";
+var Progress = React31.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, value } = _b, props = __objRest(_b, ["className", "value"]);
+  return /* @__PURE__ */ React31.createElement(
+    ProgressPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React31.createElement(
+      ProgressPrimitive.Indicator,
+      {
+        className: "h-full w-full flex-1 bg-primary transition-all",
+        style: { transform: `translateX(-${100 - (value || 0)}%)` }
+      }
+    )
+  );
+});
+var _a49;
+Progress.displayName = ((_a49 = ProgressPrimitive.Root) == null ? void 0 : _a49.displayName) || "Progress";
 
 // src/components/ui/popover.tsx
 var React32 = __toESM(require("react"));
 var PopoverPrimitive = __toESM(require("@radix-ui/react-popover"));
 var Popover = PopoverPrimitive.Root;
 var PopoverTrigger = PopoverPrimitive.Trigger;
-var PopoverContent = React32.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React32.createElement(PopoverPrimitive.Portal, null, /* @__PURE__ */ React32.createElement(
-  PopoverPrimitive.Content,
-  {
-    ref,
-    align,
-    sideOffset,
-    className: cn(
-      "z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-)));
-PopoverContent.displayName = PopoverPrimitive.Content?.displayName || "PopoverContent";
+var PopoverContent = React32.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, align = "center", sideOffset = 4 } = _b, props = __objRest(_b, ["className", "align", "sideOffset"]);
+  return /* @__PURE__ */ React32.createElement(PopoverPrimitive.Portal, null, /* @__PURE__ */ React32.createElement(
+    PopoverPrimitive.Content,
+    __spreadValues({
+      ref,
+      align,
+      sideOffset,
+      className: cn(
+        "z-50 w-72 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  ));
+});
+var _a50;
+PopoverContent.displayName = ((_a50 = PopoverPrimitive.Content) == null ? void 0 : _a50.displayName) || "PopoverContent";
 
 // src/components/menubar.tsx
 var React33 = __toESM(require("react"));
 var MenubarPrimitive = __toESM(require("@radix-ui/react-menubar"));
 var import_lucide_react11 = require("lucide-react");
-function MenubarMenu({
-  ...props
-}) {
-  return /* @__PURE__ */ React33.createElement(MenubarPrimitive.Menu, { ...props, as: true, any: true });
+function MenubarMenu(_a88) {
+  var props = __objRest(_a88, []);
+  return /* @__PURE__ */ React33.createElement(MenubarPrimitive.Menu, __spreadProps(__spreadValues({}, props), { as: true, any: true }));
 }
-var Menubar = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.Root,
-  {
-    ref,
-    className: cn(
-      "flex h-10 items-center space-x-1 rounded-md border bg-background p-1",
-      className
-    ),
-    ...props
-  }
-));
-Menubar.displayName = MenubarPrimitive.Root?.displayName || "Menubar";
-var MenubarTrigger = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.Trigger,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      className
-    ),
-    ...props
-  }
-));
-MenubarTrigger.displayName = MenubarPrimitive.Trigger?.displayName || "MenubarTrigger";
-var MenubarSubTrigger = React33.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.SubTrigger,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React33.createElement(import_lucide_react11.ChevronRight, { className: "ml-auto h-4 w-4" })
-));
-MenubarSubTrigger.displayName = MenubarPrimitive.SubTrigger?.displayName || "MenubarSubTrigger";
-var MenubarSubContent = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.SubContent,
-  {
-    ref,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-));
-MenubarSubContent.displayName = MenubarPrimitive.SubContent?.displayName || "MenubarSubContent";
-var MenubarContent = React33.forwardRef(
-  ({ className, align = "start", alignOffset = -4, sideOffset = 8, ...props }, ref) => /* @__PURE__ */ React33.createElement(MenubarPrimitive.Portal, null, /* @__PURE__ */ React33.createElement(
-    MenubarPrimitive.Content,
-    {
+var Menubar = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.Root,
+    __spreadValues({
       ref,
-      align,
-      alignOffset,
-      sideOffset,
       className: cn(
-        "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        "flex h-10 items-center space-x-1 rounded-md border bg-background p-1",
+        className
+      )
+    }, props)
+  );
+});
+var _a51;
+Menubar.displayName = ((_a51 = MenubarPrimitive.Root) == null ? void 0 : _a51.displayName) || "Menubar";
+var MenubarTrigger = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.Trigger,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        className
+      )
+    }, props)
+  );
+});
+var _a52;
+MenubarTrigger.displayName = ((_a52 = MenubarPrimitive.Trigger) == null ? void 0 : _a52.displayName) || "MenubarTrigger";
+var MenubarSubTrigger = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset, children } = _b, props = __objRest(_b, ["className", "inset", "children"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.SubTrigger,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        inset && "pl-8",
+        className
+      )
+    }, props),
+    children,
+    /* @__PURE__ */ React33.createElement(import_lucide_react11.ChevronRight, { className: "ml-auto h-4 w-4" })
+  );
+});
+var _a53;
+MenubarSubTrigger.displayName = ((_a53 = MenubarPrimitive.SubTrigger) == null ? void 0 : _a53.displayName) || "MenubarSubTrigger";
+var MenubarSubContent = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.SubContent,
+    __spreadValues({
+      ref,
+      className: cn(
+        "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  );
+});
+var _a54;
+MenubarSubContent.displayName = ((_a54 = MenubarPrimitive.SubContent) == null ? void 0 : _a54.displayName) || "MenubarSubContent";
+var MenubarContent = React33.forwardRef(
+  (_a88, ref) => {
+    var _b = _a88, { className, align = "start", alignOffset = -4, sideOffset = 8 } = _b, props = __objRest(_b, ["className", "align", "alignOffset", "sideOffset"]);
+    return /* @__PURE__ */ React33.createElement(MenubarPrimitive.Portal, null, /* @__PURE__ */ React33.createElement(
+      MenubarPrimitive.Content,
+      __spreadValues({
+        ref,
+        align,
+        alignOffset,
+        sideOffset,
+        className: cn(
+          "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          className
+        )
+      }, props)
+    ));
+  }
+);
+var _a55;
+MenubarContent.displayName = ((_a55 = MenubarPrimitive.Content) == null ? void 0 : _a55.displayName) || "MenubarContent";
+var MenubarItem = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset } = _b, props = __objRest(_b, ["className", "inset"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.Item,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        inset && "pl-8",
+        className
+      )
+    }, props)
+  );
+});
+var _a56;
+MenubarItem.displayName = ((_a56 = MenubarPrimitive.Item) == null ? void 0 : _a56.displayName) || "MenubarItem";
+var MenubarCheckboxItem = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children, checked } = _b, props = __objRest(_b, ["className", "children", "checked"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.CheckboxItem,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className
       ),
-      ...props
-    }
-  ))
-);
-MenubarContent.displayName = MenubarPrimitive.Content?.displayName || "MenubarContent";
-var MenubarItem = React33.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.Item,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-MenubarItem.displayName = MenubarPrimitive.Item?.displayName || "MenubarItem";
-var MenubarCheckboxItem = React33.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.CheckboxItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    checked,
-    ...props
-  },
-  /* @__PURE__ */ React33.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React33.createElement(MenubarPrimitive.ItemIndicator, null, /* @__PURE__ */ React33.createElement(import_lucide_react11.Check, { className: "h-4 w-4" }))),
-  children
-));
-MenubarCheckboxItem.displayName = MenubarPrimitive.CheckboxItem?.displayName || "MenubarCheckboxItem";
-var MenubarRadioItem = React33.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.RadioItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    value: "",
-    ...props
-  },
-  /* @__PURE__ */ React33.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React33.createElement(MenubarPrimitive.ItemIndicator, null, /* @__PURE__ */ React33.createElement(import_lucide_react11.Circle, { className: "h-2 w-2 fill-current" }))),
-  children
-));
-MenubarRadioItem.displayName = MenubarPrimitive.RadioItem?.displayName || "MenubarRadioItem";
-var MenubarLabel = React33.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.Label,
-  {
-    ref,
-    className: cn(
-      "px-2 py-1.5 text-sm font-semibold",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-MenubarLabel.displayName = MenubarPrimitive.Label?.displayName || "MenubarLabel";
-var MenubarSeparator = React33.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React33.createElement(
-  MenubarPrimitive.Separator,
-  {
-    ref,
-    className: cn("-mx-1 my-1 h-px bg-muted", className),
-    ...props
-  }
-));
-MenubarSeparator.displayName = MenubarPrimitive.Separator?.displayName || "MenubarSeparator";
-var MenubarShortcut = ({
-  className,
-  ...props
-}) => {
+      checked
+    }, props),
+    /* @__PURE__ */ React33.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React33.createElement(MenubarPrimitive.ItemIndicator, null, /* @__PURE__ */ React33.createElement(import_lucide_react11.Check, { className: "h-4 w-4" }))),
+    children
+  );
+});
+var _a57;
+MenubarCheckboxItem.displayName = ((_a57 = MenubarPrimitive.CheckboxItem) == null ? void 0 : _a57.displayName) || "MenubarCheckboxItem";
+var MenubarRadioItem = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.RadioItem,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      ),
+      value: ""
+    }, props),
+    /* @__PURE__ */ React33.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React33.createElement(MenubarPrimitive.ItemIndicator, null, /* @__PURE__ */ React33.createElement(import_lucide_react11.Circle, { className: "h-2 w-2 fill-current" }))),
+    children
+  );
+});
+var _a58;
+MenubarRadioItem.displayName = ((_a58 = MenubarPrimitive.RadioItem) == null ? void 0 : _a58.displayName) || "MenubarRadioItem";
+var MenubarLabel = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset } = _b, props = __objRest(_b, ["className", "inset"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.Label,
+    __spreadValues({
+      ref,
+      className: cn(
+        "px-2 py-1.5 text-sm font-semibold",
+        inset && "pl-8",
+        className
+      )
+    }, props)
+  );
+});
+var _a59;
+MenubarLabel.displayName = ((_a59 = MenubarPrimitive.Label) == null ? void 0 : _a59.displayName) || "MenubarLabel";
+var MenubarSeparator = React33.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React33.createElement(
+    MenubarPrimitive.Separator,
+    __spreadValues({
+      ref,
+      className: cn("-mx-1 my-1 h-px bg-muted", className)
+    }, props)
+  );
+});
+var _a60;
+MenubarSeparator.displayName = ((_a60 = MenubarPrimitive.Separator) == null ? void 0 : _a60.displayName) || "MenubarSeparator";
+var MenubarShortcut = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
   return /* @__PURE__ */ React33.createElement(
     "span",
-    {
+    __spreadValues({
       className: cn(
         "ml-auto text-xs tracking-widest text-muted-foreground",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 };
 MenubarShortcut.displayname = "MenubarShortcut";
@@ -2626,198 +2930,240 @@ MenubarShortcut.displayname = "MenubarShortcut";
 // src/components/ui/slider.tsx
 var React34 = __toESM(require("react"));
 var SliderPrimitive = __toESM(require("@radix-ui/react-slider"));
-var Slider = React34.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React34.createElement(
-  SliderPrimitive.Root,
-  {
-    ref,
-    className: cn(
-      "relative flex w-full touch-none select-none items-center",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React34.createElement(SliderPrimitive.Track, { className: "relative h-2 w-full grow overflow-hidden rounded-full bg-secondary" }, /* @__PURE__ */ React34.createElement(SliderPrimitive.Range, { className: "absolute h-full bg-primary" })),
-  /* @__PURE__ */ React34.createElement(SliderPrimitive.Thumb, { className: "block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" })
-));
-Slider.displayName = SliderPrimitive.Root?.displayName || "Slider";
+var Slider = React34.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React34.createElement(
+    SliderPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex w-full touch-none select-none items-center",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React34.createElement(SliderPrimitive.Track, { className: "relative h-2 w-full grow overflow-hidden rounded-full bg-secondary" }, /* @__PURE__ */ React34.createElement(SliderPrimitive.Range, { className: "absolute h-full bg-primary" })),
+    /* @__PURE__ */ React34.createElement(SliderPrimitive.Thumb, { className: "block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" })
+  );
+});
+var _a61;
+Slider.displayName = ((_a61 = SliderPrimitive.Root) == null ? void 0 : _a61.displayName) || "Slider";
 
 // src/components/ui/breadcrumb.tsx
 var React35 = __toESM(require("react"));
 var import_react_slot4 = require("@radix-ui/react-slot");
 var import_lucide_react12 = require("lucide-react");
-var Breadcrumb = React35.forwardRef(({ ...props }, ref) => /* @__PURE__ */ React35.createElement("nav", { ref, "aria-label": "breadcrumb", ...props }));
+var Breadcrumb = React35.forwardRef((_a88, ref) => {
+  var props = __objRest(_a88, []);
+  return /* @__PURE__ */ React35.createElement("nav", __spreadValues({ ref, "aria-label": "breadcrumb" }, props));
+});
 Breadcrumb.displayName = "Breadcrumb";
-var BreadcrumbList = React35.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React35.createElement(
-  "ol",
-  {
-    ref,
-    className: cn(
-      "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
-      className
-    ),
-    ...props
-  }
-));
+var BreadcrumbList = React35.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React35.createElement(
+    "ol",
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
+        className
+      )
+    }, props)
+  );
+});
 BreadcrumbList.displayName = "BreadcrumbList";
-var BreadcrumbItem = React35.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React35.createElement(
-  "li",
-  {
-    ref,
-    className: cn("inline-flex items-center gap-1.5", className),
-    ...props
-  }
-));
+var BreadcrumbItem = React35.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React35.createElement(
+    "li",
+    __spreadValues({
+      ref,
+      className: cn("inline-flex items-center gap-1.5", className)
+    }, props)
+  );
+});
 BreadcrumbItem.displayName = "BreadcrumbItem";
-var BreadcrumbLink = React35.forwardRef(({ asChild, className, ...props }, ref) => {
+var BreadcrumbLink = React35.forwardRef((_a88, ref) => {
+  var _b = _a88, { asChild, className } = _b, props = __objRest(_b, ["asChild", "className"]);
   const Comp = asChild ? import_react_slot4.Slot : "a";
   return /* @__PURE__ */ React35.createElement(
     Comp,
-    {
+    __spreadValues({
       ref,
-      className: cn("transition-colors hover:text-foreground", className),
-      ...props
-    }
+      className: cn("transition-colors hover:text-foreground", className)
+    }, props)
   );
 });
 BreadcrumbLink.displayName = "BreadcrumbLink";
-var BreadcrumbPage = React35.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React35.createElement(
-  "span",
-  {
-    ref,
-    role: "link",
-    "aria-disabled": "true",
-    "aria-current": "page",
-    className: cn("font-normal text-foreground", className),
-    ...props
-  }
-));
+var BreadcrumbPage = React35.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React35.createElement(
+    "span",
+    __spreadValues({
+      ref,
+      role: "link",
+      "aria-disabled": "true",
+      "aria-current": "page",
+      className: cn("font-normal text-foreground", className)
+    }, props)
+  );
+});
 BreadcrumbPage.displayName = "BreadcrumbPage";
-var BreadcrumbSeparator = ({
-  children,
-  className,
-  ...props
-}) => /* @__PURE__ */ React35.createElement(
-  "li",
-  {
-    role: "presentation",
-    "aria-hidden": "true",
-    className: cn("[&>svg]:size-3.5", className),
-    ...props
-  },
-  children ?? /* @__PURE__ */ React35.createElement(import_lucide_react12.ChevronRight, null)
-);
+var BreadcrumbSeparator = (_a88) => {
+  var _b = _a88, {
+    children,
+    className
+  } = _b, props = __objRest(_b, [
+    "children",
+    "className"
+  ]);
+  return /* @__PURE__ */ React35.createElement(
+    "li",
+    __spreadValues({
+      role: "presentation",
+      "aria-hidden": "true",
+      className: cn("[&>svg]:size-3.5", className)
+    }, props),
+    children != null ? children : /* @__PURE__ */ React35.createElement(import_lucide_react12.ChevronRight, null)
+  );
+};
 BreadcrumbSeparator.displayName = "BreadcrumbSeparator";
-var BreadcrumbEllipsis = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React35.createElement(
-  "span",
-  {
-    role: "presentation",
-    "aria-hidden": "true",
-    className: cn("flex h-9 w-9 items-center justify-center", className),
-    ...props
-  },
-  /* @__PURE__ */ React35.createElement(import_lucide_react12.MoreHorizontal, { className: "h-4 w-4" }),
-  /* @__PURE__ */ React35.createElement("span", { className: "sr-only" }, "More")
-);
+var BreadcrumbEllipsis = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React35.createElement(
+    "span",
+    __spreadValues({
+      role: "presentation",
+      "aria-hidden": "true",
+      className: cn("flex h-9 w-9 items-center justify-center", className)
+    }, props),
+    /* @__PURE__ */ React35.createElement(import_lucide_react12.MoreHorizontal, { className: "h-4 w-4" }),
+    /* @__PURE__ */ React35.createElement("span", { className: "sr-only" }, "More")
+  );
+};
 BreadcrumbEllipsis.displayName = "BreadcrumbEllipsis";
 
 // src/components/ui/command.tsx
 var React36 = __toESM(require("react"));
 var import_cmdk = require("cmdk");
 var import_lucide_react13 = require("lucide-react");
-var Command = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command,
-  {
-    ref,
-    className: cn(
-      "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
-      className
-    ),
-    ...props
-  }
-));
-Command.displayName = import_cmdk.Command?.displayName || "Command";
-var CommandDialog = ({ children, ...props }) => {
-  return /* @__PURE__ */ React36.createElement(Dialog, { ...props }, /* @__PURE__ */ React36.createElement(DialogContent, { className: "overflow-hidden p-0 shadow-lg" }, /* @__PURE__ */ React36.createElement(Command, { className: "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5" }, children)));
+var Command = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
+        className
+      )
+    }, props)
+  );
+});
+var _a62;
+Command.displayName = ((_a62 = import_cmdk.Command) == null ? void 0 : _a62.displayName) || "Command";
+var CommandDialog = (_a88) => {
+  var _b = _a88, { children } = _b, props = __objRest(_b, ["children"]);
+  return /* @__PURE__ */ React36.createElement(Dialog, __spreadValues({}, props), /* @__PURE__ */ React36.createElement(DialogContent, { className: "overflow-hidden p-0 shadow-lg" }, /* @__PURE__ */ React36.createElement(Command, { className: "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5" }, children)));
 };
-var CommandInput = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement("div", { className: "flex items-center border-b px-3", "cmdk-input-wrapper": "" }, /* @__PURE__ */ React36.createElement(import_lucide_react13.Search, { className: "mr-2 h-4 w-4 shrink-0 opacity-50" }), /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command.Input,
-  {
-    ref,
-    className: cn(
-      "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-      className
-    ),
-    ...props
-  }
-)));
-CommandInput.displayName = import_cmdk.Command.Input?.displayName || "CommandInput";
-var CommandList = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command.List,
-  {
-    ref,
-    className: cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className),
-    ...props
-  }
-));
-CommandList.displayName = import_cmdk.Command.List?.displayName || "CommandList";
-var CommandEmpty = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command.Empty,
-  {
-    ref,
-    className: cn("py-6 text-center text-sm", className),
-    ...props
-  }
-));
-CommandEmpty.displayName = import_cmdk.Command.Empty?.displayName || "CommandEmpty";
-var CommandGroup = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command.Group,
-  {
-    ref,
-    className: cn(
-      "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
-      className
-    ),
-    ...props
-  }
-));
-CommandGroup.displayName = import_cmdk.Command.Group?.displayName || "CommandGroup";
-var CommandSeparator = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command.Separator,
-  {
-    ref,
-    className: cn("-mx-1 h-px bg-border", className),
-    ...props
-  }
-));
-CommandSeparator.displayName = import_cmdk.Command.Separator?.displayName || "CommandSeparator";
-var CommandItem = React36.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React36.createElement(
-  import_cmdk.Command.Item,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    ...props
-  }
-));
-CommandItem.displayName = import_cmdk.Command.Item?.displayName || "CommandItem";
-var CommandShortcut = ({
-  className,
-  ...props
-}) => {
+var CommandInput = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement("div", { className: "flex items-center border-b px-3", "cmdk-input-wrapper": "" }, /* @__PURE__ */ React36.createElement(import_lucide_react13.Search, { className: "mr-2 h-4 w-4 shrink-0 opacity-50" }), /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command.Input,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )
+    }, props)
+  ));
+});
+var _a63;
+CommandInput.displayName = ((_a63 = import_cmdk.Command.Input) == null ? void 0 : _a63.displayName) || "CommandInput";
+var CommandList = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command.List,
+    __spreadValues({
+      ref,
+      className: cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)
+    }, props)
+  );
+});
+var _a64;
+CommandList.displayName = ((_a64 = import_cmdk.Command.List) == null ? void 0 : _a64.displayName) || "CommandList";
+var CommandEmpty = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command.Empty,
+    __spreadValues({
+      ref,
+      className: cn("py-6 text-center text-sm", className)
+    }, props)
+  );
+});
+var _a65;
+CommandEmpty.displayName = ((_a65 = import_cmdk.Command.Empty) == null ? void 0 : _a65.displayName) || "CommandEmpty";
+var CommandGroup = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command.Group,
+    __spreadValues({
+      ref,
+      className: cn(
+        "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
+        className
+      )
+    }, props)
+  );
+});
+var _a66;
+CommandGroup.displayName = ((_a66 = import_cmdk.Command.Group) == null ? void 0 : _a66.displayName) || "CommandGroup";
+var CommandSeparator = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command.Separator,
+    __spreadValues({
+      ref,
+      className: cn("-mx-1 h-px bg-border", className)
+    }, props)
+  );
+});
+var _a67;
+CommandSeparator.displayName = ((_a67 = import_cmdk.Command.Separator) == null ? void 0 : _a67.displayName) || "CommandSeparator";
+var CommandItem = React36.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React36.createElement(
+    import_cmdk.Command.Item,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      )
+    }, props)
+  );
+});
+var _a68;
+CommandItem.displayName = ((_a68 = import_cmdk.Command.Item) == null ? void 0 : _a68.displayName) || "CommandItem";
+var CommandShortcut = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
   return /* @__PURE__ */ React36.createElement(
     "span",
-    {
+    __spreadValues({
       className: cn(
         "ml-auto text-xs tracking-widest text-muted-foreground",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 };
 CommandShortcut.displayName = "CommandShortcut";
@@ -2827,202 +3173,242 @@ var React37 = __toESM(require("react"));
 var HoverCardPrimitive = __toESM(require("@radix-ui/react-hover-card"));
 var HoverCard = HoverCardPrimitive.Root;
 var HoverCardTrigger = HoverCardPrimitive.Trigger;
-var HoverCardContent = React37.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ React37.createElement(
-  HoverCardPrimitive.Content,
-  {
-    ref,
-    align,
-    sideOffset,
-    className: cn(
-      "z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-));
-HoverCardContent.displayName = HoverCardPrimitive.Content?.displayName || "HoverCardContent";
+var HoverCardContent = React37.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, align = "center", sideOffset = 4 } = _b, props = __objRest(_b, ["className", "align", "sideOffset"]);
+  return /* @__PURE__ */ React37.createElement(
+    HoverCardPrimitive.Content,
+    __spreadValues({
+      ref,
+      align,
+      sideOffset,
+      className: cn(
+        "z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  );
+});
+var _a69;
+HoverCardContent.displayName = ((_a69 = HoverCardPrimitive.Content) == null ? void 0 : _a69.displayName) || "HoverCardContent";
 
 // src/components/ui/navigation-menu.tsx
 var React38 = __toESM(require("react"));
 var NavigationMenuPrimitive = __toESM(require("@radix-ui/react-navigation-menu"));
 var import_class_variance_authority9 = require("class-variance-authority");
 var import_lucide_react14 = require("lucide-react");
-var NavigationMenu = React38.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React38.createElement(
-  NavigationMenuPrimitive.Root,
-  {
-    ref,
-    className: cn(
-      "relative z-10 flex max-w-max flex-1 items-center justify-center",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React38.createElement(NavigationMenuViewport, null)
-));
-NavigationMenu.displayName = NavigationMenuPrimitive.Root?.displayName || "NavigationMenu";
-var NavigationMenuList = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement(
-  NavigationMenuPrimitive.List,
-  {
-    ref,
-    className: cn(
-      "group flex flex-1 list-none items-center justify-center space-x-1",
-      className
-    ),
-    ...props
-  }
-));
-NavigationMenuList.displayName = NavigationMenuPrimitive.List?.displayName || "NavigationMenuList";
+var NavigationMenu = React38.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React38.createElement(
+    NavigationMenuPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative z-10 flex max-w-max flex-1 items-center justify-center",
+        className
+      )
+    }, props),
+    children,
+    /* @__PURE__ */ React38.createElement(NavigationMenuViewport, null)
+  );
+});
+var _a70;
+NavigationMenu.displayName = ((_a70 = NavigationMenuPrimitive.Root) == null ? void 0 : _a70.displayName) || "NavigationMenu";
+var NavigationMenuList = React38.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React38.createElement(
+    NavigationMenuPrimitive.List,
+    __spreadValues({
+      ref,
+      className: cn(
+        "group flex flex-1 list-none items-center justify-center space-x-1",
+        className
+      )
+    }, props)
+  );
+});
+var _a71;
+NavigationMenuList.displayName = ((_a71 = NavigationMenuPrimitive.List) == null ? void 0 : _a71.displayName) || "NavigationMenuList";
 var NavigationMenuItem = NavigationMenuPrimitive.Item;
 var navigationMenuTriggerStyle = (0, import_class_variance_authority9.cva)(
   "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
 );
-var NavigationMenuTrigger = React38.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React38.createElement(
-  NavigationMenuPrimitive.Trigger,
-  {
-    ref,
-    className: cn(navigationMenuTriggerStyle(), "group", className),
-    ...props
-  },
-  children,
-  " ",
-  /* @__PURE__ */ React38.createElement(
-    import_lucide_react14.ChevronDown,
-    {
-      className: "relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180",
-      "aria-hidden": "true"
-    }
-  )
-));
-NavigationMenuTrigger.displayName = NavigationMenuPrimitive.Trigger?.displayName || "NavigationMenuTrigger";
-var NavigationMenuContent = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement(
-  NavigationMenuPrimitive.Content,
-  {
-    ref,
-    className: cn(
-      "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
-      className
-    ),
-    ...props
-  }
-));
-NavigationMenuContent.displayName = NavigationMenuPrimitive.Content?.displayName || "NavigationMenuContent";
+var NavigationMenuTrigger = React38.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React38.createElement(
+    NavigationMenuPrimitive.Trigger,
+    __spreadValues({
+      ref,
+      className: cn(navigationMenuTriggerStyle(), "group", className)
+    }, props),
+    children,
+    " ",
+    /* @__PURE__ */ React38.createElement(
+      import_lucide_react14.ChevronDown,
+      {
+        className: "relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180",
+        "aria-hidden": "true"
+      }
+    )
+  );
+});
+var _a72;
+NavigationMenuTrigger.displayName = ((_a72 = NavigationMenuPrimitive.Trigger) == null ? void 0 : _a72.displayName) || "NavigationMenuTrigger";
+var NavigationMenuContent = React38.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React38.createElement(
+    NavigationMenuPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
+        className
+      )
+    }, props)
+  );
+});
+var _a73;
+NavigationMenuContent.displayName = ((_a73 = NavigationMenuPrimitive.Content) == null ? void 0 : _a73.displayName) || "NavigationMenuContent";
 var NavigationMenuLink = NavigationMenuPrimitive.Link;
-var NavigationMenuViewport = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement("div", { className: cn("absolute left-0 top-full flex justify-center") }, /* @__PURE__ */ React38.createElement(
-  NavigationMenuPrimitive.Viewport,
-  {
-    className: cn(
-      "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
-      className
-    ),
-    ref,
-    ...props
-  }
-)));
+var NavigationMenuViewport = React38.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React38.createElement("div", { className: cn("absolute left-0 top-full flex justify-center") }, /* @__PURE__ */ React38.createElement(
+    NavigationMenuPrimitive.Viewport,
+    __spreadValues({
+      className: cn(
+        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
+        className
+      ),
+      ref
+    }, props)
+  ));
+});
 NavigationMenuViewport.displayName = NavigationMenuPrimitive.Viewport.displayName;
-var NavigationMenuIndicator = React38.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React38.createElement(
-  NavigationMenuPrimitive.Indicator,
-  {
-    ref,
-    className: cn(
-      "top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React38.createElement("div", { className: "relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" })
-));
+var NavigationMenuIndicator = React38.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React38.createElement(
+    NavigationMenuPrimitive.Indicator,
+    __spreadValues({
+      ref,
+      className: cn(
+        "top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React38.createElement("div", { className: "relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" })
+  );
+});
 NavigationMenuIndicator.displayName = NavigationMenuPrimitive.Indicator.displayName;
 
 // src/components/ui/pagination.tsx
 var React39 = __toESM(require("react"));
 var import_lucide_react15 = require("lucide-react");
-var Pagination = ({ className, ...props }) => /* @__PURE__ */ React39.createElement(
-  "nav",
-  {
-    role: "navigation",
-    "aria-label": "pagination",
-    className: cn("mx-auto flex w-full justify-center", className),
-    ...props
-  }
-);
+var Pagination = (_a88) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React39.createElement(
+    "nav",
+    __spreadValues({
+      role: "navigation",
+      "aria-label": "pagination",
+      className: cn("mx-auto flex w-full justify-center", className)
+    }, props)
+  );
+};
 Pagination.displayName = "Pagination";
-var PaginationContent = React39.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React39.createElement(
-  "ul",
-  {
-    ref,
-    className: cn("flex flex-row items-center gap-1", className),
-    ...props
-  }
-));
+var PaginationContent = React39.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React39.createElement(
+    "ul",
+    __spreadValues({
+      ref,
+      className: cn("flex flex-row items-center gap-1", className)
+    }, props)
+  );
+});
 PaginationContent.displayName = "PaginationContent";
 var PaginationItem = React39.forwardRef(
-  ({ className, ...props }, ref) => /* @__PURE__ */ React39.createElement("li", { ref, className: cn("", className), ...props })
-);
-PaginationItem.displayName = "PaginationItem";
-var PaginationLink = ({
-  className,
-  isActive,
-  size = "icon",
-  ...props
-}) => /* @__PURE__ */ React39.createElement(
-  "a",
-  {
-    "aria-current": isActive ? "page" : void 0,
-    className: cn(
-      buttonVariants({
-        variant: isActive ? "outline" : "ghost",
-        size
-      }),
-      className
-    ),
-    ...props
+  (_a88, ref) => {
+    var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+    return /* @__PURE__ */ React39.createElement("li", __spreadValues({ ref, className: cn("", className) }, props));
   }
 );
+PaginationItem.displayName = "PaginationItem";
+var PaginationLink = (_a88) => {
+  var _b = _a88, {
+    className,
+    isActive,
+    size = "icon"
+  } = _b, props = __objRest(_b, [
+    "className",
+    "isActive",
+    "size"
+  ]);
+  return /* @__PURE__ */ React39.createElement(
+    "a",
+    __spreadValues({
+      "aria-current": isActive ? "page" : void 0,
+      className: cn(
+        buttonVariants({
+          variant: isActive ? "outline" : "ghost",
+          size
+        }),
+        className
+      )
+    }, props)
+  );
+};
 PaginationLink.displayName = "PaginationLink";
-var PaginationPrevious = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React39.createElement(
-  PaginationLink,
-  {
-    "aria-label": "Go to previous page",
-    size: "default",
-    className: cn("gap-1 pl-2.5", className),
-    ...props
-  },
-  /* @__PURE__ */ React39.createElement(import_lucide_react15.ChevronLeft, { className: "h-4 w-4" }),
-  /* @__PURE__ */ React39.createElement("span", null, "Previous")
-);
+var PaginationPrevious = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React39.createElement(
+    PaginationLink,
+    __spreadValues({
+      "aria-label": "Go to previous page",
+      size: "default",
+      className: cn("gap-1 pl-2.5", className)
+    }, props),
+    /* @__PURE__ */ React39.createElement(import_lucide_react15.ChevronLeft, { className: "h-4 w-4" }),
+    /* @__PURE__ */ React39.createElement("span", null, "Previous")
+  );
+};
 PaginationPrevious.displayName = "PaginationPrevious";
-var PaginationNext = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React39.createElement(
-  PaginationLink,
-  {
-    "aria-label": "Go to next page",
-    size: "default",
-    className: cn("gap-1 pr-2.5", className),
-    ...props
-  },
-  /* @__PURE__ */ React39.createElement("span", null, "Next"),
-  /* @__PURE__ */ React39.createElement(import_lucide_react15.ChevronRight, { className: "h-4 w-4" })
-);
+var PaginationNext = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React39.createElement(
+    PaginationLink,
+    __spreadValues({
+      "aria-label": "Go to next page",
+      size: "default",
+      className: cn("gap-1 pr-2.5", className)
+    }, props),
+    /* @__PURE__ */ React39.createElement("span", null, "Next"),
+    /* @__PURE__ */ React39.createElement(import_lucide_react15.ChevronRight, { className: "h-4 w-4" })
+  );
+};
 PaginationNext.displayName = "PaginationNext";
-var PaginationEllipsis = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React39.createElement(
-  "span",
-  {
-    "aria-hidden": true,
-    className: cn("flex h-9 w-9 items-center justify-center", className),
-    ...props
-  },
-  /* @__PURE__ */ React39.createElement(import_lucide_react15.MoreHorizontal, { className: "h-4 w-4" }),
-  /* @__PURE__ */ React39.createElement("span", { className: "sr-only" }, "More pages")
-);
+var PaginationEllipsis = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React39.createElement(
+    "span",
+    __spreadValues({
+      "aria-hidden": true,
+      className: cn("flex h-9 w-9 items-center justify-center", className)
+    }, props),
+    /* @__PURE__ */ React39.createElement(import_lucide_react15.MoreHorizontal, { className: "h-4 w-4" }),
+    /* @__PURE__ */ React39.createElement("span", { className: "sr-only" }, "More pages")
+  );
+};
 PaginationEllipsis.displayName = "PaginationEllipsis";
 
 // src/components/ui/toggle.tsx
@@ -3049,15 +3435,18 @@ var toggleVariants = (0, import_class_variance_authority10.cva)(
     }
   }
 );
-var Toggle = React40.forwardRef(({ className, variant, size, ...props }, ref) => /* @__PURE__ */ React40.createElement(
-  TogglePrimitive.Root,
-  {
-    ref,
-    className: cn(toggleVariants({ variant, size, className })),
-    ...props
-  }
-));
-Toggle.displayName = TogglePrimitive.Root?.displayName || "Toggle";
+var Toggle = React40.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, variant, size } = _b, props = __objRest(_b, ["className", "variant", "size"]);
+  return /* @__PURE__ */ React40.createElement(
+    TogglePrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn(toggleVariants({ variant, size, className }))
+    }, props)
+  );
+});
+var _a74;
+Toggle.displayName = ((_a74 = TogglePrimitive.Root) == null ? void 0 : _a74.displayName) || "Toggle";
 
 // src/components/ui/toggle-group.tsx
 var React41 = __toESM(require("react"));
@@ -3083,26 +3472,32 @@ var toggleGroupVariants = (0, import_class_variance_authority11.cva)(
     }
   }
 );
-var ToggleGroup = React41.forwardRef(({ className, variant, size, children, ...props }, ref) => /* @__PURE__ */ React41.createElement(
-  ToggleGroupPrimitive.Root,
-  {
-    ref,
-    className: cn("flex items-center justify-center gap-1", className),
-    ...props
-  },
-  children
-));
-ToggleGroup.displayName = ToggleGroupPrimitive.Root?.displayName || "ToggleGroup";
-var ToggleGroupItem = React41.forwardRef(({ className, children, variant, size, ...props }, ref) => /* @__PURE__ */ React41.createElement(
-  ToggleGroupPrimitive.Item,
-  {
-    ref,
-    className: cn(toggleGroupVariants({ variant, size, className })),
-    ...props
-  },
-  children
-));
-ToggleGroupItem.displayName = ToggleGroupPrimitive.Item?.displayName || "ToggleGroupItem";
+var ToggleGroup = React41.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, variant, size, children } = _b, props = __objRest(_b, ["className", "variant", "size", "children"]);
+  return /* @__PURE__ */ React41.createElement(
+    ToggleGroupPrimitive.Root,
+    __spreadValues({
+      ref,
+      className: cn("flex items-center justify-center gap-1", className)
+    }, props),
+    children
+  );
+});
+var _a75;
+ToggleGroup.displayName = ((_a75 = ToggleGroupPrimitive.Root) == null ? void 0 : _a75.displayName) || "ToggleGroup";
+var ToggleGroupItem = React41.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children, variant, size } = _b, props = __objRest(_b, ["className", "children", "variant", "size"]);
+  return /* @__PURE__ */ React41.createElement(
+    ToggleGroupPrimitive.Item,
+    __spreadValues({
+      ref,
+      className: cn(toggleGroupVariants({ variant, size, className }))
+    }, props),
+    children
+  );
+});
+var _a76;
+ToggleGroupItem.displayName = ((_a76 = ToggleGroupPrimitive.Item) == null ? void 0 : _a76.displayName) || "ToggleGroupItem";
 
 // src/components/ui/context-menu.tsx
 var React42 = __toESM(require("react"));
@@ -3114,123 +3509,148 @@ var ContextMenuGroup = ContextMenuPrimitive.Group;
 var ContextMenuPortal = ContextMenuPrimitive.Portal;
 var ContextMenuSub = ContextMenuPrimitive.Sub;
 var ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup;
-var ContextMenuSubTrigger = React42.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.SubTrigger,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  },
-  children,
-  /* @__PURE__ */ React42.createElement(import_lucide_react16.ChevronRight, { className: "ml-auto h-4 w-4" })
-));
-ContextMenuSubTrigger.displayName = ContextMenuPrimitive.SubTrigger?.displayName || "ContextMenuSubTrigger";
-var ContextMenuSubContent = React42.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.SubContent,
-  {
-    ref,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-));
-ContextMenuSubContent.displayName = ContextMenuPrimitive.SubContent?.displayName || "ContextMenuSubContent";
-var ContextMenuContent = React42.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.Portal, null, /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.Content,
-  {
-    ref,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md animate-in fade-in-80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-)));
-ContextMenuContent.displayName = ContextMenuPrimitive.Content?.displayName || "ContextMenuContent";
-var ContextMenuItem = React42.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.Item,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-ContextMenuItem.displayName = ContextMenuPrimitive.Item?.displayName || "ContextMenuItem";
-var ContextMenuCheckboxItem = React42.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.CheckboxItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    checked,
-    ...props
-  },
-  /* @__PURE__ */ React42.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React42.createElement(import_lucide_react16.Check, { className: "h-4 w-4" }))),
-  children
-));
-ContextMenuCheckboxItem.displayName = ContextMenuPrimitive.CheckboxItem?.displayName || "ContextMenuCheckboxItem";
-var ContextMenuRadioItem = React42.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.RadioItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    value: "",
-    ...props
-  },
-  /* @__PURE__ */ React42.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React42.createElement(import_lucide_react16.Circle, { className: "h-2 w-2 fill-current" }))),
-  children
-));
-ContextMenuRadioItem.displayName = ContextMenuPrimitive.RadioItem?.displayName || "ContextMenuRadioItem";
-var ContextMenuLabel = React42.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.Label,
-  {
-    ref,
-    className: cn(
-      "px-2 py-1.5 text-sm font-semibold text-foreground",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-ContextMenuLabel.displayName = ContextMenuPrimitive.Label?.displayName || "ContextMenuLabel";
-var ContextMenuSeparator = React42.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React42.createElement(
-  ContextMenuPrimitive.Separator,
-  {
-    ref,
-    className: cn("-mx-1 my-1 h-px bg-border", className),
-    ...props
-  }
-));
-ContextMenuSeparator.displayName = ContextMenuPrimitive.Separator?.displayName || "ContextMenuSeparator";
-var ContextMenuShortcut = ({
-  className,
-  ...props
-}) => {
+var ContextMenuSubTrigger = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset, children } = _b, props = __objRest(_b, ["className", "inset", "children"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.SubTrigger,
+    __spreadValues({
+      ref,
+      className: cn(
+        "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        inset && "pl-8",
+        className
+      )
+    }, props),
+    children,
+    /* @__PURE__ */ React42.createElement(import_lucide_react16.ChevronRight, { className: "ml-auto h-4 w-4" })
+  );
+});
+var _a77;
+ContextMenuSubTrigger.displayName = ((_a77 = ContextMenuPrimitive.SubTrigger) == null ? void 0 : _a77.displayName) || "ContextMenuSubTrigger";
+var ContextMenuSubContent = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.SubContent,
+    __spreadValues({
+      ref,
+      className: cn(
+        "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  );
+});
+var _a78;
+ContextMenuSubContent.displayName = ((_a78 = ContextMenuPrimitive.SubContent) == null ? void 0 : _a78.displayName) || "ContextMenuSubContent";
+var ContextMenuContent = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.Portal, null, /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md animate-in fade-in-80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        className
+      )
+    }, props)
+  ));
+});
+var _a79;
+ContextMenuContent.displayName = ((_a79 = ContextMenuPrimitive.Content) == null ? void 0 : _a79.displayName) || "ContextMenuContent";
+var ContextMenuItem = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset } = _b, props = __objRest(_b, ["className", "inset"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.Item,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        inset && "pl-8",
+        className
+      )
+    }, props)
+  );
+});
+var _a80;
+ContextMenuItem.displayName = ((_a80 = ContextMenuPrimitive.Item) == null ? void 0 : _a80.displayName) || "ContextMenuItem";
+var ContextMenuCheckboxItem = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children, checked } = _b, props = __objRest(_b, ["className", "children", "checked"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.CheckboxItem,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      ),
+      checked
+    }, props),
+    /* @__PURE__ */ React42.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React42.createElement(import_lucide_react16.Check, { className: "h-4 w-4" }))),
+    children
+  );
+});
+var _a81;
+ContextMenuCheckboxItem.displayName = ((_a81 = ContextMenuPrimitive.CheckboxItem) == null ? void 0 : _a81.displayName) || "ContextMenuCheckboxItem";
+var ContextMenuRadioItem = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.RadioItem,
+    __spreadValues({
+      ref,
+      className: cn(
+        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        className
+      ),
+      value: ""
+    }, props),
+    /* @__PURE__ */ React42.createElement("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }, /* @__PURE__ */ React42.createElement(ContextMenuPrimitive.ItemIndicator, null, /* @__PURE__ */ React42.createElement(import_lucide_react16.Circle, { className: "h-2 w-2 fill-current" }))),
+    children
+  );
+});
+var _a82;
+ContextMenuRadioItem.displayName = ((_a82 = ContextMenuPrimitive.RadioItem) == null ? void 0 : _a82.displayName) || "ContextMenuRadioItem";
+var ContextMenuLabel = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, inset } = _b, props = __objRest(_b, ["className", "inset"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.Label,
+    __spreadValues({
+      ref,
+      className: cn(
+        "px-2 py-1.5 text-sm font-semibold text-foreground",
+        inset && "pl-8",
+        className
+      )
+    }, props)
+  );
+});
+var _a83;
+ContextMenuLabel.displayName = ((_a83 = ContextMenuPrimitive.Label) == null ? void 0 : _a83.displayName) || "ContextMenuLabel";
+var ContextMenuSeparator = React42.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React42.createElement(
+    ContextMenuPrimitive.Separator,
+    __spreadValues({
+      ref,
+      className: cn("-mx-1 my-1 h-px bg-border", className)
+    }, props)
+  );
+});
+var _a84;
+ContextMenuSeparator.displayName = ((_a84 = ContextMenuPrimitive.Separator) == null ? void 0 : _a84.displayName) || "ContextMenuSeparator";
+var ContextMenuShortcut = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
   return /* @__PURE__ */ React42.createElement(
     "span",
-    {
+    __spreadValues({
       className: cn(
         "ml-auto text-xs tracking-widest text-muted-foreground",
         className
-      ),
-      ...props
-    }
+      )
+    }, props)
   );
 };
 ContextMenuShortcut.displayName = "ContextMenuShortcut";
@@ -3254,6 +3674,7 @@ function Combobox({
   className,
   disabled
 }) {
+  var _a88;
   const [open, setOpen] = React43.useState(false);
   return /* @__PURE__ */ React43.createElement(Popover, { open, onOpenChange: setOpen }, /* @__PURE__ */ React43.createElement(PopoverTrigger, { asChild: true }, /* @__PURE__ */ React43.createElement(
     Button,
@@ -3264,14 +3685,14 @@ function Combobox({
       className: cn("w-full justify-between", className),
       disabled
     },
-    value ? options.find((option) => option.value === value)?.label : placeholder,
+    value ? (_a88 = options.find((option) => option.value === value)) == null ? void 0 : _a88.label : placeholder,
     /* @__PURE__ */ React43.createElement(import_lucide_react17.ChevronsUpDown, { className: "ml-2 h-4 w-4 shrink-0 opacity-50" })
   )), /* @__PURE__ */ React43.createElement("div", { className: "w-full p-0" }, /* @__PURE__ */ React43.createElement("div", null, /* @__PURE__ */ React43.createElement("input", { placeholder: searchPlaceholder, className: "w-full p-2 border rounded" }), /* @__PURE__ */ React43.createElement("div", null, /* @__PURE__ */ React43.createElement("div", { className: "p-2 text-sm text-gray-500" }, emptyText), /* @__PURE__ */ React43.createElement("div", null, options.map((option) => /* @__PURE__ */ React43.createElement(
     "div",
     {
       key: option.value,
       onClick: () => {
-        onValueChange?.(option.value === value ? "" : option.value);
+        onValueChange == null ? void 0 : onValueChange(option.value === value ? "" : option.value);
         setOpen(false);
       },
       className: "cursor-pointer p-2 hover:bg-gray-100 flex items-center"
@@ -3292,142 +3713,171 @@ function Combobox({
 // src/components/ui/drawer.tsx
 var React44 = __toESM(require("react"));
 var import_vaul = require("vaul");
-var Drawer = ({
-  shouldScaleBackground = true,
-  ...props
-}) => /* @__PURE__ */ React44.createElement(
-  import_vaul.Drawer.Root,
-  {
-    shouldScaleBackground,
-    ...props
-  }
-);
+var Drawer = (_a88) => {
+  var _b = _a88, {
+    shouldScaleBackground = true
+  } = _b, props = __objRest(_b, [
+    "shouldScaleBackground"
+  ]);
+  return /* @__PURE__ */ React44.createElement(
+    import_vaul.Drawer.Root,
+    __spreadValues({
+      shouldScaleBackground
+    }, props)
+  );
+};
 Drawer.displayName = "Drawer";
 var DrawerTrigger = import_vaul.Drawer.Trigger;
 var DrawerPortal = import_vaul.Drawer.Portal;
 var DrawerClose = import_vaul.Drawer.Close;
-var DrawerOverlay = React44.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React44.createElement(
-  import_vaul.Drawer.Overlay,
-  {
-    ref,
-    className: cn("fixed inset-0 z-50 bg-black/80", className),
-    ...props
-  }
-));
-DrawerOverlay.displayName = import_vaul.Drawer.Overlay?.displayName || "DrawerOverlay";
-var DrawerContent = React44.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ React44.createElement(DrawerPortal, null, /* @__PURE__ */ React44.createElement(DrawerOverlay, null), /* @__PURE__ */ React44.createElement(
-  import_vaul.Drawer.Content,
-  {
-    ref,
-    className: cn(
-      "fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background",
-      className
-    ),
-    ...props
-  },
-  /* @__PURE__ */ React44.createElement("div", { className: "mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" }),
-  children
-)));
+var DrawerOverlay = React44.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React44.createElement(
+    import_vaul.Drawer.Overlay,
+    __spreadValues({
+      ref,
+      className: cn("fixed inset-0 z-50 bg-black/80", className)
+    }, props)
+  );
+});
+var _a85;
+DrawerOverlay.displayName = ((_a85 = import_vaul.Drawer.Overlay) == null ? void 0 : _a85.displayName) || "DrawerOverlay";
+var DrawerContent = React44.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, children } = _b, props = __objRest(_b, ["className", "children"]);
+  return /* @__PURE__ */ React44.createElement(DrawerPortal, null, /* @__PURE__ */ React44.createElement(DrawerOverlay, null), /* @__PURE__ */ React44.createElement(
+    import_vaul.Drawer.Content,
+    __spreadValues({
+      ref,
+      className: cn(
+        "fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background",
+        className
+      )
+    }, props),
+    /* @__PURE__ */ React44.createElement("div", { className: "mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" }),
+    children
+  ));
+});
 DrawerContent.displayName = "DrawerContent";
-var DrawerHeader = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React44.createElement(
-  "div",
-  {
-    className: cn("grid gap-1.5 p-4 text-center sm:text-left", className),
-    ...props
-  }
-);
+var DrawerHeader = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React44.createElement(
+    "div",
+    __spreadValues({
+      className: cn("grid gap-1.5 p-4 text-center sm:text-left", className)
+    }, props)
+  );
+};
 DrawerHeader.displayName = "DrawerHeader";
-var DrawerFooter = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React44.createElement("div", { className: cn("mt-auto flex flex-col gap-2 p-4", className), ...props });
+var DrawerFooter = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React44.createElement("div", __spreadValues({ className: cn("mt-auto flex flex-col gap-2 p-4", className) }, props));
+};
 DrawerFooter.displayName = "DrawerFooter";
-var DrawerTitle = React44.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React44.createElement(
-  import_vaul.Drawer.Title,
-  {
-    ref,
-    className: cn(
-      "text-lg font-semibold leading-none tracking-tight",
-      className
-    ),
-    ...props
-  }
-));
-DrawerTitle.displayName = import_vaul.Drawer.Title?.displayName || "DrawerTitle";
-var DrawerDescription = React44.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React44.createElement(
-  import_vaul.Drawer.Description,
-  {
-    ref,
-    className: cn("text-sm text-muted-foreground", className),
-    ...props
-  }
-));
-DrawerDescription.displayName = import_vaul.Drawer.Description?.displayName || "DrawerDescription";
+var DrawerTitle = React44.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React44.createElement(
+    import_vaul.Drawer.Title,
+    __spreadValues({
+      ref,
+      className: cn(
+        "text-lg font-semibold leading-none tracking-tight",
+        className
+      )
+    }, props)
+  );
+});
+var _a86;
+DrawerTitle.displayName = ((_a86 = import_vaul.Drawer.Title) == null ? void 0 : _a86.displayName) || "DrawerTitle";
+var DrawerDescription = React44.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React44.createElement(
+    import_vaul.Drawer.Description,
+    __spreadValues({
+      ref,
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
+  );
+});
+var _a87;
+DrawerDescription.displayName = ((_a87 = import_vaul.Drawer.Description) == null ? void 0 : _a87.displayName) || "DrawerDescription";
 
 // src/components/ui/resizable.tsx
 var React45 = __toESM(require("react"));
 var import_react_resizable_panels = require("react-resizable-panels");
-var ResizablePanelGroup = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React45.createElement(
-  import_react_resizable_panels.PanelGroup,
-  {
-    className: cn(
-      "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
-      className
-    ),
-    ...props
-  }
-);
+var ResizablePanelGroup = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React45.createElement(
+    import_react_resizable_panels.PanelGroup,
+    __spreadValues({
+      className: cn(
+        "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
+        className
+      )
+    }, props)
+  );
+};
 var ResizablePanel = import_react_resizable_panels.Panel;
-var ResizableHandle = ({
-  withHandle,
-  className,
-  ...props
-}) => /* @__PURE__ */ React45.createElement(
-  import_react_resizable_panels.PanelResizeHandle,
-  {
-    className: cn(
-      "relative flex w-px items-center justify-center bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:-translate-y-1/2 data-[panel-group-direction=vertical]:after:translate-x-0 [&[data-panel-group-direction=vertical]>div]:rotate-90",
-      className
-    ),
-    ...props
-  },
-  withHandle && /* @__PURE__ */ React45.createElement("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border bg-border" }, /* @__PURE__ */ React45.createElement(
-    "svg",
-    {
-      width: "15",
-      height: "15",
-      viewBox: "0 0 15 15",
-      fill: "none",
-      xmlns: "http://www.w3.org/2000/svg",
-      className: "h-2.5 w-2.5"
-    },
-    /* @__PURE__ */ React45.createElement(
-      "path",
+var ResizableHandle = (_a88) => {
+  var _b = _a88, {
+    withHandle,
+    className
+  } = _b, props = __objRest(_b, [
+    "withHandle",
+    "className"
+  ]);
+  return /* @__PURE__ */ React45.createElement(
+    import_react_resizable_panels.PanelResizeHandle,
+    __spreadValues({
+      className: cn(
+        "relative flex w-px items-center justify-center bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:-translate-y-1/2 data-[panel-group-direction=vertical]:after:translate-x-0 [&[data-panel-group-direction=vertical]>div]:rotate-90",
+        className
+      )
+    }, props),
+    withHandle && /* @__PURE__ */ React45.createElement("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border bg-border" }, /* @__PURE__ */ React45.createElement(
+      "svg",
       {
-        d: "M5.5 4.625C6.12132 4.625 6.625 4.12132 6.625 3.5C6.625 2.87868 6.12132 2.375 5.5 2.375C4.87868 2.375 4.375 2.87868 4.375 3.5C4.375 4.12132 4.87868 4.625 5.5 4.625ZM9.5 4.625C10.1213 4.625 10.625 4.12132 10.625 3.5C10.625 2.87868 10.1213 2.375 9.5 2.375C8.87868 2.375 8.375 2.87868 8.375 3.5C8.375 4.12132 8.87868 4.625 9.5 4.625ZM5.5 8.125C6.12132 8.125 6.625 7.62132 6.625 7C6.625 6.37868 6.12132 5.875 5.5 5.875C4.87868 5.875 4.375 6.37868 4.375 7C4.375 7.62132 4.87868 8.125 5.5 8.125ZM9.5 8.125C10.1213 8.125 10.625 7.62132 10.625 7C10.625 6.37868 10.1213 5.875 9.5 5.875C8.87868 5.875 8.375 6.37868 8.375 7C8.375 7.62132 8.87868 8.125 9.5 8.125ZM5.5 11.625C6.12132 11.625 6.625 11.1213 6.625 10.5C6.625 9.87868 6.12132 9.375 5.5 9.375C4.87868 9.375 4.375 9.87868 4.375 10.5C4.375 11.1213 4.87868 11.625 5.5 11.625ZM9.5 11.625C10.1213 11.625 10.625 11.1213 10.625 10.5C10.625 9.87868 10.1213 9.375 9.5 9.375C8.87868 9.375 8.375 9.87868 8.375 10.5C8.375 11.1213 8.87868 11.625 9.5 11.625Z",
-        fill: "currentColor",
-        fillRule: "evenodd",
-        clipRule: "evenodd"
-      }
-    )
-  ))
-);
+        width: "15",
+        height: "15",
+        viewBox: "0 0 15 15",
+        fill: "none",
+        xmlns: "http://www.w3.org/2000/svg",
+        className: "h-2.5 w-2.5"
+      },
+      /* @__PURE__ */ React45.createElement(
+        "path",
+        {
+          d: "M5.5 4.625C6.12132 4.625 6.625 4.12132 6.625 3.5C6.625 2.87868 6.12132 2.375 5.5 2.375C4.87868 2.375 4.375 2.87868 4.375 3.5C4.375 4.12132 4.87868 4.625 5.5 4.625ZM9.5 4.625C10.1213 4.625 10.625 4.12132 10.625 3.5C10.625 2.87868 10.1213 2.375 9.5 2.375C8.87868 2.375 8.375 2.87868 8.375 3.5C8.375 4.12132 8.87868 4.625 9.5 4.625ZM5.5 8.125C6.12132 8.125 6.625 7.62132 6.625 7C6.625 6.37868 6.12132 5.875 5.5 5.875C4.87868 5.875 4.375 6.37868 4.375 7C4.375 7.62132 4.87868 8.125 5.5 8.125ZM9.5 8.125C10.1213 8.125 10.625 7.62132 10.625 7C10.625 6.37868 10.1213 5.875 9.5 5.875C8.87868 5.875 8.375 6.37868 8.375 7C8.375 7.62132 8.87868 8.125 9.5 8.125ZM5.5 11.625C6.12132 11.625 6.625 11.1213 6.625 10.5C6.625 9.87868 6.12132 9.375 5.5 9.375C4.87868 9.375 4.375 9.87868 4.375 10.5C4.375 11.1213 4.87868 11.625 5.5 11.625ZM9.5 11.625C10.1213 11.625 10.625 11.1213 10.625 10.5C10.625 9.87868 10.1213 9.375 9.5 9.375C8.87868 9.375 8.375 9.87868 8.375 10.5C8.375 11.1213 8.87868 11.625 9.5 11.625Z",
+          fill: "currentColor",
+          fillRule: "evenodd",
+          clipRule: "evenodd"
+        }
+      )
+    ))
+  );
+};
 
 // src/components/ui/sonner.tsx
 var React46 = __toESM(require("react"));
 var import_next_themes = require("next-themes");
 var import_sonner = require("sonner");
-var Toaster2 = ({ ...props }) => {
+var Toaster2 = (_a88) => {
+  var props = __objRest(_a88, []);
   const { theme = "system" } = (0, import_next_themes.useTheme)();
   return /* @__PURE__ */ React46.createElement(
     import_sonner.Toaster,
-    {
+    __spreadValues({
       theme,
       className: "toaster group",
       toastOptions: {
@@ -3437,137 +3887,174 @@ var Toaster2 = ({ ...props }) => {
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
           cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground"
         }
-      },
-      ...props
-    }
+      }
+    }, props)
   );
 };
 
 // src/components/ui/typography.tsx
 var React47 = __toESM(require("react"));
-var TypographyH1 = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "h1",
-  {
-    className: cn(
-      "scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
-      className
-    ),
-    ...props
-  }
-);
-var TypographyH2 = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "h2",
-  {
-    className: cn(
-      "scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0",
-      className
-    ),
-    ...props
-  }
-);
-var TypographyH3 = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "h3",
-  {
-    className: cn(
-      "scroll-m-20 text-2xl font-semibold tracking-tight",
-      className
-    ),
-    ...props
-  }
-);
-var TypographyH4 = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "h4",
-  {
-    className: cn(
-      "scroll-m-20 text-xl font-semibold tracking-tight",
-      className
-    ),
-    ...props
-  }
-);
-var TypographyP = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "p",
-  {
-    className: cn("leading-7 [&:not(:first-child)]:mt-6", className),
-    ...props
-  }
-);
-var TypographyBlockquote = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "blockquote",
-  {
-    className: cn("mt-6 border-l-2 pl-6 italic", className),
-    ...props
-  }
-);
-var TypographyList = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement("ul", { className: cn("my-6 ml-6 list-disc [&>li]:mt-2", className), ...props });
-var TypographyInlineCode = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "code",
-  {
-    className: cn(
-      "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
-      className
-    ),
-    ...props
-  }
-);
-var TypographyLead = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "p",
-  {
-    className: cn("text-xl text-muted-foreground", className),
-    ...props
-  }
-);
-var TypographyLarge = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement("div", { className: cn("text-lg font-semibold", className), ...props });
-var TypographySmall = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "small",
-  {
-    className: cn("text-sm font-medium leading-none", className),
-    ...props
-  }
-);
-var TypographyMuted = ({
-  className,
-  ...props
-}) => /* @__PURE__ */ React47.createElement(
-  "p",
-  {
-    className: cn("text-sm text-muted-foreground", className),
-    ...props
-  }
-);
+var TypographyH1 = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "h1",
+    __spreadValues({
+      className: cn(
+        "scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
+        className
+      )
+    }, props)
+  );
+};
+var TypographyH2 = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "h2",
+    __spreadValues({
+      className: cn(
+        "scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0",
+        className
+      )
+    }, props)
+  );
+};
+var TypographyH3 = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "h3",
+    __spreadValues({
+      className: cn(
+        "scroll-m-20 text-2xl font-semibold tracking-tight",
+        className
+      )
+    }, props)
+  );
+};
+var TypographyH4 = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "h4",
+    __spreadValues({
+      className: cn(
+        "scroll-m-20 text-xl font-semibold tracking-tight",
+        className
+      )
+    }, props)
+  );
+};
+var TypographyP = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "p",
+    __spreadValues({
+      className: cn("leading-7 [&:not(:first-child)]:mt-6", className)
+    }, props)
+  );
+};
+var TypographyBlockquote = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "blockquote",
+    __spreadValues({
+      className: cn("mt-6 border-l-2 pl-6 italic", className)
+    }, props)
+  );
+};
+var TypographyList = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement("ul", __spreadValues({ className: cn("my-6 ml-6 list-disc [&>li]:mt-2", className) }, props));
+};
+var TypographyInlineCode = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "code",
+    __spreadValues({
+      className: cn(
+        "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+        className
+      )
+    }, props)
+  );
+};
+var TypographyLead = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "p",
+    __spreadValues({
+      className: cn("text-xl text-muted-foreground", className)
+    }, props)
+  );
+};
+var TypographyLarge = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement("div", __spreadValues({ className: cn("text-lg font-semibold", className) }, props));
+};
+var TypographySmall = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "small",
+    __spreadValues({
+      className: cn("text-sm font-medium leading-none", className)
+    }, props)
+  );
+};
+var TypographyMuted = (_a88) => {
+  var _b = _a88, {
+    className
+  } = _b, props = __objRest(_b, [
+    "className"
+  ]);
+  return /* @__PURE__ */ React47.createElement(
+    "p",
+    __spreadValues({
+      className: cn("text-sm text-muted-foreground", className)
+    }, props)
+  );
+};
 
 // src/components/ui/component-showcase.tsx
 var React48 = __toESM(require("react"));
@@ -3632,16 +4119,16 @@ var buttonVariants2 = (0, import_class_variance_authority12.cva)(
   }
 );
 var EnhancedButton = React49.forwardRef(
-  ({ className, variant, size, asChild = false, loading = false, leftIcon, rightIcon, children, disabled, ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { className, variant, size, asChild = false, loading = false, leftIcon, rightIcon, children, disabled } = _b, props = __objRest(_b, ["className", "variant", "size", "asChild", "loading", "leftIcon", "rightIcon", "children", "disabled"]);
     const Comp = asChild ? import_react_slot5.Slot : "button";
     return /* @__PURE__ */ React49.createElement(
       Comp,
-      {
+      __spreadValues({
         className: cn(buttonVariants2({ variant, size, className })),
         ref,
-        disabled: disabled || loading,
-        ...props
-      },
+        disabled: disabled || loading
+      }, props),
       loading && /* @__PURE__ */ React49.createElement("div", { className: "mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" }),
       leftIcon && !loading && /* @__PURE__ */ React49.createElement("span", { className: "mr-2" }, leftIcon),
       children,
@@ -3681,52 +4168,65 @@ var cardVariants = (0, import_class_variance_authority13.cva)(
     }
   }
 );
-var Card2 = React50.forwardRef(({ className, variant, padding, ...props }, ref) => /* @__PURE__ */ React50.createElement(
-  "div",
-  {
-    ref,
-    className: cn(cardVariants({ variant, padding }), className),
-    ...props
-  }
-));
+var Card2 = React50.forwardRef((_a88, ref) => {
+  var _b = _a88, { className, variant, padding } = _b, props = __objRest(_b, ["className", "variant", "padding"]);
+  return /* @__PURE__ */ React50.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn(cardVariants({ variant, padding }), className)
+    }, props)
+  );
+});
 Card2.displayName = "Card";
-var CardHeader2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
-  "div",
-  {
-    ref,
-    className: cn("flex flex-col space-y-1.5 p-6", className),
-    ...props
-  }
-));
+var CardHeader2 = React50.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React50.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn("flex flex-col space-y-1.5 p-6", className)
+    }, props)
+  );
+});
 CardHeader2.displayName = "CardHeader";
-var CardTitle2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
-  "h3",
-  {
-    ref,
-    className: cn("font-display text-2xl font-semibold leading-none tracking-tight", className),
-    ...props
-  }
-));
+var CardTitle2 = React50.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React50.createElement(
+    "h3",
+    __spreadValues({
+      ref,
+      className: cn("font-display text-2xl font-semibold leading-none tracking-tight", className)
+    }, props)
+  );
+});
 CardTitle2.displayName = "CardTitle";
-var CardDescription2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
-  "p",
-  {
-    ref,
-    className: cn("text-sm text-muted-foreground leading-relaxed", className),
-    ...props
-  }
-));
+var CardDescription2 = React50.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React50.createElement(
+    "p",
+    __spreadValues({
+      ref,
+      className: cn("text-sm text-muted-foreground leading-relaxed", className)
+    }, props)
+  );
+});
 CardDescription2.displayName = "CardDescription";
-var CardContent2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement("div", { ref, className: cn("p-6 pt-0", className), ...props }));
+var CardContent2 = React50.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React50.createElement("div", __spreadValues({ ref, className: cn("p-6 pt-0", className) }, props));
+});
 CardContent2.displayName = "CardContent";
-var CardFooter2 = React50.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ React50.createElement(
-  "div",
-  {
-    ref,
-    className: cn("flex items-center p-6 pt-0", className),
-    ...props
-  }
-));
+var CardFooter2 = React50.forwardRef((_a88, ref) => {
+  var _b = _a88, { className } = _b, props = __objRest(_b, ["className"]);
+  return /* @__PURE__ */ React50.createElement(
+    "div",
+    __spreadValues({
+      ref,
+      className: cn("flex items-center p-6 pt-0", className)
+    }, props)
+  );
+});
 CardFooter2.displayName = "CardFooter";
 var EnhancedCard = Card2;
 var EnhancedCardHeader = CardHeader2;
@@ -3738,17 +4238,26 @@ var EnhancedCardFooter = CardFooter2;
 // src/components/modern-layout.tsx
 var React51 = __toESM(require("react"));
 var ModernLayout = React51.forwardRef(
-  ({
-    children,
-    className,
-    sidebar,
-    header,
-    footer,
-    mobileNavigation,
-    variant = "default",
-    showMobileNav = true,
-    ...props
-  }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, {
+      children,
+      className,
+      sidebar,
+      header,
+      footer,
+      mobileNavigation,
+      variant = "default",
+      showMobileNav = true
+    } = _b, props = __objRest(_b, [
+      "children",
+      "className",
+      "sidebar",
+      "header",
+      "footer",
+      "mobileNavigation",
+      "variant",
+      "showMobileNav"
+    ]);
     const layoutVariants = {
       default: "min-h-screen bg-neutral-50 font-sans",
       dashboard: "min-h-screen bg-neutral-50 font-sans",
@@ -3759,11 +4268,10 @@ var ModernLayout = React51.forwardRef(
     if (variant === "auth") {
       return /* @__PURE__ */ React51.createElement(
         "div",
-        {
+        __spreadValues({
           ref,
-          className: cn(layoutVariants[variant], className),
-          ...props
-        },
+          className: cn(layoutVariants[variant], className)
+        }, props),
         /* @__PURE__ */ React51.createElement("div", { className: "absolute inset-0 opacity-30" }, /* @__PURE__ */ React51.createElement("div", { className: "w-full h-full", style: {
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           backgroundRepeat: "repeat"
@@ -3774,11 +4282,10 @@ var ModernLayout = React51.forwardRef(
     if (variant === "mobile-first") {
       return /* @__PURE__ */ React51.createElement(
         "div",
-        {
+        __spreadValues({
           ref,
-          className: cn(layoutVariants[variant], className),
-          ...props
-        },
+          className: cn(layoutVariants[variant], className)
+        }, props),
         header,
         /* @__PURE__ */ React51.createElement("main", { className: "container-fluid py-6" }, children),
         footer,
@@ -3787,11 +4294,10 @@ var ModernLayout = React51.forwardRef(
     }
     return /* @__PURE__ */ React51.createElement(
       "div",
-      {
+      __spreadValues({
         ref,
-        className: cn(layoutVariants[variant], className),
-        ...props
-      },
+        className: cn(layoutVariants[variant], className)
+      }, props),
       header && /* @__PURE__ */ React51.createElement("header", { className: "sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200/50 shadow-sm" }, header),
       /* @__PURE__ */ React51.createElement("div", { className: "flex flex-1" }, sidebar && /* @__PURE__ */ React51.createElement("aside", { className: "hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:pt-16 bg-white/80 backdrop-blur-sm border-r border-neutral-200/50" }, /* @__PURE__ */ React51.createElement("div", { className: "flex-1 flex flex-col min-h-0 pt-5 pb-4 overflow-y-auto" }, sidebar)), /* @__PURE__ */ React51.createElement("main", { className: cn(
         "flex-1 min-w-0",
@@ -3809,7 +4315,8 @@ ModernLayout.displayName = "ModernLayout";
 var React52 = __toESM(require("react"));
 var import_lucide_react18 = require("lucide-react");
 var ModernNavigation = React52.forwardRef(
-  ({ title, subtitle, items, user, onSignOut, className, variant = "default", ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { title, subtitle, items, user, onSignOut, className, variant = "default" } = _b, props = __objRest(_b, ["title", "subtitle", "items", "user", "onSignOut", "className", "variant"]);
     const [mobileMenuOpen, setMobileMenuOpen] = React52.useState(false);
     const variantClasses = {
       default: "bg-white/95 backdrop-blur-md border-b border-gray-200/50 shadow-sm",
@@ -3818,11 +4325,10 @@ var ModernNavigation = React52.forwardRef(
     };
     return /* @__PURE__ */ React52.createElement(
       "nav",
-      {
+      __spreadValues({
         ref,
-        className: cn(variantClasses[variant], "sticky top-0 z-50", className),
-        ...props
-      },
+        className: cn(variantClasses[variant], "sticky top-0 z-50", className)
+      }, props),
       /* @__PURE__ */ React52.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" }, /* @__PURE__ */ React52.createElement("div", { className: "flex items-center justify-between h-16" }, /* @__PURE__ */ React52.createElement("div", { className: "flex items-center" }, /* @__PURE__ */ React52.createElement("div", { className: "flex-shrink-0 flex items-center" }, /* @__PURE__ */ React52.createElement("div", { className: "h-10 w-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center" }, /* @__PURE__ */ React52.createElement("span", { className: "text-white font-bold text-lg" }, "A")), /* @__PURE__ */ React52.createElement("div", { className: "ml-3" }, /* @__PURE__ */ React52.createElement("h1", { className: "text-xl font-bold text-gray-900" }, title), subtitle && /* @__PURE__ */ React52.createElement("p", { className: "text-sm text-gray-500" }, subtitle)))), /* @__PURE__ */ React52.createElement("div", { className: "hidden md:block" }, /* @__PURE__ */ React52.createElement("div", { className: "flex items-center space-x-2" }, items.map((item) => /* @__PURE__ */ React52.createElement(
         "a",
         {
@@ -3874,7 +4380,8 @@ ModernNavigation.displayName = "ModernNavigation";
 var React53 = __toESM(require("react"));
 var import_lucide_react19 = require("lucide-react");
 var ModernAuthForm = React53.forwardRef(
-  ({ title, subtitle, onSubmit, loading = false, error, className, portalType, ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { title, subtitle, onSubmit, loading = false, error, className, portalType } = _b, props = __objRest(_b, ["title", "subtitle", "onSubmit", "loading", "error", "className", "portalType"]);
     const [email, setEmail] = React53.useState("");
     const [password, setPassword] = React53.useState("");
     const [showPassword, setShowPassword] = React53.useState(false);
@@ -3902,11 +4409,10 @@ var ModernAuthForm = React53.forwardRef(
     };
     return /* @__PURE__ */ React53.createElement(
       "div",
-      {
+      __spreadValues({
         ref,
-        className: cn("w-full max-w-md space-y-8", className),
-        ...props
-      },
+        className: cn("w-full max-w-md space-y-8", className)
+      }, props),
       /* @__PURE__ */ React53.createElement("div", { className: "text-center" }, /* @__PURE__ */ React53.createElement("div", { className: cn(
         "mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br flex items-center justify-center mb-6 shadow-lg",
         config.gradient
@@ -3965,19 +4471,30 @@ ModernAuthForm.displayName = "ModernAuthForm";
 var React54 = __toESM(require("react"));
 var import_lucide_react20 = require("lucide-react");
 var AnimatedStat = React54.forwardRef(
-  ({
-    label,
-    value,
-    previousValue,
-    trend,
-    trendValue,
-    prefix = "",
-    suffix = "",
-    className,
-    size = "md",
-    variant = "default",
-    ...props
-  }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, {
+      label,
+      value,
+      previousValue,
+      trend,
+      trendValue,
+      prefix = "",
+      suffix = "",
+      className,
+      size = "md",
+      variant = "default"
+    } = _b, props = __objRest(_b, [
+      "label",
+      "value",
+      "previousValue",
+      "trend",
+      "trendValue",
+      "prefix",
+      "suffix",
+      "className",
+      "size",
+      "variant"
+    ]);
     const [displayValue, setDisplayValue] = React54.useState(0);
     const [isAnimating, setIsAnimating] = React54.useState(false);
     React54.useEffect(() => {
@@ -4019,11 +4536,10 @@ var AnimatedStat = React54.forwardRef(
     };
     return /* @__PURE__ */ React54.createElement(
       "div",
-      {
+      __spreadValues({
         ref,
-        className: cn("space-y-2", className),
-        ...props
-      },
+        className: cn("space-y-2", className)
+      }, props),
       /* @__PURE__ */ React54.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React54.createElement("p", { className: "text-sm font-medium text-gray-600" }, label), trend && trendValue && /* @__PURE__ */ React54.createElement("div", { className: "flex items-center gap-1" }, trendIcon[trend], /* @__PURE__ */ React54.createElement("span", { className: cn(
         "text-xs font-medium",
         trend === "up" && "text-green-600",
@@ -4041,7 +4557,8 @@ var AnimatedStat = React54.forwardRef(
 );
 AnimatedStat.displayName = "AnimatedStat";
 var StatsGrid = React54.forwardRef(
-  ({ children, className, cols = 3, ...props }, ref) => {
+  (_a88, ref) => {
+    var _b = _a88, { children, className, cols = 3 } = _b, props = __objRest(_b, ["children", "className", "cols"]);
     const gridCols = {
       2: "grid-cols-2",
       3: "grid-cols-1 sm:grid-cols-3",
@@ -4049,15 +4566,14 @@ var StatsGrid = React54.forwardRef(
     };
     return /* @__PURE__ */ React54.createElement(
       "div",
-      {
+      __spreadValues({
         ref,
         className: cn(
           "grid gap-4",
           gridCols[cols],
           className
-        ),
-        ...props
-      },
+        )
+      }, props),
       children
     );
   }
@@ -4122,7 +4638,7 @@ function AdvancedDataTable({
   }, [sortedData, currentPage, pageSize]);
   const handleSort = (0, import_react2.useCallback)((key) => {
     setSortConfig((current) => {
-      if (current?.key === key) {
+      if ((current == null ? void 0 : current.key) === key) {
         if (current.direction === "asc") {
           return { key, direction: "desc" };
         }
@@ -4193,7 +4709,7 @@ function AdvancedDataTable({
         onClick: () => handleSort(column.key),
         className: "hover:bg-gray-100 p-1 rounded"
       },
-      sortConfig?.key === column.key ? sortConfig.direction === "asc" ? /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronUp, { className: "h-4 w-4" }) : /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronDown, { className: "h-4 w-4" }) : /* @__PURE__ */ import_react2.default.createElement("div", { className: "h-4 w-4 text-gray-400" }, /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronUp, { className: "h-3 w-3" }), /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronDown, { className: "h-3 w-3 -mt-1" }))
+      (sortConfig == null ? void 0 : sortConfig.key) === column.key ? sortConfig.direction === "asc" ? /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronUp, { className: "h-4 w-4" }) : /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronDown, { className: "h-4 w-4" }) : /* @__PURE__ */ import_react2.default.createElement("div", { className: "h-4 w-4 text-gray-400" }, /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronUp, { className: "h-3 w-3" }), /* @__PURE__ */ import_react2.default.createElement(import_lucide_react21.ChevronDown, { className: "h-3 w-3 -mt-1" }))
     ))
   )), /* @__PURE__ */ import_react2.default.createElement("th", { className: "px-4 py-3 text-right w-16" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sr-only" }, "Actions")))), /* @__PURE__ */ import_react2.default.createElement("tbody", { className: "divide-y divide-gray-200" }, loading ? /* @__PURE__ */ import_react2.default.createElement("tr", null, /* @__PURE__ */ import_react2.default.createElement("td", { colSpan: columns.length + (selectable ? 2 : 1), className: "px-4 py-8 text-center" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "flex items-center justify-center" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" }), /* @__PURE__ */ import_react2.default.createElement("span", { className: "ml-2 text-gray-500" }, "Loading...")))) : paginatedData.length === 0 ? /* @__PURE__ */ import_react2.default.createElement("tr", null, /* @__PURE__ */ import_react2.default.createElement("td", { colSpan: columns.length + (selectable ? 2 : 1), className: "px-4 py-8 text-center text-gray-500" }, emptyMessage)) : paginatedData.map((row, rowIndex) => {
     const rowId = getRowId(row);
@@ -4202,7 +4718,7 @@ function AdvancedDataTable({
       {
         key: rowId,
         className: `hover:bg-gray-50 ${onRowClick ? "cursor-pointer" : ""} ${selectedRows.has(rowId) ? "bg-blue-50" : ""}`,
-        onClick: () => onRowClick?.(row)
+        onClick: () => onRowClick == null ? void 0 : onRowClick(row)
       },
       selectable && /* @__PURE__ */ import_react2.default.createElement("td", { className: "px-4 py-3" }, /* @__PURE__ */ import_react2.default.createElement(
         Checkbox,
@@ -4287,22 +4803,20 @@ function MultiStepWizard({
   const isLastStep = currentStep === steps.length - 1;
   const totalSteps = steps.length;
   const updateFormData = (0, import_react3.useCallback)((data) => {
-    setFormData((prev) => ({ ...prev, ...data }));
+    setFormData((prev) => __spreadValues(__spreadValues({}, prev), data));
   }, []);
   const validateCurrentStep = (0, import_react3.useCallback)(async () => {
     if (!currentStepData.validation) return true;
     try {
       const isValid = await currentStepData.validation();
       if (!isValid) {
-        setErrors((prev) => ({
-          ...prev,
+        setErrors((prev) => __spreadProps(__spreadValues({}, prev), {
           [currentStepData.id]: "Please complete all required fields"
         }));
       }
       return isValid;
     } catch (error) {
-      setErrors((prev) => ({
-        ...prev,
+      setErrors((prev) => __spreadProps(__spreadValues({}, prev), {
         [currentStepData.id]: "Validation failed"
       }));
       return false;
@@ -4315,8 +4829,8 @@ function MultiStepWizard({
       if (!isValid) return;
     }
     setCurrentStep(stepIndex);
-    onStepChange?.(stepIndex, steps[stepIndex].id);
-    setErrors((prev) => ({ ...prev, [currentStepData.id]: "" }));
+    onStepChange == null ? void 0 : onStepChange(stepIndex, steps[stepIndex].id);
+    setErrors((prev) => __spreadProps(__spreadValues({}, prev), { [currentStepData.id]: "" }));
   }, [allowStepNavigation, currentStep, currentStepData, validateCurrentStep, onStepChange, steps]);
   const goToNextStep = (0, import_react3.useCallback)(async () => {
     if (isLastStep) return;
@@ -4325,14 +4839,14 @@ function MultiStepWizard({
     setCompletedSteps((prev) => /* @__PURE__ */ new Set([...prev, currentStep]));
     const nextStep = currentStep + 1;
     setCurrentStep(nextStep);
-    onStepChange?.(nextStep, steps[nextStep].id);
-    setErrors((prev) => ({ ...prev, [currentStepData.id]: "" }));
+    onStepChange == null ? void 0 : onStepChange(nextStep, steps[nextStep].id);
+    setErrors((prev) => __spreadProps(__spreadValues({}, prev), { [currentStepData.id]: "" }));
   }, [currentStep, isLastStep, validateCurrentStep, onStepChange, steps, currentStepData.id]);
   const goToPreviousStep = (0, import_react3.useCallback)(() => {
     if (isFirstStep) return;
     const prevStep = currentStep - 1;
     setCurrentStep(prevStep);
-    onStepChange?.(prevStep, steps[prevStep].id);
+    onStepChange == null ? void 0 : onStepChange(prevStep, steps[prevStep].id);
   }, [currentStep, isFirstStep, onStepChange, steps]);
   const completeWizard = (0, import_react3.useCallback)(async () => {
     const isValid = await validateCurrentStep();
@@ -4340,7 +4854,7 @@ function MultiStepWizard({
     setIsSubmitting(true);
     try {
       setCompletedSteps((prev) => /* @__PURE__ */ new Set([...prev, currentStep]));
-      onComplete?.(formData);
+      onComplete == null ? void 0 : onComplete(formData);
     } catch (error) {
       console.error("Error completing wizard:", error);
     } finally {
@@ -4516,7 +5030,10 @@ function FileUpload({
         const reader = new FileReader();
         reader.onload = (e) => {
           setFiles((prev) => prev.map(
-            (f) => f.id === fileId ? { ...f, preview: e.target?.result } : f
+            (f) => {
+              var _a88;
+              return f.id === fileId ? __spreadProps(__spreadValues({}, f), { preview: (_a88 = e.target) == null ? void 0 : _a88.result }) : f;
+            }
           ));
         };
         reader.readAsDataURL(file);
@@ -4527,13 +5044,13 @@ function FileUpload({
       const updatedFiles = multiple ? [...files, ...validFiles] : validFiles;
       const finalFiles = updatedFiles.slice(-maxFiles);
       setFiles(finalFiles);
-      onFilesChange?.(finalFiles);
+      onFilesChange == null ? void 0 : onFilesChange(finalFiles);
     }
   }, [files, multiple, maxFiles, showPreview, onFilesChange]);
   const removeFile = (0, import_react4.useCallback)((fileId) => {
     setFiles((prev) => {
       const updated = prev.filter((f) => f.id !== fileId);
-      onFilesChange?.(updated);
+      onFilesChange == null ? void 0 : onFilesChange(updated);
       return updated;
     });
   }, [onFilesChange]);
@@ -4569,23 +5086,22 @@ function FileUpload({
     if (!onUpload || files.length === 0) return;
     setIsUploading(true);
     try {
-      const filesWithProgress = files.map((file) => ({ ...file, progress: 0 }));
+      const filesWithProgress = files.map((file) => __spreadProps(__spreadValues({}, file), { progress: 0 }));
       setFiles(filesWithProgress);
       for (let i = 0; i < filesWithProgress.length; i++) {
         const file = filesWithProgress[i];
         for (let progress = 0; progress <= 100; progress += 10) {
           await new Promise((resolve) => setTimeout(resolve, 100));
           setFiles((prev) => prev.map(
-            (f) => f.id === file.id ? { ...f, progress } : f
+            (f) => f.id === file.id ? __spreadProps(__spreadValues({}, f), { progress }) : f
           ));
         }
       }
-      setFiles((prev) => prev.map((f) => ({ ...f, status: "completed" })));
+      setFiles((prev) => prev.map((f) => __spreadProps(__spreadValues({}, f), { status: "completed" })));
       await onUpload(files);
     } catch (error) {
       console.error("Upload failed:", error);
-      setFiles((prev) => prev.map((f) => ({
-        ...f,
+      setFiles((prev) => prev.map((f) => __spreadProps(__spreadValues({}, f), {
         status: "error",
         error: "Upload failed"
       })));
@@ -4594,7 +5110,8 @@ function FileUpload({
     }
   }, [onUpload, files]);
   const openFilePicker = (0, import_react4.useCallback)(() => {
-    fileInputRef.current?.click();
+    var _a88;
+    (_a88 = fileInputRef.current) == null ? void 0 : _a88.click();
   }, []);
   return /* @__PURE__ */ import_react4.default.createElement("div", { className: `space-y-4 ${className}` }, /* @__PURE__ */ import_react4.default.createElement(
     "input",
@@ -4702,7 +5219,7 @@ function SmartSidebar({
   const handleCollapseToggle = (0, import_react5.useCallback)(() => {
     const newCollapsed = !localCollapsed;
     setLocalCollapsed(newCollapsed);
-    onCollapseChange?.(newCollapsed);
+    onCollapseChange == null ? void 0 : onCollapseChange(newCollapsed);
   }, [localCollapsed, onCollapseChange]);
   const handleSectionCollapse = (0, import_react5.useCallback)((sectionId) => {
     setCollapsedSections((prev) => {
@@ -4717,8 +5234,7 @@ function SmartSidebar({
   }, []);
   const filteredSections = (0, import_react5.useMemo)(() => {
     if (!searchTerm) return sections;
-    return sections.map((section) => ({
-      ...section,
+    return sections.map((section) => __spreadProps(__spreadValues({}, section), {
       items: section.items.filter(
         (item) => item.label.toLowerCase().includes(searchTerm.toLowerCase())
       )
@@ -4855,11 +5371,10 @@ function ResponsiveSidebar(props) {
     }
   ), /* @__PURE__ */ import_react5.default.createElement(
     SmartSidebar,
-    {
-      ...props,
+    __spreadProps(__spreadValues({}, props), {
       mobileOpen,
       onMobileToggle: setMobileOpen
-    }
+    })
   ));
 }
 
@@ -4911,7 +5426,7 @@ function FloatingActionButton({
     if (disabled) return;
     const newState = !isOpen;
     setIsOpen(newState);
-    onStateChange?.(newState);
+    onStateChange == null ? void 0 : onStateChange(newState);
     if (newState && autoHide) {
       setIsVisible(true);
     }
@@ -4920,7 +5435,7 @@ function FloatingActionButton({
     if (item.disabled) return;
     item.onClick();
     setIsOpen(false);
-    onStateChange?.(false);
+    onStateChange == null ? void 0 : onStateChange(false);
   }, [onStateChange]);
   const handleContainerHover = (0, import_react6.useCallback)((hovered) => {
     setIsHovered(hovered);
@@ -5164,7 +5679,7 @@ function InteractiveBarChart({
         className: "flex flex-col items-center flex-1 group cursor-pointer",
         onMouseEnter: () => setHoveredIndex(index),
         onMouseLeave: () => setHoveredIndex(null),
-        onClick: () => onBarClick?.(item)
+        onClick: () => onBarClick == null ? void 0 : onBarClick(item)
       },
       (showValues || isHovered) && /* @__PURE__ */ import_react7.default.createElement("div", { className: cn(
         "mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded transition-all duration-200",
@@ -5244,7 +5759,7 @@ function InteractiveLineChart({
         className: "cursor-pointer transition-all duration-200",
         onMouseEnter: () => setHoveredIndex(index),
         onMouseLeave: () => setHoveredIndex(null),
-        onClick: () => onPointClick?.(point)
+        onClick: () => onPointClick == null ? void 0 : onPointClick(point)
       }
     );
   })), hoveredIndex !== null && /* @__PURE__ */ import_react7.default.createElement(
@@ -5348,15 +5863,14 @@ function DashboardWidget({
   };
   return /* @__PURE__ */ import_react7.default.createElement(
     EnhancedCard,
-    {
+    __spreadValues({
       variant: "elevated",
       className: cn(
         sizeClasses[size],
         draggable && "cursor-move",
         className
-      ),
-      ...draggable && { draggable: true }
-    },
+      )
+    }, draggable && { draggable: true }),
     /* @__PURE__ */ import_react7.default.createElement(EnhancedCardHeader, null, /* @__PURE__ */ import_react7.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement(EnhancedCardTitle, { className: "text-lg" }, title), description && /* @__PURE__ */ import_react7.default.createElement("p", { className: "text-sm text-gray-600 mt-1" }, description)), (onEdit || onRemove) && /* @__PURE__ */ import_react7.default.createElement("div", { className: "flex items-center gap-1" }, onEdit && /* @__PURE__ */ import_react7.default.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", onClick: onEdit }, /* @__PURE__ */ import_react7.default.createElement(import_lucide_react26.MoreHorizontal, { className: "h-4 w-4" }))))),
     /* @__PURE__ */ import_react7.default.createElement(EnhancedCardContent, null, children)
   );
@@ -5435,20 +5949,23 @@ function EnhancedFileUpload({
     for (const file of fileArray) {
       const error = validateFile(file);
       if (error) {
-        onError?.(error);
+        onError == null ? void 0 : onError(error);
         continue;
       }
       validFiles.push(file);
     }
     if (validFiles.length > 0) {
       setUploadedFiles((prev) => multiple ? [...prev, ...validFiles] : validFiles);
-      onFilesSelected?.(validFiles);
+      onFilesSelected == null ? void 0 : onFilesSelected(validFiles);
       if (preview) {
         validFiles.forEach((file) => {
           if (file.type.startsWith("image/")) {
             const reader = new FileReader();
             reader.onload = (e) => {
-              setPreviews((prev) => [...prev, e.target?.result]);
+              setPreviews((prev) => {
+                var _a88;
+                return [...prev, (_a88 = e.target) == null ? void 0 : _a88.result];
+              });
             };
             reader.readAsDataURL(file);
           }
@@ -5492,7 +6009,10 @@ function EnhancedFileUpload({
       onDragLeave: handleDragLeave,
       onDragOver: handleDragOver,
       onDrop: handleDrop,
-      onClick: () => !disabled && fileInputRef.current?.click()
+      onClick: () => {
+        var _a88;
+        return !disabled && ((_a88 = fileInputRef.current) == null ? void 0 : _a88.click());
+      }
     },
     /* @__PURE__ */ import_react8.default.createElement(import_lucide_react27.Upload, { className: cn(
       "h-10 w-10 mx-auto mb-4 transition-colors",
@@ -5506,8 +6026,9 @@ function EnhancedFileUpload({
         size: "sm",
         disabled,
         onClick: (e) => {
+          var _a88;
           e.stopPropagation();
-          fileInputRef.current?.click();
+          (_a88 = fileInputRef.current) == null ? void 0 : _a88.click();
         }
       },
       browseText
@@ -5554,25 +6075,35 @@ function EnhancedFileUpload({
     /* @__PURE__ */ import_react8.default.createElement(import_lucide_react27.X, { className: "h-3 w-3" })
   )))));
 }
-function EnhancedInput({
-  label,
-  error,
-  success,
-  helper,
-  leftIcon,
-  rightIcon,
-  loading,
-  className,
-  type,
-  ...props
-}) {
+function EnhancedInput(_a88) {
+  var _b = _a88, {
+    label,
+    error,
+    success,
+    helper,
+    leftIcon,
+    rightIcon,
+    loading,
+    className,
+    type
+  } = _b, props = __objRest(_b, [
+    "label",
+    "error",
+    "success",
+    "helper",
+    "leftIcon",
+    "rightIcon",
+    "loading",
+    "className",
+    "type"
+  ]);
   const [showPassword, setShowPassword] = (0, import_react8.useState)(false);
   const [isFocused, setIsFocused] = (0, import_react8.useState)(false);
   const isPassword = type === "password";
   const inputType = isPassword && showPassword ? "text" : type;
   return /* @__PURE__ */ import_react8.default.createElement("div", { className: "space-y-2" }, label && /* @__PURE__ */ import_react8.default.createElement("label", { className: "text-sm font-medium text-gray-700" }, label), /* @__PURE__ */ import_react8.default.createElement("div", { className: "relative" }, leftIcon && /* @__PURE__ */ import_react8.default.createElement("div", { className: "absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" }, leftIcon), /* @__PURE__ */ import_react8.default.createElement(
     "input",
-    {
+    __spreadValues({
       type: inputType,
       className: cn(
         "flex h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm transition-all duration-200",
@@ -5586,9 +6117,8 @@ function EnhancedInput({
         className
       ),
       onFocus: () => setIsFocused(true),
-      onBlur: () => setIsFocused(false),
-      ...props
-    }
+      onBlur: () => setIsFocused(false)
+    }, props)
   ), /* @__PURE__ */ import_react8.default.createElement("div", { className: "absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-2" }, loading && /* @__PURE__ */ import_react8.default.createElement("div", { className: "h-4 w-4 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" }), isPassword && /* @__PURE__ */ import_react8.default.createElement(
     "button",
     {
@@ -5641,7 +6171,7 @@ function RichTextEditor({
   const handleChange = (0, import_react8.useCallback)((e) => {
     const newValue = e.target.value;
     setContent(newValue);
-    onChange?.(newValue);
+    onChange == null ? void 0 : onChange(newValue);
   }, [onChange]);
   return /* @__PURE__ */ import_react8.default.createElement("div", { className: cn("space-y-2", className) }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "flex items-center gap-1 p-2 border border-gray-300 rounded-t-lg bg-gray-50" }, /* @__PURE__ */ import_react8.default.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", disabled }, /* @__PURE__ */ import_react8.default.createElement(import_lucide_react27.FileText, { className: "h-4 w-4" })), /* @__PURE__ */ import_react8.default.createElement("div", { className: "w-px h-6 bg-gray-300 mx-1" }), /* @__PURE__ */ import_react8.default.createElement("span", { className: "text-xs text-gray-500" }, "Rich text formatting")), /* @__PURE__ */ import_react8.default.createElement(
     "textarea",
@@ -5672,11 +6202,10 @@ function AdvancedSearch({
   const [activeFilters, setActiveFilters] = (0, import_react8.useState)({});
   const [showFilters, setShowFilters] = (0, import_react8.useState)(false);
   const handleSearch = (0, import_react8.useCallback)(() => {
-    onSearch?.(query, activeFilters);
+    onSearch == null ? void 0 : onSearch(query, activeFilters);
   }, [query, activeFilters, onSearch]);
   const handleFilterChange = (0, import_react8.useCallback)((key, value) => {
-    setActiveFilters((prev) => ({
-      ...prev,
+    setActiveFilters((prev) => __spreadProps(__spreadValues({}, prev), {
       [key]: value
     }));
   }, []);
@@ -5763,6 +6292,7 @@ function DrawerNavigation({
   onClose,
   className
 }) {
+  var _a88;
   return /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, isOpen && /* @__PURE__ */ import_react9.default.createElement(
     "div",
     {
@@ -5773,12 +6303,13 @@ function DrawerNavigation({
     "fixed top-0 left-0 h-full w-80 bg-white shadow-xl z-50 transform transition-transform duration-300 md:hidden",
     isOpen ? "translate-x-0" : "-translate-x-full",
     className
-  ) }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex items-center justify-between p-4 border-b border-gray-200" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "h-10 w-10 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl flex items-center justify-center" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "text-white font-bold text-lg" }, "A")), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement("h2", { className: "font-semibold text-gray-900" }, "AetherNest"), /* @__PURE__ */ import_react9.default.createElement("p", { className: "text-xs text-gray-500" }, "Property Management"))), /* @__PURE__ */ import_react9.default.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", onClick: onClose }, /* @__PURE__ */ import_react9.default.createElement(import_lucide_react28.X, { className: "h-5 w-5" }))), user && /* @__PURE__ */ import_react9.default.createElement("div", { className: "p-4 border-b border-gray-200" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "h-12 w-12 bg-primary-600 rounded-full flex items-center justify-center" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "text-white font-medium" }, user.initials || user.name?.charAt(0) || "U")), /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ import_react9.default.createElement("p", { className: "font-medium text-gray-900 truncate" }, user.name || "User"), /* @__PURE__ */ import_react9.default.createElement("p", { className: "text-sm text-gray-500 truncate" }, user.email)))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex-1 overflow-y-auto py-4" }, items.map((item) => /* @__PURE__ */ import_react9.default.createElement(
+  ) }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex items-center justify-between p-4 border-b border-gray-200" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "h-10 w-10 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl flex items-center justify-center" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "text-white font-bold text-lg" }, "A")), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement("h2", { className: "font-semibold text-gray-900" }, "AetherNest"), /* @__PURE__ */ import_react9.default.createElement("p", { className: "text-xs text-gray-500" }, "Property Management"))), /* @__PURE__ */ import_react9.default.createElement(EnhancedButton, { variant: "ghost", size: "icon-sm", onClick: onClose }, /* @__PURE__ */ import_react9.default.createElement(import_lucide_react28.X, { className: "h-5 w-5" }))), user && /* @__PURE__ */ import_react9.default.createElement("div", { className: "p-4 border-b border-gray-200" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "h-12 w-12 bg-primary-600 rounded-full flex items-center justify-center" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "text-white font-medium" }, user.initials || ((_a88 = user.name) == null ? void 0 : _a88.charAt(0)) || "U")), /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ import_react9.default.createElement("p", { className: "font-medium text-gray-900 truncate" }, user.name || "User"), /* @__PURE__ */ import_react9.default.createElement("p", { className: "text-sm text-gray-500 truncate" }, user.email)))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex-1 overflow-y-auto py-4" }, items.map((item) => /* @__PURE__ */ import_react9.default.createElement(
     "button",
     {
       key: item.id,
       onClick: () => {
-        item.onClick?.();
+        var _a89;
+        (_a89 = item.onClick) == null ? void 0 : _a89.call(item);
         onClose();
       },
       className: cn(
@@ -6014,7 +6545,7 @@ function ToastNotification({
     if (duration > 0) {
       const timer = setTimeout(() => {
         setIsVisible(false);
-        setTimeout(() => onDismiss?.(), 300);
+        setTimeout(() => onDismiss == null ? void 0 : onDismiss(), 300);
       }, duration);
       return () => clearTimeout(timer);
     }
@@ -6062,7 +6593,7 @@ function ToastNotification({
       size: "icon-sm",
       onClick: () => {
         setIsVisible(false);
-        setTimeout(() => onDismiss?.(), 300);
+        setTimeout(() => onDismiss == null ? void 0 : onDismiss(), 300);
       },
       className: "h-6 w-6"
     },
@@ -6073,12 +6604,11 @@ var NotificationContext = import_react10.default.createContext(void 0);
 function NotificationProvider({ children }) {
   const [notifications, setNotifications] = (0, import_react10.useState)([]);
   const addNotification = (0, import_react10.useCallback)((notification) => {
-    const newNotification = {
-      ...notification,
+    const newNotification = __spreadProps(__spreadValues({}, notification), {
       id: Date.now().toString(),
       timestamp: /* @__PURE__ */ new Date(),
       read: false
-    };
+    });
     setNotifications((prev) => [newNotification, ...prev]);
   }, []);
   const removeNotification = (0, import_react10.useCallback)((id) => {
@@ -6086,11 +6616,11 @@ function NotificationProvider({ children }) {
   }, []);
   const markAsRead = (0, import_react10.useCallback)((id) => {
     setNotifications(
-      (prev) => prev.map((n) => n.id === id ? { ...n, read: true } : n)
+      (prev) => prev.map((n) => n.id === id ? __spreadProps(__spreadValues({}, n), { read: true }) : n)
     );
   }, []);
   const markAllAsRead = (0, import_react10.useCallback)(() => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    setNotifications((prev) => prev.map((n) => __spreadProps(__spreadValues({}, n), { read: true })));
   }, []);
   const clearAll = (0, import_react10.useCallback)(() => {
     setNotifications([]);
@@ -7066,26 +7596,31 @@ function ContentLoading({
 }) {
   return /* @__PURE__ */ import_react16.default.createElement("div", { className: cn("space-y-4", className) }, showAvatar && /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { variant: "circular", width: 48, height: 48 }), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex-1" }, /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { variant: "text", width: "40%" }), /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { variant: "text", width: "30%", className: "mt-2" }))), showImage && /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { height: 200, className: "rounded-xl" }), /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { variant: "text", lines }), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { width: 80, height: 32 }), /* @__PURE__ */ import_react16.default.createElement(Skeleton2, { width: 100, height: 32 })));
 }
-function LoadingButton({
-  loading = false,
-  children,
-  loadingText,
-  className,
-  disabled,
-  ...props
-}) {
+function LoadingButton(_a88) {
+  var _b = _a88, {
+    loading = false,
+    children,
+    loadingText,
+    className,
+    disabled
+  } = _b, props = __objRest(_b, [
+    "loading",
+    "children",
+    "loadingText",
+    "className",
+    "disabled"
+  ]);
   return /* @__PURE__ */ import_react16.default.createElement(
     "button",
-    {
+    __spreadValues({
       className: cn(
         "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200",
         "disabled:opacity-50 disabled:cursor-not-allowed",
         "bg-primary-500 text-white hover:bg-primary-600 px-4 py-2",
         className
       ),
-      disabled: disabled || loading,
-      ...props
-    },
+      disabled: disabled || loading
+    }, props),
     loading && /* @__PURE__ */ import_react16.default.createElement(LoadingSpinner, { size: "sm", color: "currentColor" }),
     loading ? loadingText || "Loading..." : children
   );
@@ -7294,7 +7829,12 @@ function LoadingOverlay({
   ScrollReveal,
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
   Separator,

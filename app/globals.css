@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import AetherNest Design System - using relative paths */
-@import '../../../packages/ui/src/styles/design-system.css';
-@import '../../../packages/ui/src/styles/animations.css';
+/* Import AetherNest Design System - using monorepo alias */
+@import '@aethernest/ui/src/styles/design-system.css';
+@import '@aethernest/ui/src/styles/animations.css';
 
 @layer base {
   :root {
@@ -54,6 +54,9 @@
 }
 
 @layer base {
+  h1 {
+    @apply text-4xl lg:text-5xl font-bold mb-4;
+  }
   * {
     @apply border-border;
   }

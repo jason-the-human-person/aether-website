@@ -100,7 +100,7 @@ const Footer: React.FC<FooterProps> = ({
       y: 0,
       transition: { 
         duration: 0.6,
-        ease: "easeOut"
+        ease: "easeOut" as any // Temporarily cast to any
       }
     }
   };

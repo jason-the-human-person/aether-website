@@ -8,7 +8,7 @@ const phoneData = [
   {
     phoneSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/mockup_apple_iphone_16_pro_max-xQswJIdZB2t9o438tXgyWWLbGLJwqX.png',
     phoneAlt: 'Phone Left',
-    screenSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/aetherlogosml.png',
+    screenSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/Screenshot1-cbMTQQLNsE5TIK86DNgsBoJhoJkRb9.png',
     initial: { x: -1000, y: -200, rotation: -45 }, 
     center: { x: -200, y: 0, rotation: 0 },    
     final: { x: -1000, y: 200, rotation: 45 },    
@@ -18,7 +18,7 @@ const phoneData = [
   {
     phoneSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/mockup_apple_iphone_16_pro_max-xQswJIdZB2t9o438tXgyWWLbGLJwqX.png',
     phoneAlt: 'Phone Right',
-    screenSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/aetherlogo.png',
+    screenSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/Screenshot2-PW7deQxO5d1A5kS38xwCGeiXCGY2AE.png',
     initial: { x: 1000, y: 200, rotation: 45 },
     center: { x: 200, y: 0, rotation: 0 },  
     final: { x: 1000, y: -200, rotation: -45 }, 
@@ -28,7 +28,7 @@ const phoneData = [
   {
     phoneSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/mockup_apple_iphone_16_pro_max-xQswJIdZB2t9o438tXgyWWLbGLJwqX.png',
     phoneAlt: 'Phone Center',
-    screenSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/aetherlogosml.png',
+    screenSrc: 'https://sok9nlfin9eowho5.public.blob.vercel-storage.com/Screenshot1-cbMTQQLNsE5TIK86DNgsBoJhoJkRb9.png',
     initial: { x: 0, y: -300, rotation: 0, scale: 0.5 },
     center: { x: 0, y: 0, rotation: 0, scale: 1 },
     final: { x: 0, y: 300, rotation: 0, scale: 0.5 },

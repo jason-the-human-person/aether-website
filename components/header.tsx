@@ -81,11 +81,10 @@ export default function Header() {
         <Link href="/" className="flex items-center space-x-3 hover:scale-105 transition-transform duration-300">
           <Image
             key="desktop-logo"
-            src="https://sok9nlfin9eowho5.public.blob.vercel-storage.com/logo_name-F3TPOT7GcNscnatHgUZA7WQnsLnUVv.png"
+            src="https://sok9nlfin9eowho5.public.blob.vercel-storage.com/logo-FEn2hss0hRxeJyAFPA7Qw9PiYbS46J.png"
             alt="Aether Nest Estates"
             width={200}
             height={60}
-            priority
             className="block"
           />
         </Link>
@@ -133,7 +132,7 @@ export default function Header() {
                 >
                   <Image
                     key="mobile-logo"
-                    src="https://sok9nlfin9eowho5.public.blob.vercel-storage.com/logo_bird-wOlQdltWcuLLUAP3afWOFzrj9Pj14G.png"
+                    src="https://sok9nlfin9eowho5.public.blob.vercel-storage.com/logo-FEn2hss0hRxeJyAFPA7Qw9PiYbS46J.png"
                     alt="Aether Nest Estates"
                     width={160}
                     height={50}
