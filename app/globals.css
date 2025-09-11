@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /* Import AetherNest Design System - using monorepo alias */
-@import '@aethernest/ui/src/styles/design-system.css';
-@import '@aethernest/ui/src/styles/animations.css';
+@import '../packages/ui/src/styles/design-system.css';
+@import '../packages/ui/src/styles/animations.css';
 
 @layer base {
   :root {

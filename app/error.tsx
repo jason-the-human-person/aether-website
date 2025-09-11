@@ -3,6 +3,18 @@
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 
+// Error reporting utility
+const reportError = async (error: Error, errorInfo: any = {}) => {
+  // TODO: Replace with your error reporting service (e.g., Sentry)
+  console.error('Error:', {
+    error,
+    errorInfo,
+    timestamp: new Date().toISOString(),
+    url: typeof window !== 'undefined' ? window.location.href : '',
+    userAgent: typeof window !== 'undefined' ? window.navigator.userAgent : '',
+  });
+};
+
 export default function Error({
   error,
   reset,
@@ -11,8 +23,10 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to an error reporting service
-    console.error('Error:', error);
+    reportError(error, {
+      digest: error.digest,
+      componentStack: error.stack,
+    });
   }, [error]);
 
   return (

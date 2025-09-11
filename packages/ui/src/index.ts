@@ -2,7 +2,7 @@
 export { cn } from './lib/utils';
 
 // Export accessibility utilities
-export { useAccessibility } from './lib/accessibility';
+// export { useAccessibility } from './lib/accessibility';
 
 // Export shadcn/ui components
 export { Button, buttonVariants } from './components/ui/button';
@@ -39,6 +39,8 @@ export { Popover, PopoverContent, PopoverTrigger } from './components/ui/popover
 export { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from './components/menubar';
 export { Slider } from './components/ui/slider';
 
+
+
 // Export new shadcn/ui components
 export { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from './components/ui/breadcrumb';
 export { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from './components/ui/command';
@@ -61,68 +63,68 @@ export { ComponentShowcase } from './components/ui/component-showcase';
 // export { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartStyle } from './components/chart';
 
 // Enhanced Modern Components
-export * from './components/enhanced-button';
-export * from './components/enhanced-card';
-export * from './components/modern-layout';
-export * from './components/modern-navigation';
-export * from './components/modern-auth';
-export * from './components/animated-stats';
+// export * from './components/enhanced-button';
+// export * from './components/enhanced-card';
+// export * from './components/modern-layout';
+// export * from './components/modern-navigation';
+// export * from './components/modern-auth';
+// export * from './components/animated-stats';
 
 // Phase 1: Enhanced Design System Components
-export * from './components/advanced-data-table';
-export * from './components/multi-step-wizard';
-export * from './components/file-upload';
-export * from './components/smart-sidebar';
-export * from './components/floating-action-button';
+// export * from './components/advanced-data-table';
+// export * from './components/multi-step-wizard';
+// export * from './components/file-upload';
+// export * from './components/smart-sidebar';
+// export * from './components/floating-action-button';
 
 // Phase 2: Advanced Data Visualization & Interactive Components
-export {
-  InteractiveBarChart,
-  InteractiveLineChart,
-  ChartContainer,
-  PerformanceMetrics,
-  DashboardWidget as ModernDashboardWidget,
-  QuickStats,
-  MetricCard
-} from './components/interactive-charts';
-export {
-  EnhancedFileUpload,
-  EnhancedInput,
-  RichTextEditor,
-  AdvancedSearch,
-  AutoSaveForm
-} from './components/enhanced-forms';
+// export {
+//   InteractiveBarChart,
+//   InteractiveLineChart,
+//   ChartContainer,
+//   PerformanceMetrics,
+//   DashboardWidget as ModernDashboardWidget,
+//   QuickStats,
+//   MetricCard
+// } from './components/interactive-charts';
+// export {
+//   EnhancedFileUpload,
+//   EnhancedInput,
+//   RichTextEditor,
+//   AdvancedSearch,
+//   AutoSaveForm
+// } from './components/enhanced-forms';
 
 // Phase 3: Mobile & Responsive Components
-export {
-  BottomTabNavigation,
-  DrawerNavigation,
-  MobileNavigation,
-  MobileNavToggle
-} from './components/mobile-navigation';
-export * from './components/notification-system';
-export { ScrollReveal, StaggeredList, Parallax } from './components/scroll-animations';
+// export {
+//   BottomTabNavigation,
+//   DrawerNavigation,
+//   MobileNavigation,
+//   MobileNavToggle
+// } from './components/mobile-navigation';
+// export * from './components/notification-system';
+// export { ScrollReveal, StaggeredList, Parallax } from './components/scroll-animations';
 
 // Phase 4: Responsive Hooks & Utilities
-export * from './hooks/use-responsive';
+// export * from './hooks/use-responsive';
 
 // Phase 5: Core Portal Components
-export { CommandCenter } from './components/core/command-center';
-export { InvestmentDashboard } from './components/core/investment-dashboard';
-export { ResidentDashboard } from './components/core/resident-dashboard';
+// export { CommandCenter } from './components/core/command-center';
+// export { InvestmentDashboard } from './components/core/investment-dashboard';
+// export { ResidentDashboard } from './components/core/resident-dashboard';
 
 // Loading Components
-export {
-  LoadingSpinner,
-  LoadingOverlay,
-  PageLoading,
-  ContentLoading,
-  LoadingButton,
-  Skeleton as LoadingSkeleton,
-  CardSkeleton,
-  TableSkeleton,
-  DashboardSkeleton
-} from './components/loading-states';
+// export {
+//   LoadingSpinner,
+//   LoadingOverlay,
+//   PageLoading,
+//   ContentLoading,
+//   LoadingButton,
+//   Skeleton as LoadingSkeleton,
+//   CardSkeleton,
+//   TableSkeleton,
+//   DashboardSkeleton
+// } from './components/loading-states';
 
 // Export design system styles
 import './styles/design-system.css';

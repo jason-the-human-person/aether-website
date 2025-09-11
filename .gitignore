@@ -11,6 +11,8 @@
 /.pnp
 .pnp.js
 
+**/node_modules
+
 /.turbo
 
 # testing

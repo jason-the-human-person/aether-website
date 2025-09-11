@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import CookieBanner from '@/components/cookie-banner';
@@ -46,16 +47,12 @@ export default function Home() {
               Get your free rental appraisal and see what your property could earn.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/rental-appraisal">
-                <button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                  Get Your Free Appraisal
-                </button>
-              </a>
-              <a href="/contact">
-                <button className="border-2 border-white/40 text-white hover:bg-white/10 px-8 py-4 text-lg font-semibold rounded-lg backdrop-blur-sm transition-all duration-300">
-                  Schedule Consultation
-                </button>
-              </a>
+              <Link href="/rental-appraisal" className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                Get Your Free Appraisal
+              </Link>
+              <Link href="/contact" className="border-2 border-white/40 text-white hover:bg-white/10 px-8 py-4 text-lg font-semibold rounded-lg backdrop-blur-sm transition-all duration-300">
+                Schedule Consultation
+              </Link>
             </div>
             
             {/* Trust Indicators */}

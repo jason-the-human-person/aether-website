@@ -32,6 +32,9 @@
       ],
       "@/lib/*": [
         "./lib/*"
+      ],
+      "@aethernest/ui": [
+        "./packages/ui/src/index.ts"
       ]
     }
   },

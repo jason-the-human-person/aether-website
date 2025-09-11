@@ -135,19 +135,42 @@ export default function ParallaxPhones() {
       });
     };
 
-    // Use throttled scroll event for better performance
-    const throttledHandleScroll = () => {
-      if (Math.abs(window.scrollY - lastScrollY) > 1) {
-        handleScroll();
-      }
+    // Debounce function utility
+    const debounce = (fn: Function, ms = 16) => {
+      let timeoutId: ReturnType<typeof setTimeout>;
+      return function (this: any, ...args: any[]) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => fn.apply(this, args), ms);
+      };
     };
 
+    // Throttle function utility
+    const throttle = (fn: Function, wait = 16) => {
+      let time = Date.now();
+      return function (this: any, ...args: any[]) {
+        if ((time + wait - Date.now()) < 0) {
+          fn.apply(this, args);
+          time = Date.now();
+        }
+      };
+    };
+
+    // Optimized scroll handler with throttling
+    const throttledHandleScroll = throttle(() => {
+      requestAnimationFrame(handleScroll);
+    }, 16); // ~60fps
+
+    // Optimized resize handler with debouncing
+    const debouncedHandleResize = debounce(handleScroll, 250);
+
     window.addEventListener('scroll', throttledHandleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    window.addEventListener('resize', debouncedHandleResize, { passive: true });
+    
     const timeoutId = setTimeout(handleScroll, 100); // Initial position
+
     return () => {
       window.removeEventListener('scroll', throttledHandleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', debouncedHandleResize);
       clearTimeout(timeoutId);
       if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);
