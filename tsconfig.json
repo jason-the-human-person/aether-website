@@ -8,7 +8,7 @@
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
@@ -20,22 +20,11 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*",
-        "./*"
-      ],
-      "@/components/ui/*": [
-        "./packages/ui/src/components/ui/*"
-      ],
-      "@/lib/utils": [
-        "./packages/ui/src/lib/utils"
-      ],
-      "@/lib/*": [
-        "./lib/*"
-      ],
-      "@aethernest/ui": [
-        "./packages/ui/src/index.ts"
-      ]
+      "@/*": ["src/*", "*"],
+      "@/lib/*": ["src/lib/*", "lib/*"],
+      "@/components/*": ["src/components/*", "components/*"],
+      "@/hooks/*": ["src/hooks/*", "hooks/*"],
+      "@/types/*": ["src/types/*", "types/*"]
     }
   },
   "include": [
@@ -45,7 +34,7 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
-    " node_modules",
+    "node_modules",
     "**/.next",
     "**/dist",
     "**/.turbo",

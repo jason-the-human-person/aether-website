@@ -1,17 +1,12 @@
-import { Metadata } from 'next';
+'use client';
+
+import { Phone, Mail, MapPin, Clock, MessageSquare } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Phone, Mail, MapPin, Clock, MessageSquare } from 'lucide-react';
-
-export const metadata: Metadata = {
-  title: 'Contact Us - Get Your Free Property Management Consultation | Aether Nest Estates',
-  description: 'Ready to maximize your property returns? Contact Aether Nest Estates for a free consultation. We manage 150+ properties in Cape Town with 98.7% occupancy rates.',
-  keywords: 'contact property management, Cape Town property consultation, free rental appraisal, property management inquiry',
-};
 
 export default function ContactPage() {
   return (

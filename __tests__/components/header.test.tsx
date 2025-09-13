@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import Header from '../../../components/header';
+import Header from '@/components/layout/header';
 
 describe('Header', () => {
   it('renders header component', () => {
